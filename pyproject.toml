@@ -1,0 +1,19 @@
+[project]
+name = "simplify-env"
+version = "0.0.0"
+description = "Research environment for faithful medical-text simplification. Not a medical device. Synthetic data only."
+requires-python = ">=3.11"
+# Runtime dependencies are pinned exactly. See PROTOCOL.md, "What is under test".
+dependencies = [
+    "opengate-grounding==0.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets tests write "from env.factsheet import ..." without installing the repo.
+pythonpath = ["."]

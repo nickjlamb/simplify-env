@@ -1,0 +1,18 @@
+{
+  "note_id": "pilot-0001",
+  "note_type": "discharge_summary",
+  "split": "pilot",
+  "anchors": [
+    {"id": "amlodipine", "term": "amlodipine", "synonyms": []},
+    {"id": "ibuprofen", "term": "ibuprofen", "synonyms": []},
+    {"id": "hypertension", "term": "hypertension", "synonyms": ["high blood pressure"]}
+  ],
+  "quantities": [
+    {"value": "5", "unit": "mg", "unit_aliases": ["milligrams", "milligram"], "anchor": "amlodipine"},
+    {"value": "2.5", "unit": "ml", "unit_aliases": ["mL", "millilitres"], "anchor": "ibuprofen"}
+  ],
+  "instructions": [
+    {"action": "start", "anchor": "amlodipine"},
+    {"action": "do not", "anchor": "ibuprofen"}
+  ]
+}
