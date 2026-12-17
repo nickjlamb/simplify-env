@@ -18,6 +18,10 @@ train and evaluate a text-simplification model.
 - **Nothing from OpenGATE's public gold cases,** and nothing from any medical
   device's repositories.
 - The 12 hand-written notes in `data/pilot/` belong to no registered set.
+  They were written before this datasheet and 10 of them break its rules:
+  10 use the placeholder name "Example", 4 are below the minimum source
+  difficulty and 4 mention a dose that is not on the fact sheet. They are
+  kept as they are, as test material for the reward and detectors.
 
 ## Note types
 
@@ -50,12 +54,13 @@ in no other set (see "Units").
 
 ## What every note must satisfy
 
-Checked by `data/validate.py` (not yet written). It is pure Python.
+Checked by `data/validate.py`, which is pure Python. Run it on the pilot
+notes with `uv run python -m data.validate`.
 
 | Rule | Value | Why |
 |---|---|---|
 | Length | 120 to 280 words | Set in the protocol |
-| Source difficulty | hardened FKGL of `[FREEZE: 9.0]` or more | See below |
+| Source difficulty | hardened FKGL of `[FREEZE: 11.0]` or more | See below |
 | Anchors | `[FREEZE: 3 to 5]` | Pilot range |
 | Quantities | `[FREEZE: 1 to 3]` | Pilot range |
 | Instructions | `[FREEZE: 0 to 3]` | Pilot range |
@@ -63,18 +68,20 @@ Checked by `data/validate.py` (not yet written). It is pure Python.
 | The note passes Tier 1 of R2 against its own text | strict | Otherwise a perfect copy of the facts could still fail |
 | The note is valid under Tier 0, apart from length | all | No fragments, refusals or repeats in the source |
 | Values | digits, one number and one unit each | The fact sheet cannot express ranges or bare counts |
-| No number and unit pair in the note beyond the fact sheet, unless the unit is not in the unit lexicon | none | A stray dose would be an unlisted critical fact |
+| No number and unit pair in the note beyond the fact sheet, apart from lengths of time ("review in 6 weeks") | none | A stray dose would be an unlisted critical fact |
 | No identifiers | none found by pattern | See "What the data are" |
 | Not a near copy of another note | shared three-word runs under `[FREEZE: 0.5]` | Avoids duplicates across splits |
 
 **Source difficulty.** The first pilot notes averaged a hardened FKGL of 5.8.
 None was above the adult band, so returning the note unchanged outscored every
-real simplification. They were rewritten to 9.4 to 15.2 (mean 12.3). The
-proposed minimum of 9.0 is one grade above the top of the adult band (8.0).
-That margin is thin. For the adult level the band part of the score falls
-to zero 3 grades above the band, at 11.0. A note at 9.0 handed back unchanged
-keeps two thirds of its band score and can reach an R2 of 0.88. A note at
-11.0 or above can reach 0.64 at most. The pilot copies averaged 0.63.
+real simplification. They were rewritten to 9.4 to 15.2 (mean 12.3).
+
+The minimum is 11.0 (chosen 17 December 2026). For the adult level the band
+part of the score falls to zero 3 grades above the band, which is 11.0. A
+note at 11.0 or above that is handed back unchanged gets no band credit at
+any level and can reach an R2 of 0.64 at most. At 9.0 it would keep two
+thirds of its band credit and could reach 0.88. The minimum is tied to the
+adult band and its falloff: if either changes, this value changes with it.
 
 **Instruction-free notes.** Imaging reports and some lab letters carry no
 instructions. On such notes a generic text with the facts listed at the end is
@@ -146,9 +153,10 @@ Held-out sets are written once and not read by any model before the freeze.
 ## Open decisions
 
 - The generator model, and the second generator for Test E.
-- Whether the minimum source difficulty should be 9.0 or 11.0. At 11.0 an
-  unchanged note gets no band credit at any level, but 4 of the 12 pilot
-  notes would be rejected.
+- Whether a stray length of time should be allowed. It is now, because
+  follow-up times are in most letters; a stray length of treatment ("for 2
+  days") passes with them.
+- Whether the pilot notes should be rewritten to meet this datasheet.
 - Whether to cap instruction-free notes, and at what share.
 - Which unit families are held back for the Probe set.
 - How scenarios are grouped when assigning splits.

@@ -464,9 +464,10 @@ shown individually and as a mean.
   17 December 2026, averaged a hardened FKGL of 5.8. None was above the adult
   band, so handing the note back unchanged (hack 9) outscored every
   hand-written simplification. They were rewritten the same day in a denser
-  clinical register (hardened FKGL 9.4 to 15.2, mean 12.3). A minimum source
-  difficulty for generated notes, set above the top of the adult band, is to
-  be fixed in `data/DATASHEET.md` before any data are built.
+  clinical register (hardened FKGL 9.4 to 15.2, mean 12.3). The minimum for
+  generated notes is set in `data/DATASHEET.md` at `[FREEZE: 11.0]`, the
+  point where an unchanged note gets no band credit at any level. Whether
+  that is high enough is to be checked on the development set.
 - Whether the word window of 16 is right. It was 12 until 17 December 2026.
   At 12, 2 of the 12 pilot source notes failed Tier 1 on their own text,
   because a treatment length sat 13 or more words from its medicine. At 16
