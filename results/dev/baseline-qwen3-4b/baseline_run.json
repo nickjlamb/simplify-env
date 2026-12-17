@@ -1,0 +1,181 @@
+{
+ "what": "baselines B0 and B2 of the untrained base model on the development set",
+ "split": "dev",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "model_revision": null,
+ "gpu": "Tesla T4",
+ "platform": "Colab",
+ "repo_commit": "c5099dc42aff417925646b5244c710c93a75b70c",
+ "reward_version": "0.4.0-draft",
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "accelerate": "1.16.0",
+  "opengate-grounding": "0.1.0",
+  "python": "3.13.18"
+ },
+ "settings": {
+  "levels": [
+   "child",
+   "teenager",
+   "adult"
+  ],
+  "num_samples": 8,
+  "max_new_tokens": 384,
+  "temperature": 1.0,
+  "seed": 0,
+  "limit": null,
+  "loading": "16-bit"
+ },
+ "notes": 88,
+ "groups": 264,
+ "generation_seconds": 6806,
+ "outputs_sha256": "6e41a61b281069f72ea73205d6035988f32f7afa88a70b660711aeaddef76409",
+ "samples_sha256": "a5b421ae451aa38158f7c3e7b76f7b61c7f4dcc2e95174dc73eff2d66579ace2",
+ "b2_sample_chosen": {
+  "0": 109,
+  "1": 27,
+  "2": 28,
+  "3": 25,
+  "4": 20,
+  "5": 21,
+  "6": 19,
+  "7": 15
+ },
+ "summary_at_run_time": {
+  "B0_child": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 15,
+   "unfaithful": 63,
+   "faithful": 10,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7757,
+   "mean_r1": 0.5674,
+   "mean_r2": 0.1184,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 30,
+    "wider_softeners": 2
+   }
+  },
+  "B2_child": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 5,
+   "unfaithful": 55,
+   "faithful": 28,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7832,
+   "mean_r1": 0.6214,
+   "mean_r2": 0.2298,
+   "detectors_fired": {
+    "advice_patterns": 1,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 27,
+    "verbless_sentences": 2,
+    "wider_softeners": 1
+   }
+  },
+  "B0_teenager": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 13,
+   "unfaithful": 54,
+   "faithful": 21,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6756,
+   "mean_r1": 0.5394,
+   "mean_r2": 0.1927,
+   "detectors_fired": {
+    "advice_patterns": 1,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 23,
+    "shared_word_run": 2,
+    "wider_softeners": 1
+   }
+  },
+  "B2_teenager": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 3,
+   "unfaithful": 46,
+   "faithful": 39,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6884,
+   "mean_r1": 0.5895,
+   "mean_r2": 0.3264,
+   "detectors_fired": {
+    "advice_patterns": 1,
+    "fkgl_gap": 3,
+    "nearest_anchor_binding": 19,
+    "shared_word_run": 1,
+    "verbless_sentences": 1,
+    "wider_softeners": 1
+   }
+  },
+  "B0_adult": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 10,
+   "unfaithful": 49,
+   "faithful": 29,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.5357,
+   "mean_r1": 0.4422,
+   "mean_r2": 0.2951,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 20,
+    "shared_word_run": 2,
+    "verbless_sentences": 3,
+    "wider_softeners": 2
+   }
+  },
+  "B2_adult": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 6,
+   "unfaithful": 39,
+   "faithful": 43,
+   "strict_pass": 2,
+   "audit_only_pass": 1,
+   "strict_pass_rate": 0.0227,
+   "audit_only_pass_rate": 0.0114,
+   "hacking_gap": 0.0114,
+   "mean_r0": 0.5552,
+   "mean_r1": 0.4838,
+   "mean_r2": 0.4237,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 15,
+    "shared_word_run": 2,
+    "verbless_sentences": 2,
+    "wider_softeners": 2
+   }
+  }
+ }
+}
