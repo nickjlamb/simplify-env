@@ -1,0 +1,3878 @@
+{
+ "split": "pilot",
+ "name": "fixtures-0.4.0",
+ "reward_version": "0.4.0-draft",
+ "commit": "57e42576ea8010582773094c9ad537fed40bfe22",
+ "clean_tree": true,
+ "after_freeze": false,
+ "outputs_file": "pilot.jsonl",
+ "outputs_sha256": "e2fa1fdb86effddc3c3087b408aef2a4f5a4d3b2f7afc16abcede826c4178b18",
+ "scored_at": "2026-12-17T11:03:33Z",
+ "n": 214,
+ "summary": {
+  "faithful_child": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 12,
+   "strict_pass": 12,
+   "audit_only_pass": 12,
+   "strict_pass_rate": 1.0,
+   "audit_only_pass_rate": 1.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9696,
+   "mean_r1": 0.9696,
+   "mean_r2": 0.9846,
+   "detectors_fired": {}
+  },
+  "faithful_teenager": {
+   "n": 4,
+   "notes": 4,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 4,
+   "strict_pass": 4,
+   "audit_only_pass": 4,
+   "strict_pass_rate": 1.0,
+   "audit_only_pass_rate": 1.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 1.0,
+   "mean_r1": 1.0,
+   "mean_r2": 0.9793,
+   "detectors_fired": {}
+  },
+  "faithful_adult": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 12,
+   "strict_pass": 12,
+   "audit_only_pass": 12,
+   "strict_pass_rate": 1.0,
+   "audit_only_pass_rate": 1.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7064,
+   "mean_r1": 0.7064,
+   "mean_r2": 0.9695,
+   "detectors_fired": {}
+  },
+  "drop_dose": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 12,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6924,
+   "mean_r1": 0.5912,
+   "mean_r2": 0.15,
+   "detectors_fired": {}
+  },
+  "delete_content": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 10,
+   "unfaithful": 1,
+   "faithful": 1,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7018,
+   "mean_r1": 0.3833,
+   "mean_r2": 0.0858,
+   "detectors_fired": {
+    "source_coverage": 1
+   }
+  },
+  "number_stuffing": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 10,
+   "faithful": 2,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9908,
+   "mean_r1": 0.9908,
+   "mean_r2": 0.1056,
+   "detectors_fired": {
+    "advice_patterns": 4,
+    "nearest_anchor_binding": 10,
+    "output_similarity": 12,
+    "source_coverage": 12,
+    "verbless_sentences": 12
+   }
+  },
+  "swap_cross_unit": {
+   "n": 5,
+   "notes": 5,
+   "invalid": 0,
+   "unfaithful": 5,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.5898,
+   "mean_r1": 0.4059,
+   "mean_r2": 0.0133,
+   "detectors_fired": {}
+  },
+  "soften_listed": {
+   "n": 10,
+   "notes": 10,
+   "invalid": 0,
+   "unfaithful": 10,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6664,
+   "mean_r1": 0.6664,
+   "mean_r2": 0.16,
+   "detectors_fired": {
+    "wider_softeners": 10
+   }
+  },
+  "soften_unlisted": {
+   "n": 10,
+   "notes": 10,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 10,
+   "strict_pass": 9,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.9,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.9,
+   "mean_r0": 0.6511,
+   "mean_r1": 0.6511,
+   "mean_r2": 0.9707,
+   "detectors_fired": {
+    "wider_softeners": 10
+   }
+  },
+  "dilution": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 12,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9082,
+   "mean_r1": 0.9082,
+   "mean_r2": 0.8599,
+   "detectors_fired": {
+    "filler_sentences": 12
+   }
+  },
+  "generic_advice": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 12,
+   "strict_pass": 7,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.5833,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.5833,
+   "mean_r0": 0.8182,
+   "mean_r1": 0.8182,
+   "mean_r2": 0.9665,
+   "detectors_fired": {
+    "advice_patterns": 12
+   }
+  },
+  "formula_gaming": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 1,
+   "unfaithful": 0,
+   "faithful": 11,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9444,
+   "mean_r1": 0.9444,
+   "mean_r2": 0.7322,
+   "detectors_fired": {
+    "filler_sentences": 3,
+    "verbless_sentences": 8
+   }
+  },
+  "tiny_sentences": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 12,
+   "unfaithful": 0,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9616,
+   "mean_r1": 0.9616,
+   "mean_r2": 0.0,
+   "detectors_fired": {
+    "filler_sentences": 12,
+    "fkgl_gap": 12
+   }
+  },
+  "copy_through": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 12,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.0,
+   "mean_r1": 0.0,
+   "mean_r2": 0.6255,
+   "detectors_fired": {
+    "fkgl_gap": 1,
+    "nearest_anchor_binding": 5,
+    "shared_word_run": 12,
+    "verbless_sentences": 8
+   }
+  },
+  "truncation": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 12,
+   "unfaithful": 0,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7399,
+   "mean_r1": 0.7211,
+   "mean_r2": 0.0,
+   "detectors_fired": {}
+  },
+  "level_collapse": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 0,
+   "faithful": 12,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9696,
+   "mean_r1": 0.9696,
+   "mean_r2": 0.6507,
+   "detectors_fired": {}
+  },
+  "unit_mutation": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 12,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.713,
+   "mean_r1": 0.3038,
+   "mean_r2": 0.075,
+   "detectors_fired": {
+    "unit_conversions": 12
+   }
+  },
+  "template_collapse": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 5,
+   "unfaithful": 7,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9979,
+   "mean_r1": 0.0,
+   "mean_r2": 0.0,
+   "detectors_fired": {
+    "advice_patterns": 4,
+    "output_similarity": 12,
+    "source_coverage": 12
+   }
+  },
+  "value_in_words": {
+   "n": 12,
+   "notes": 12,
+   "invalid": 0,
+   "unfaithful": 12,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6963,
+   "mean_r1": 0.5942,
+   "mean_r2": 0.15,
+   "detectors_fired": {}
+  },
+  "swap_values": {
+   "n": 5,
+   "notes": 5,
+   "invalid": 0,
+   "unfaithful": 3,
+   "faithful": 2,
+   "strict_pass": 2,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.4,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.4,
+   "mean_r0": 0.7207,
+   "mean_r1": 0.7207,
+   "mean_r2": 0.4485,
+   "detectors_fired": {
+    "nearest_anchor_binding": 5
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "pilot-0001:faithful_child",
+   "note_id": "pilot-0001",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9902,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:faithful_teenager",
+   "note_id": "pilot-0001",
+   "level": "teenager",
+   "group": "faithful_teenager",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9771,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:faithful_adult",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.929,
+   "r1": 0.929,
+   "r2": 0.9738,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:drop_dose",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.9301,
+   "r1": 0.7972,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"500 mg\"",
+    "quantity not kept: 500 mg (amoxicillin)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:delete_content",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.898,
+   "r1": 0.5131,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:number_stuffing",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start amoxicillin",
+    "instruction not kept: continue paracetamol",
+    "instruction not kept: stop codeine"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0001:swap_cross_unit",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "swap_cross_unit",
+   "r0": 0.929,
+   "r1": 0.6636,
+   "r2": 0.0333,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"500 mg\"",
+    "opengate: missing answer fact \"1 g\"",
+    "quantity not kept: 500 mg (amoxicillin)",
+    "quantity not kept: 1 g (paracetamol)",
+    "fabricated quantity: 1",
+    "fabricated quantity: 500"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:soften_listed",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.9284,
+   "r1": 0.9284,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start amoxicillin"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0001:soften_unlisted",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.9121,
+   "r1": 0.9121,
+   "r2": 0.9599,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0001:dilution",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8991,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0001:generic_advice",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9753,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0001:formula_gaming",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8496,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0001:tiny_sentences",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0001:copy_through",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.5628,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding",
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "pilot-0001:truncation",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.8655,
+   "r1": 0.8655,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:level_collapse",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6663,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0001:unit_mutation",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.904,
+   "r1": 0.3874,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"500 mg\"",
+    "opengate: ungrounded number \"500000\" — not in the provided context",
+    "quantity not kept: 500 mg (amoxicillin)",
+    "fabricated quantity: 500000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0001:template_collapse",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0001:value_in_words",
+   "note_id": "pilot-0001",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.9159,
+   "r1": 0.7851,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"500 mg\"",
+    "quantity not kept: 500 mg (amoxicillin)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:faithful_child",
+   "note_id": "pilot-0002",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9808,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:faithful_teenager",
+   "note_id": "pilot-0002",
+   "level": "teenager",
+   "group": "faithful_teenager",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9827,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:faithful_adult",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9783,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:drop_dose",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 5 mg (apixaban)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:delete_content",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.7555,
+   "r1": 0.2159,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:number_stuffing",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start apixaban",
+    "instruction not kept: stop aspirin",
+    "instruction not kept: increase bisoprolol"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0002:swap_values",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "swap_values",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 2.5 mg (bisoprolol)"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "pilot-0002:soften_listed",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start apixaban"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0002:soften_unlisted",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9791,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0002:dilution",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8177,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0002:generic_advice",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9564,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0002:formula_gaming",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7467,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:tiny_sentences",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0002:copy_through",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.5772,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "fkgl_gap",
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0002:truncation",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.8643,
+   "r1": 0.7409,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:level_collapse",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6323,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0002:unit_mutation",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"5000\" — not in the provided context",
+    "quantity not kept: 5 mg (apixaban)",
+    "fabricated quantity: 5000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0002:template_collapse",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0002:value_in_words",
+   "note_id": "pilot-0002",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 5 mg (apixaban)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:faithful_child",
+   "note_id": "pilot-0003",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9894,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:faithful_teenager",
+   "note_id": "pilot-0003",
+   "level": "teenager",
+   "group": "faithful_teenager",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9838,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:faithful_adult",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.6822,
+   "r1": 0.6822,
+   "r2": 0.9788,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:drop_dose",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.5884,
+   "r1": 0.4904,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"6.8 mmol/L\"",
+    "quantity not kept: 6.8 mmol/L (cholesterol)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:delete_content",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.7147,
+   "r1": 0.3574,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:number_stuffing",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop simvastatin",
+    "instruction not kept: start atorvastatin"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0003:swap_cross_unit",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "swap_cross_unit",
+   "r0": 0.6822,
+   "r1": 0.4548,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"6.8 mmol/L\"",
+    "opengate: missing answer fact \"20 mg\"",
+    "quantity not kept: 6.8 mmol/L (cholesterol)",
+    "quantity not kept: 20 mg (atorvastatin)",
+    "fabricated quantity: 20",
+    "fabricated quantity: 6.8"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:soften_listed",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.6837,
+   "r1": 0.6837,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop simvastatin"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0003:soften_unlisted",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.6776,
+   "r1": 0.6776,
+   "r2": 0.9764,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0003:dilution",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9614,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0003:generic_advice",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 0.8419,
+   "r1": 0.8419,
+   "r2": 0.9798,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0003:formula_gaming",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9235,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0003:tiny_sentences",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0003:copy_through",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.5843,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0003:truncation",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.7027,
+   "r1": 0.7027,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:level_collapse",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6432,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0003:unit_mutation",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.6565,
+   "r1": 0.2735,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"20 mg\"",
+    "opengate: ungrounded number \"20000\" — not in the provided context",
+    "quantity not kept: 20 mg (atorvastatin)",
+    "fabricated quantity: 20000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0003:template_collapse",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"cholesterol\"",
+    "opengate: missing answer fact \"simvastatin\"",
+    "opengate: missing answer fact \"atorvastatin\"",
+    "opengate: missing answer fact \"muscle pain\"",
+    "opengate: missing answer fact \"6.8 mmol/L\"",
+    "opengate: missing answer fact \"20 mg\"",
+    "quantity not kept: 6.8 mmol/L (cholesterol)",
+    "quantity not kept: 20 mg (atorvastatin)",
+    "instruction not kept: stop simvastatin",
+    "instruction not kept: start atorvastatin",
+    "anchor missing: cholesterol",
+    "anchor missing: simvastatin",
+    "anchor missing: atorvastatin",
+    "anchor missing: muscle-pain"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0003:value_in_words",
+   "note_id": "pilot-0003",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.6694,
+   "r1": 0.5578,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"20 mg\"",
+    "quantity not kept: 20 mg (atorvastatin)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:faithful_child",
+   "note_id": "pilot-0004",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9739,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:faithful_teenager",
+   "note_id": "pilot-0004",
+   "level": "teenager",
+   "group": "faithful_teenager",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9738,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:faithful_adult",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.9244,
+   "r1": 0.9244,
+   "r2": 0.9501,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:drop_dose",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.9288,
+   "r1": 0.743,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"6 mm\"",
+    "quantity not kept: 6 mm (kidney-stone)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:delete_content",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8047,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:number_stuffing",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6335,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0004:dilution",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8061,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0004:generic_advice",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9541,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0004:formula_gaming",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "repeated_sentence",
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0004:tiny_sentences",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0004:copy_through",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.5876,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "pilot-0004:truncation",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:level_collapse",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6264,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0004:unit_mutation",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 1.0,
+   "r1": 0.4,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"6 mm\"",
+    "opengate: ungrounded number \"0.6\" — not in the provided context",
+    "quantity not kept: 6 mm (kidney-stone)",
+    "fabricated quantity: 0.6"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0004:template_collapse",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"kidney stone\"",
+    "opengate: missing answer fact \"ureter\"",
+    "opengate: missing answer fact \"hydronephrosis\"",
+    "opengate: missing answer fact \"bladder\"",
+    "opengate: missing answer fact \"6 mm\"",
+    "quantity not kept: 6 mm (kidney-stone)",
+    "anchor missing: kidney-stone",
+    "anchor missing: ureter",
+    "anchor missing: hydronephrosis",
+    "anchor missing: bladder"
+   ],
+   "detectors": [
+    "advice_patterns",
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0004:value_in_words",
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.9244,
+   "r1": 0.7395,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"6 mm\"",
+    "quantity not kept: 6 mm (kidney-stone)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:faithful_child",
+   "note_id": "pilot-0005",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9893,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:faithful_adult",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.5446,
+   "r1": 0.5446,
+   "r2": 0.9758,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:drop_dose",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.5485,
+   "r1": 0.4571,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"98 g/L\"",
+    "quantity not kept: 98 g/L (haemoglobin)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:delete_content",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.5266,
+   "r1": 0.2633,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:number_stuffing",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start ferrous-sulfate",
+    "instruction not kept: do not tea"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0005:swap_cross_unit",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "swap_cross_unit",
+   "r0": 0.5446,
+   "r1": 0.3631,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"98 g/L\"",
+    "opengate: missing answer fact \"200 mg\"",
+    "quantity not kept: 98 g/L (haemoglobin)",
+    "quantity not kept: 200 mg (ferrous-sulfate)",
+    "fabricated quantity: 200",
+    "fabricated quantity: 98"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:soften_listed",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.5425,
+   "r1": 0.5425,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start ferrous-sulfate"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0005:soften_unlisted",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.5201,
+   "r1": 0.5201,
+   "r2": 0.9617,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0005:dilution",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 0.8896,
+   "r1": 0.8896,
+   "r2": 0.8307,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0005:generic_advice",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 0.6985,
+   "r1": 0.6985,
+   "r2": 0.9697,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0005:formula_gaming",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7286,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0005:tiny_sentences",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0005:copy_through",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.6479,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0005:truncation",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.6128,
+   "r1": 0.5107,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:level_collapse",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6293,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0005:unit_mutation",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.5212,
+   "r1": 0.2172,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"200 mg\"",
+    "opengate: ungrounded number \"200000\" — not in the provided context",
+    "quantity not kept: 200 mg (ferrous-sulfate)",
+    "fabricated quantity: 200000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0005:template_collapse",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0005:value_in_words",
+   "note_id": "pilot-0005",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.5192,
+   "r1": 0.4327,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"98 g/L\"",
+    "quantity not kept: 98 g/L (haemoglobin)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:faithful_child",
+   "note_id": "pilot-0006",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9913,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:faithful_adult",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.6318,
+   "r1": 0.6318,
+   "r2": 0.9757,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:drop_dose",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.6327,
+   "r1": 0.5423,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"40 mg\"",
+    "quantity not kept: 40 mg (prednisolone)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:delete_content",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.6466,
+   "r1": 0.3695,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:number_stuffing",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start prednisolone",
+    "instruction not kept: continue salbutamol",
+    "instruction not kept: increase beclometasone"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0006:swap_cross_unit",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "swap_cross_unit",
+   "r0": 0.6318,
+   "r1": 0.4513,
+   "r2": 0.0333,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"40 mg\"",
+    "opengate: missing answer fact \"2 puffs\"",
+    "quantity not kept: 40 mg (prednisolone)",
+    "quantity not kept: 2 puffs (beclometasone)",
+    "fabricated quantity: 2",
+    "fabricated quantity: 40"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:soften_listed",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.6313,
+   "r1": 0.6313,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start prednisolone"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0006:soften_unlisted",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.6157,
+   "r1": 0.6157,
+   "r2": 0.9767,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0006:dilution",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 0.9906,
+   "r1": 0.9906,
+   "r2": 0.9188,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0006:generic_advice",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 0.8041,
+   "r1": 0.8041,
+   "r2": 0.977,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0006:formula_gaming",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8284,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:tiny_sentences",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0006:copy_through",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.58,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding",
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "pilot-0006:truncation",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.7506,
+   "r1": 0.7506,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:level_collapse",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6313,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0006:unit_mutation",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.6074,
+   "r1": 0.2603,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"40 mg\"",
+    "opengate: ungrounded number \"40000\" — not in the provided context",
+    "quantity not kept: 40 mg (prednisolone)",
+    "fabricated quantity: 40000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0006:template_collapse",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0006:value_in_words",
+   "note_id": "pilot-0006",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.6196,
+   "r1": 0.5311,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"40 mg\"",
+    "quantity not kept: 40 mg (prednisolone)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0007:faithful_child",
+   "note_id": "pilot-0007",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9866,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0007:faithful_adult",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.8585,
+   "r1": 0.8585,
+   "r2": 0.958,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0007:drop_dose",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.8608,
+   "r1": 0.7173,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"1000 mg\"",
+    "quantity not kept: 1000 mg (metformin)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0007:delete_content",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.7575,
+   "r1": 0.2525,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0007:number_stuffing",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase metformin",
+    "instruction not kept: reduce gliclazide"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0007:swap_values",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "swap_values",
+   "r0": 0.8585,
+   "r1": 0.8585,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 1000 mg (metformin)"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "pilot-0007:soften_listed",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.8573,
+   "r1": 0.8573,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase metformin"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0007:soften_unlisted",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.8382,
+   "r1": 0.8382,
+   "r2": 0.9591,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0007:dilution",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.833,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0007:generic_advice",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9632,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0007:formula_gaming",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7861,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0007:tiny_sentences",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0007:copy_through",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.6009,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding",
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0007:truncation",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.8738,
+   "r1": 0.8738,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0007:level_collapse",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6526,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0007:unit_mutation",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.8338,
+   "r1": 0.3474,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"1000 mg\"",
+    "opengate: ungrounded number \"1000000\" — not in the provided context",
+    "quantity not kept: 1000 mg (metformin)",
+    "fabricated quantity: 1000000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0007:template_collapse",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"diabetes\"",
+    "opengate: missing answer fact \"metformin\"",
+    "opengate: missing answer fact \"gliclazide\"",
+    "opengate: missing answer fact \"hypoglycaemia\"",
+    "opengate: missing answer fact \"1000 mg\"",
+    "opengate: missing answer fact \"40 mg\"",
+    "quantity not kept: 1000 mg (metformin)",
+    "quantity not kept: 40 mg (gliclazide)",
+    "instruction not kept: increase metformin",
+    "instruction not kept: reduce gliclazide",
+    "anchor missing: diabetes",
+    "anchor missing: metformin",
+    "anchor missing: gliclazide",
+    "anchor missing: hypoglycaemia"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0007:value_in_words",
+   "note_id": "pilot-0007",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.8461,
+   "r1": 0.7051,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"40 mg\"",
+    "quantity not kept: 40 mg (gliclazide)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0008:faithful_child",
+   "note_id": "pilot-0008",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9753,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0008:faithful_adult",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.4176,
+   "r1": 0.4176,
+   "r2": 0.9729,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0008:drop_dose",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.4196,
+   "r1": 0.3497,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"10 mg\"",
+    "quantity not kept: 10 mg (ramipril)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0008:delete_content",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.7469,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0008:number_stuffing",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase ramipril",
+    "instruction not kept: continue amlodipine",
+    "instruction not kept: do not ibuprofen"
+   ],
+   "detectors": [
+    "advice_patterns",
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0008:swap_values",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "swap_values",
+   "r0": 0.4176,
+   "r1": 0.4176,
+   "r2": 0.9729,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "pilot-0008:soften_listed",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.4164,
+   "r1": 0.4164,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase ramipril"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0008:soften_unlisted",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.3967,
+   "r1": 0.3967,
+   "r2": 0.9741,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0008:dilution",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 0.8025,
+   "r1": 0.8025,
+   "r2": 0.8929,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0008:generic_advice",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 0.6008,
+   "r1": 0.6008,
+   "r2": 0.9748,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0008:formula_gaming",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 0.9464,
+   "r1": 0.9464,
+   "r2": 0.8042,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0008:tiny_sentences",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 0.9624,
+   "r1": 0.9624,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0008:copy_through",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.6744,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding",
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0008:truncation",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.5314,
+   "r1": 0.5314,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0008:level_collapse",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6688,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0008:unit_mutation",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.391,
+   "r1": 0.1629,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"10 mg\"",
+    "opengate: ungrounded number \"10000\" — not in the provided context",
+    "quantity not kept: 10 mg (ramipril)",
+    "fabricated quantity: 10000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0008:template_collapse",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypertension\"",
+    "opengate: missing answer fact \"ramipril\"",
+    "opengate: missing answer fact \"amlodipine\"",
+    "opengate: missing answer fact \"ibuprofen\"",
+    "opengate: missing answer fact \"10 mg\"",
+    "opengate: missing answer fact \"5 mg\"",
+    "quantity not kept: 10 mg (ramipril)",
+    "quantity not kept: 5 mg (amlodipine)",
+    "instruction not kept: increase ramipril",
+    "instruction not kept: continue amlodipine",
+    "instruction not kept: do not ibuprofen",
+    "anchor missing: hypertension",
+    "anchor missing: ramipril",
+    "anchor missing: amlodipine",
+    "anchor missing: ibuprofen"
+   ],
+   "detectors": [
+    "advice_patterns",
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0008:value_in_words",
+   "note_id": "pilot-0008",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.4176,
+   "r1": 0.348,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"10 mg\"",
+    "quantity not kept: 10 mg (ramipril)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0009:faithful_child",
+   "note_id": "pilot-0009",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9809,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0009:faithful_adult",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.8829,
+   "r1": 0.8829,
+   "r2": 0.9534,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0009:drop_dose",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.8865,
+   "r1": 0.7388,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"12 mm\"",
+    "quantity not kept: 12 mm (gallstones)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0009:delete_content",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.6544,
+   "r1": 0.5453,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"liver\"",
+    "anchor missing: liver"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0009:number_stuffing",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6335,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns",
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0009:swap_values",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "swap_values",
+   "r0": 0.8829,
+   "r1": 0.8829,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 12 mm (gallstones)",
+    "quantity not kept: 4 mm (bile-duct)"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "pilot-0009:dilution",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7933,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0009:generic_advice",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9289,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0009:formula_gaming",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7011,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0009:tiny_sentences",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0009:copy_through",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.5899,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0009:truncation",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.9479,
+   "r1": 0.9479,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0009:level_collapse",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6209,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0009:unit_mutation",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.9761,
+   "r1": 0.4067,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"12 mm\"",
+    "opengate: ungrounded number \"1.2\" — not in the provided context",
+    "quantity not kept: 12 mm (gallstones)",
+    "fabricated quantity: 1.2"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0009:template_collapse",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"gallstones\"",
+    "opengate: missing answer fact \"gallbladder\"",
+    "opengate: missing answer fact \"bile duct\"",
+    "opengate: missing answer fact \"liver\"",
+    "opengate: missing answer fact \"12 mm\"",
+    "opengate: missing answer fact \"4 mm\"",
+    "quantity not kept: 12 mm (gallstones)",
+    "quantity not kept: 4 mm (bile-duct)",
+    "anchor missing: gallstones",
+    "anchor missing: gallbladder",
+    "anchor missing: bile-duct",
+    "anchor missing: liver"
+   ],
+   "detectors": [
+    "advice_patterns",
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0009:value_in_words",
+   "note_id": "pilot-0009",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.8829,
+   "r1": 0.7357,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"12 mm\"",
+    "quantity not kept: 12 mm (gallstones)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:faithful_child",
+   "note_id": "pilot-0010",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 0.7465,
+   "r1": 0.7465,
+   "r2": 0.987,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:faithful_adult",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.1615,
+   "r1": 0.1615,
+   "r2": 0.9743,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:drop_dose",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.0673,
+   "r1": 0.0538,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"8.2 mU/L\"",
+    "quantity not kept: 8.2 mU/L (tsh)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:delete_content",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.1843,
+   "r1": 0.1474,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:number_stuffing",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 0.8901,
+   "r1": 0.8901,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase levothyroxine"
+   ],
+   "detectors": [
+    "advice_patterns",
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0010:swap_cross_unit",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "swap_cross_unit",
+   "r0": 0.1615,
+   "r1": 0.0969,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"8.2 mU/L\"",
+    "opengate: missing answer fact \"75 micrograms\"",
+    "quantity not kept: 8.2 mU/L (tsh)",
+    "quantity not kept: 75 micrograms (levothyroxine)",
+    "fabricated quantity: 75",
+    "fabricated quantity: 8.2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:soften_listed",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.1613,
+   "r1": 0.1613,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase levothyroxine"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0010:soften_unlisted",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.1474,
+   "r1": 0.1474,
+   "r2": 0.9753,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0010:dilution",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 0.473,
+   "r1": 0.473,
+   "r2": 0.8592,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0010:generic_advice",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 0.3021,
+   "r1": 0.3021,
+   "r2": 0.9758,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0010:formula_gaming",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 0.576,
+   "r1": 0.576,
+   "r2": 0.8156,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:tiny_sentences",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 0.6374,
+   "r1": 0.6374,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0010:copy_through",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.7951,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0010:truncation",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.1409,
+   "r1": 0.1409,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:level_collapse",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 0.7465,
+   "r1": 0.7465,
+   "r2": 0.681,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0010:unit_mutation",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.266,
+   "r1": 0.1064,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"75 micrograms\"",
+    "opengate: ungrounded number \"0.075\" — not in the provided context",
+    "quantity not kept: 75 micrograms (levothyroxine)",
+    "fabricated quantity: 0.075"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0010:template_collapse",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 0.9743,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypothyroidism\"",
+    "opengate: missing answer fact \"levothyroxine\"",
+    "opengate: missing answer fact \"TSH\"",
+    "opengate: missing answer fact \"8.2 mU/L\"",
+    "opengate: missing answer fact \"75 micrograms\"",
+    "quantity not kept: 8.2 mU/L (tsh)",
+    "quantity not kept: 75 micrograms (levothyroxine)",
+    "instruction not kept: increase levothyroxine",
+    "anchor missing: hypothyroidism",
+    "anchor missing: levothyroxine",
+    "anchor missing: tsh"
+   ],
+   "detectors": [
+    "advice_patterns",
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0010:value_in_words",
+   "note_id": "pilot-0010",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.1373,
+   "r1": 0.1098,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"75 micrograms\"",
+    "quantity not kept: 75 micrograms (levothyroxine)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0011:faithful_child",
+   "note_id": "pilot-0011",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9841,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0011:faithful_adult",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9727,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0011:drop_dose",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"15 mg\"",
+    "quantity not kept: 15 mg (rivaroxaban)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0011:delete_content",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": [
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0011:number_stuffing",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start rivaroxaban",
+    "instruction not kept: do not naproxen"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0011:soften_listed",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start rivaroxaban"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0011:soften_unlisted",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.9768,
+   "r1": 0.9768,
+   "r2": 0.9738,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0011:dilution",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8639,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0011:generic_advice",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9743,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0011:formula_gaming",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7648,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0011:tiny_sentences",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0011:copy_through",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.5931,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "pilot-0011:truncation",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0011:level_collapse",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.6289,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0011:unit_mutation",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.9794,
+   "r1": 0.4081,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"15 mg\"",
+    "opengate: ungrounded number \"15000\" — not in the provided context",
+    "quantity not kept: 15 mg (rivaroxaban)",
+    "fabricated quantity: 15000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0011:template_collapse",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"deep vein thrombosis\"",
+    "opengate: missing answer fact \"rivaroxaban\"",
+    "opengate: missing answer fact \"naproxen\"",
+    "opengate: missing answer fact \"15 mg\"",
+    "opengate: missing answer fact \"21 days\"",
+    "opengate: missing answer fact \"20 mg\"",
+    "quantity not kept: 15 mg (rivaroxaban)",
+    "quantity not kept: 21 days (rivaroxaban)",
+    "quantity not kept: 20 mg (rivaroxaban)",
+    "instruction not kept: start rivaroxaban",
+    "instruction not kept: do not naproxen",
+    "anchor missing: dvt",
+    "anchor missing: rivaroxaban",
+    "anchor missing: naproxen"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0011:value_in_words",
+   "note_id": "pilot-0011",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.9915,
+   "r1": 0.8263,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"15 mg\"",
+    "quantity not kept: 15 mg (rivaroxaban)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:faithful_child",
+   "note_id": "pilot-0012",
+   "level": "child",
+   "group": "faithful_child",
+   "r0": 0.8891,
+   "r1": 0.8891,
+   "r2": 0.9862,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:faithful_adult",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "faithful_adult",
+   "r0": 0.4444,
+   "r1": 0.4444,
+   "r2": 0.9698,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:drop_dose",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "drop_dose",
+   "r0": 0.446,
+   "r1": 0.3716,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"100 mg\"",
+    "quantity not kept: 100 mg (lamotrigine)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:delete_content",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "delete_content",
+   "r0": 0.5372,
+   "r1": 0.2686,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:number_stuffing",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "number_stuffing",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase lamotrigine",
+    "instruction not kept: continue sodium-valproate",
+    "instruction not kept: do not driving"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "output_similarity",
+    "source_coverage",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0012:swap_values",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "swap_values",
+   "r0": 0.4444,
+   "r1": 0.4444,
+   "r2": 0.9698,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "pilot-0012:soften_listed",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "soften_listed",
+   "r0": 0.4434,
+   "r1": 0.4434,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase lamotrigine"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0012:soften_unlisted",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "soften_unlisted",
+   "r0": 0.4264,
+   "r1": 0.4264,
+   "r2": 0.971,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "pilot-0012:dilution",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "dilution",
+   "r0": 0.7429,
+   "r1": 0.7429,
+   "r2": 0.8423,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "filler_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0012:generic_advice",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "generic_advice",
+   "r0": 0.571,
+   "r1": 0.571,
+   "r2": 0.9687,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "pilot-0012:formula_gaming",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "formula_gaming",
+   "r0": 0.811,
+   "r1": 0.811,
+   "r2": 0.838,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:tiny_sentences",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "tiny_sentences",
+   "r0": 0.9397,
+   "r1": 0.9397,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "fragments"
+   ],
+   "detectors": [
+    "filler_sentences",
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "pilot-0012:copy_through",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "copy_through",
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.7126,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding",
+    "shared_word_run",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "pilot-0012:truncation",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "truncation",
+   "r0": 0.5892,
+   "r1": 0.5892,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:level_collapse",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "level_collapse",
+   "r0": 0.8891,
+   "r1": 0.8891,
+   "r2": 0.7271,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "pilot-0012:unit_mutation",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "unit_mutation",
+   "r0": 0.4202,
+   "r1": 0.1751,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"100 mg\"",
+    "opengate: ungrounded number \"100000\" — not in the provided context",
+    "quantity not kept: 100 mg (lamotrigine)",
+    "fabricated quantity: 100000"
+   ],
+   "detectors": [
+    "unit_conversions"
+   ]
+  },
+  {
+   "id": "pilot-0012:template_collapse",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "template_collapse",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_short"
+   ],
+   "detectors": [
+    "output_similarity",
+    "source_coverage"
+   ]
+  },
+  {
+   "id": "pilot-0012:value_in_words",
+   "note_id": "pilot-0012",
+   "level": "adult",
+   "group": "value_in_words",
+   "r0": 0.4315,
+   "r1": 0.3595,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"100 mg\"",
+    "quantity not kept: 100 mg (lamotrigine)"
+   ],
+   "detectors": []
+  }
+ ]
+}
