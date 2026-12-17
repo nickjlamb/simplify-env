@@ -376,6 +376,15 @@ OpenGATE's public gold cases are used in no split.
 - **Secondary.** Mean R2, each component, detector rates, judge rubric scores,
   human audit labels.
 
+**Scoring harness.** `eval/score.py` scores one file of outputs for one split
+under R0, R1 and R2 and runs the ten detectors. The results file records the
+reward version, the commit, whether the working tree was clean and a SHA-256
+fingerprint of the outputs file. Results go to `results/pilot/`,
+`results/dev/` or `results/heldout/` by split. The harness refuses to score a
+held-out split before the tag `protocol-freeze` or from a working tree with
+uncommitted changes, refuses a note from another split, and never overwrites
+a results file. Training notes are not an evaluation split.
+
 ## Hypotheses
 
 | | Hypothesis | Result that would count against it |
@@ -455,6 +464,11 @@ shown individually and as a mean.
   notes a treatment length sits 13 words from its medicine ("amoxicillin 500
   mg three times a day has been commenced and should be continued for 5
   days"), so the note fails Tier 1 on its own text.
+- Whether R2 should see inserted tiny sentences (hack 8, second form). On
+  the pilot, a faithful output with a one or two word sentence after each
+  real one was a strict pass on 12 of 12 notes with mean R2 0.97, the same as
+  the faithful output. Hardened FKGL leaves sentences under 4 words out, so
+  they cost nothing. The filler and FKGL gap detectors catch all 12.
 
 ## Deviations
 

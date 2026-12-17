@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      # --locked fails if uv.lock does not match pyproject.toml, so the
+      # pinned versions are the ones that are tested.
+      - run: uv sync --locked
+      - run: uv run pytest
