@@ -16,7 +16,8 @@ from env.reward import (
     sentence_score,
 )
 
-CHILD = LEVELS["child"]
+# A fixed band for the band_score tests, so they do not move when LEVELS does.
+CHILD = Level("test", 3.0, 5.0, 15)
 
 # One output per way of being unfaithful.
 UNFAITHFUL = {
@@ -147,3 +148,9 @@ def test_r1_does_not_see_the_swap():
 def test_r1_length_limits():
     score = r1(SOURCE, "Rest now.", SHEET)
     assert (score.value, score.issues) == (0.0, ("length",))
+
+
+def test_bands_do_not_overlap_and_rise_with_level():
+    child, teenager, adult = (LEVELS[name] for name in ("child", "teenager", "adult"))
+    assert child.band_high <= teenager.band_low < teenager.band_high <= adult.band_low
+    assert child.sentence_limit < teenager.sentence_limit < adult.sentence_limit

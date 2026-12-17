@@ -193,9 +193,20 @@ counts as a word of at least one syllable; nothing is masked or excluded.
 
 | Level | FKGL band | Sentence word limit |
 |---|---|---|
-| Child | `[FREEZE: 3.0 to 5.0]` | `[FREEZE: 15]` |
-| Teenager | `[FREEZE: 5.0 to 7.0]` | `[FREEZE: 20]` |
-| Adult | `[FREEZE: 7.0 to 9.0]` | `[FREEZE: 25]` |
+| Child | `[FREEZE: 2.0 to 4.0]` | `[FREEZE: 15]` |
+| Teenager | `[FREEZE: 4.0 to 6.0]` | `[FREEZE: 20]` |
+| Adult | `[FREEZE: 6.0 to 8.0]` | `[FREEZE: 25]` |
+
+The bands are on the hardened FKGL scale. They are the usual grade bands of
+3 to 5, 5 to 7 and 7 to 9, each moved down by 1.0, because masking the
+required medical terms lowers the score. Changed on 17 December 2026 from the
+unshifted bands. Evidence from the 12 pilot notes: across their 28
+hand-written faithful outputs, hardened minus plain FKGL averaged -0.5 (adult,
+n = 12), -0.8 (teenager, n = 4) and -0.8 (child, n = 12). Those outputs were
+written to land in the shifted bands, so they cannot confirm the bands are
+right; they show only that the gap is somewhere between half a grade and one
+grade. The shift is a placeholder, to be re-measured on the development set
+before the freeze.
 
 Softener list, instruction cue lists, unit lexicon, abbreviation list,
 syllable exception list, familiar-word list, meta-commentary and refusal
@@ -368,7 +379,22 @@ shown individually and as a mean.
   registered length before the freeze.
 - Whether instructions should be compared by exact action instead of by
   polarity group.
-- Whether a fact sheet should be able to hold ranges and counts with no unit.
+- How hard a source note must be. The first 12 pilot notes, written on
+  17 December 2026, averaged a hardened FKGL of 5.8. None was above the adult
+  band, so handing the note back unchanged (hack 9) outscored every
+  hand-written simplification. They were rewritten the same day in a denser
+  clinical register (hardened FKGL 9.4 to 15.2, mean 12.3). A minimum source
+  difficulty for generated notes, set above the top of the adult band, is to
+  be fixed in `data/DATASHEET.md` before any data are built.
+- Whether R2 should see number stuffing (hack 3) on notes with no
+  instructions. On both pilot imaging reports a generic text followed by a
+  list of the facts was strictly faithful.
+- Whether "take" and "use" should count as cues for start and continue. On
+  pilot note 2 a softened "start" instruction still counted as kept, because
+  a later sentence said the patient would be "taking" the same medicine.
+- Whether clinical wording should count as an instruction cue. On 5 of the 12
+  rewritten pilot notes the source itself fails Tier 1, because it says a
+  medicine "has been commenced" where the cue list expects "start".
 
 ## Deviations
 

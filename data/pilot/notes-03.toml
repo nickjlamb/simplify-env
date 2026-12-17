@@ -1,0 +1,234 @@
+# Pilot notes 9 to 12. Synthetic. Written by hand for phase 0.
+# Line breaks inside the long texts are ignored when the file is loaded.
+
+[[note]]
+id = "pilot-0009"
+type = "imaging_report"
+anchors = [
+  {id = "gallstones", term = "gallstones", synonyms = []},
+  {id = "gallbladder", term = "gallbladder", synonyms = []},
+  {id = "bile-duct", term = "bile duct", synonyms = []},
+  {id = "liver", term = "liver", synonyms = []},
+]
+quantities = [
+  {value = "12", unit = "mm", unit_aliases = ["millimetres", "millimetre"], anchor = "gallstones"},
+  {value = "4", unit = "mm", unit_aliases = ["millimetres", "millimetre"], anchor = "bile-duct"},
+]
+instructions = []
+text = """
+Ultrasound examination of the abdomen. Clinical indication: recurrent episodes
+of right upper quadrant pain following fatty meals. Findings: the gallbladder
+contains multiple mobile gallstones with posterior acoustic shadowing, the
+largest measuring 12 mm in diameter. The gallbladder wall is not thickened and
+there is no surrounding fluid collection, so there are no sonographic features
+of acute inflammation at present. The common bile duct is not dilated and
+measures 4 mm, which is within normal limits, and no obstructing calculus is
+visualised within it. The liver is of normal size and echotexture, with no
+focal parenchymal lesion identified. The pancreas, spleen and both kidneys
+demonstrate unremarkable appearances. The abdominal aorta is of normal
+calibre. There is no free intraperitoneal fluid. Conclusion: uncomplicated
+gallstones within the gallbladder, without evidence of acute inflammation or
+obstruction of the bile duct. These appearances could account for the symptoms
+described. Referral to the surgical team for consideration of further
+management is suggested.
+"""
+child = """
+You had a scan of your tummy because it hurts after you eat fatty food. The
+pain is high up on the right side of your tummy. The scan found gallstones,
+which are small stones inside your gallbladder. The biggest of the gallstones
+is 12 mm wide, about the size of a grape. The gallbladder is a small bag that
+sits under your liver. It is not sore or swollen at the moment, which is good.
+The bile duct is 4 mm wide, and that is a normal size. The bile duct is a thin
+tube that comes out of the gallbladder. Nothing is blocking this tube, so that
+is good news too. Your liver looks fine, and so do both of your kidneys. The
+gallstones could be the reason why you keep getting this pain. A team of
+surgeons will be asked what should be done next.
+"""
+adult = """
+This is the report of an ultrasound scan of your tummy. You had the scan
+because you repeatedly get pain in the upper right side of your tummy after
+eating fatty meals. The scan shows several gallstones inside your gallbladder,
+and the largest of the gallstones measures 12 mm across. The wall of the
+gallbladder is a normal thickness and there is no fluid around it, so there
+are no signs of inflammation at the moment. The bile duct, which carries bile
+away, measures 4 mm across, which is normal, and no stone is blocking it. Your
+liver is a normal size and has a healthy appearance. Your pancreas, your
+spleen and both of your kidneys look normal. The main blood vessel in your
+tummy is a normal width, and there is no loose fluid. The gallstones could
+explain the pain that you have described. The report suggests referring you to
+a surgical team to consider what treatment you need.
+"""
+
+[[note]]
+id = "pilot-0010"
+type = "lab_result_letter"
+anchors = [
+  {id = "hypothyroidism", term = "hypothyroidism", synonyms = ["underactive thyroid"]},
+  {id = "levothyroxine", term = "levothyroxine", synonyms = []},
+  {id = "tsh", term = "TSH", synonyms = ["thyroid hormone level"]},
+]
+quantities = [
+  {value = "8.2", unit = "mU/L", unit_aliases = [], anchor = "tsh"},
+  {value = "75", unit = "micrograms", unit_aliases = ["mcg", "microgram"], anchor = "levothyroxine"},
+]
+instructions = [
+  {action = "increase", anchor = "levothyroxine"},
+]
+text = """
+Dear Ms Example, I am writing with the results of your recent thyroid function
+tests. As you are aware, you have primary hypothyroidism, for which you take
+levothyroxine replacement every day. Your TSH was 8.2 mU/L, which is above the
+laboratory reference range of 0.4 to 4.0 and indicates that your current
+replacement dose is insufficient. At your previous appointment you described
+persistent tiredness and intolerance of cold weather, which is consistent with
+this result. Please increase levothyroxine from 50 micrograms to 75 micrograms
+once a day. It should be taken in the morning with water, at least 30 minutes
+before breakfast or caffeinated drinks. Calcium and iron supplements can
+interfere with its absorption, so these should be taken at a different time of
+day. A revised prescription is available for collection from your pharmacy. We
+will repeat your thyroid function tests in 8 weeks to confirm that the new
+dose is appropriate. Yours sincerely, your GP.
+"""
+child = """
+This letter is about the blood test that checks how your thyroid is working.
+You have hypothyroidism, which means that your thyroid is too slow. You take
+levothyroxine every day to help with this problem. Your TSH was 8.2 mU/L, and
+that number is too high. TSH is a test that shows us if your dose is right. It
+tells us that your dose is too low at the moment. That is why you have been
+feeling tired and feeling the cold. Increase levothyroxine to 75 micrograms
+once a day, starting from now. Take it in the morning with water, and wait 30
+minutes before breakfast. Calcium and iron tablets can block it, so take those
+at another time. Your new tablets are ready for you at the pharmacy. We will
+test your blood again in 8 weeks to check the new dose.
+"""
+adult = """
+I am writing with the results of your recent thyroid blood tests. You have
+hypothyroidism, which is an underactive thyroid, and you take levothyroxine
+every day to replace the missing hormone. Your TSH was 8.2 mU/L, which is
+above the normal range and shows that your current dose is too small. TSH is a
+hormone that tells us how well your treatment is working. At your last
+appointment you described constant tiredness and difficulty coping with cold
+weather, and this result explains those symptoms. Increase levothyroxine from
+50 micrograms to 75 micrograms once a day. Take it in the morning with water,
+at least 30 minutes before breakfast or any drink containing caffeine. Calcium
+and iron supplements can prevent it from being absorbed, so take those at a
+different time of day. Your new prescription is ready for collection from your
+pharmacy. We will repeat your thyroid blood tests in 8 weeks to confirm that
+the new dose is right for you.
+"""
+
+[[note]]
+id = "pilot-0011"
+type = "discharge_summary"
+anchors = [
+  {id = "dvt", term = "deep vein thrombosis", synonyms = ["blood clot"]},
+  {id = "rivaroxaban", term = "rivaroxaban", synonyms = []},
+  {id = "naproxen", term = "naproxen", synonyms = []},
+]
+quantities = [
+  {value = "15", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "rivaroxaban"},
+  {value = "21", unit = "days", unit_aliases = ["day"], anchor = "rivaroxaban"},
+  {value = "20", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "rivaroxaban"},
+]
+instructions = [
+  {action = "start", anchor = "rivaroxaban"},
+  {action = "do not", anchor = "naproxen"},
+]
+text = """
+Discharge summary. Mr Example, aged 49, attended the ambulatory care unit on
+20 January with unilateral swelling and tenderness of the left calf following
+a prolonged flight. Compression ultrasonography confirmed a deep vein
+thrombosis involving the left popliteal vein. Baseline haematological and
+biochemical investigations, including renal function, were satisfactory, and
+there were no clinical features suggestive of pulmonary embolism. Treatment on
+discharge: rivaroxaban 15 mg twice a day with food has been commenced and
+should be continued for 21 days. Thereafter the dose changes to rivaroxaban 20
+mg once a day, and a prescription covering this has been supplied. Do not take
+naproxen or other anti-inflammatory painkillers during anticoagulant
+treatment, because they significantly increase the risk of bleeding. He has
+been advised to attend the emergency department immediately if he develops
+chest pain, breathlessness or any substantial bleeding. He will be reviewed in
+the anticoagulation clinic in 3 months to determine the appropriate total
+duration of treatment.
+"""
+child = """
+You came to hospital because your left leg was sore and swollen after a flight. A scan found a blood clot in your leg, behind your left knee. Doctors
+call this kind of clot a deep vein thrombosis. Your blood tests were fine, and
+the clot has not gone to your lungs. Start taking rivaroxaban 15 mg twice a
+day with food for 21 days. After that, take rivaroxaban 20 mg once a day, and you have tablets for this. Do not take naproxen, because it can make you
+bleed more easily. Other pain tablets of the same kind can make you bleed too.
+Go to the emergency room fast if your chest hurts or you can not breathe.
+Go there fast if you bleed a lot and it will not stop. We will see you in the
+clinic in 3 months to plan what comes next.
+"""
+adult = """
+You came to hospital with a swollen and painful left calf after a long flight. An ultrasound scan confirmed a deep vein thrombosis, which is a
+blood clot in one of the deep veins behind your left knee. Your blood tests were normal, including the test of how well your kidneys are working. You had no symptoms to suggest that a clot had travelled to your lungs. Start
+taking rivaroxaban 15 mg twice a day with food for the first 21 days. After
+that, the dose of rivaroxaban changes to 20 mg once a day, and you have been
+given a prescription that covers this. Do not take naproxen or other
+anti-inflammatory painkillers during this treatment, because they increase the risk of bleeding. Go to the emergency department straight away if
+you develop chest pain, become short of breath or have any heavy bleeding. You
+will be reviewed in the clinic in 3 months to decide how long your treatment should last.
+"""
+
+[[note]]
+id = "pilot-0012"
+type = "clinic_letter"
+anchors = [
+  {id = "seizures", term = "seizures", synonyms = ["fits"]},
+  {id = "lamotrigine", term = "lamotrigine", synonyms = []},
+  {id = "sodium-valproate", term = "sodium valproate", synonyms = []},
+  {id = "driving", term = "driving", synonyms = ["drive"]},
+]
+quantities = [
+  {value = "100", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "lamotrigine"},
+  {value = "500", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "sodium-valproate"},
+]
+instructions = [
+  {action = "increase", anchor = "lamotrigine"},
+  {action = "continue", anchor = "sodium-valproate"},
+  {action = "do not", anchor = "driving"},
+]
+text = """
+Neurology clinic letter. I reviewed Miss Example, aged 31, in the epilepsy
+outpatient clinic on 15 April. She has experienced 3 seizures in the last 6
+months, representing a clear deterioration compared with her previous control.
+She reports excellent adherence to her anticonvulsant medication without any
+omitted doses. Her sleep has been significantly disrupted by a recent change
+to rotating shift work, which is a recognised precipitating factor. Her recent
+magnetic resonance imaging of the brain was unremarkable. Management plan:
+lamotrigine should be increased from 75 mg to 100 mg twice a day. Sodium
+valproate 500 mg twice a day should continue at the current dose. She must not
+drive, and she has been advised of her legal obligation to inform the DVLA.
+She should also avoid swimming or bathing unsupervised. She has been provided
+with the contact details of the epilepsy specialist nurse. I will review her
+in clinic in 4 months, or sooner if the seizures become more frequent.
+"""
+child = """
+You came to the epilepsy clinic so that we could check how you are doing. You
+have had 3 seizures in the last 6 months, which is more than before. You take
+your medicine every day, and you have not missed any. You have not been
+sleeping well since you began working at night. Being very tired can make
+seizures happen more often. The scan of your brain was fine, which is good
+news. Increase lamotrigine to 100 mg twice a day, starting from today.
+Continue taking sodium valproate 500 mg twice a day, the same as before. Do
+not drive, and remember that you must tell the DVLA. Do not swim alone, and do
+not have a bath when you are alone. You have the phone number of the epilepsy
+nurse if you need help. We will see you again in 4 months, or sooner if you
+have more seizures.
+"""
+adult = """
+You came to the epilepsy clinic for a review of your treatment. You have had 3
+seizures in the last 6 months, which is clearly worse than your previous level
+of control. You have been taking your medicines very reliably and have not
+missed any doses. Your sleep has been badly disturbed since you changed to
+rotating shift work, and poor sleep is a recognised trigger for seizures. Your
+recent MRI scan of the brain was normal. Increase lamotrigine from 75 mg to
+100 mg twice a day. Continue taking sodium valproate 500 mg twice a day, with
+no change to your current dose. Do not drive, and remember that you are
+legally required to inform the DVLA about your seizures. Avoid swimming or
+having a bath unless somebody else is nearby. You have been given the contact
+details of the specialist epilepsy nurse. We will see you in the clinic again
+in 4 months, or sooner if your seizures become more frequent.
+"""

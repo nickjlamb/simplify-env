@@ -1,0 +1,294 @@
+# Pilot notes 1 to 4. Synthetic. Written by hand for phase 0.
+# Line breaks inside the long texts are ignored when the file is loaded.
+
+[[note]]
+id = "pilot-0001"
+type = "discharge_summary"
+anchors = [
+  {id = "pneumonia", term = "pneumonia", synonyms = ["chest infection", "lung infection"]},
+  {id = "amoxicillin", term = "amoxicillin", synonyms = []},
+  {id = "paracetamol", term = "paracetamol", synonyms = []},
+  {id = "codeine", term = "codeine", synonyms = []},
+]
+quantities = [
+  {value = "500", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "amoxicillin"},
+  {value = "5", unit = "days", unit_aliases = ["day"], anchor = "amoxicillin"},
+  {value = "1", unit = "g", unit_aliases = ["gram", "grams"], anchor = "paracetamol"},
+]
+instructions = [
+  {action = "start", anchor = "amoxicillin"},
+  {action = "continue", anchor = "paracetamol"},
+  {action = "stop", anchor = "codeine"},
+]
+text = """
+Discharge summary. Mrs Example, aged 67, was admitted on 4 May with community
+acquired pneumonia affecting the right lower lobe, presenting with progressive
+breathlessness, productive cough and pyrexia. Chest radiography demonstrated
+consolidation consistent with the clinical diagnosis, and inflammatory markers
+were significantly elevated on admission. She received intravenous antibiotics
+for 2 days with satisfactory clinical and biochemical improvement, and oxygen
+saturations were maintained on room air prior to discharge. Medication changes
+on discharge: amoxicillin 500 mg three times a day has been commenced and
+should be continued for 5 days to complete the antibiotic course. Paracetamol
+1 g up to four times a day should continue as required for pyrexia or
+discomfort. Codeine has been discontinued because of constipation and
+excessive drowsiness. Adequate oral hydration and rest are advised. A repeat
+chest radiograph has been arranged in 6 weeks to confirm radiological
+resolution of the pneumonia. She has been advised to contact her general
+practitioner if her breathing deteriorates.
+"""
+child = """
+You were in hospital because you had pneumonia, which is a bad chest
+infection. A picture of your chest showed the infection in your right lung. We
+gave you strong medicine through a tube in your arm for 2 days. You got
+better, and now you are well enough to go home. Start taking amoxicillin 500
+mg three times a day for 5 days. You must take all of it, even when you feel
+well again. Continue taking paracetamol 1 g when you feel hot or when
+something hurts. You can take it up to four times in a day. Stop taking
+codeine, because it made you sleepy and upset your tummy. Drink lots of water
+and get lots of rest at home. You will have one more picture of your chest in
+6 weeks. Tell your doctor if it gets harder for you to breathe.
+"""
+teenager = """
+You were in hospital because you had pneumonia, which is an infection in your
+lung. A chest X-ray showed the infection in the lower part of your right lung.
+You had antibiotics through a drip for 2 days, and you got steadily better.
+Your oxygen level was normal before you left the hospital. Start taking
+amoxicillin 500 mg three times a day for 5 days. It is important that you
+finish the whole course of tablets. Continue taking paracetamol 1 g up to four
+times a day for fever or pain. Stop taking codeine, because it made you
+constipated and very sleepy. Drink plenty of fluids and make sure you get
+enough rest. You will have another chest X-ray in 6 weeks to check the
+pneumonia has cleared. Call your GP if your breathing starts to get worse.
+"""
+adult = """
+You were admitted to hospital because you had pneumonia, which is an infection
+in the lower part of your right lung. A chest X-ray showed the infection, and
+your blood tests showed that your body was fighting it. We gave you
+antibiotics through a drip for 2 days, and both your symptoms and your blood
+tests improved. Your oxygen level was normal without extra oxygen before you
+went home. Start taking amoxicillin 500 mg three times a day for 5 days, so
+that you complete the full course of antibiotics. Continue taking paracetamol
+1 g up to four times a day whenever you have a fever or discomfort. Stop
+taking codeine, because it was causing constipation and making you very
+sleepy. Drink plenty of fluids and allow yourself time to rest. You will have
+another chest X-ray in 6 weeks to confirm that the pneumonia has completely
+cleared. Contact your GP if your breathing becomes more difficult.
+"""
+
+[[note]]
+id = "pilot-0002"
+type = "clinic_letter"
+anchors = [
+  {id = "atrial-fibrillation", term = "atrial fibrillation", synonyms = ["irregular heartbeat"]},
+  {id = "stroke", term = "stroke", synonyms = []},
+  {id = "apixaban", term = "apixaban", synonyms = []},
+  {id = "aspirin", term = "aspirin", synonyms = []},
+  {id = "bisoprolol", term = "bisoprolol", synonyms = []},
+]
+quantities = [
+  {value = "5", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "apixaban"},
+  {value = "2.5", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "bisoprolol"},
+]
+instructions = [
+  {action = "start", anchor = "apixaban"},
+  {action = "stop", anchor = "aspirin"},
+  {action = "increase", anchor = "bisoprolol"},
+]
+text = """
+Cardiology clinic letter. Diagnosis: atrial fibrillation. I reviewed Mr
+Example, aged 72, in the cardiology outpatient clinic on 9 June following
+referral for intermittent palpitations and progressive fatigue over several
+months. Electrocardiography today confirmed atrial fibrillation with a
+ventricular rate of 104 beats per minute, and transthoracic echocardiography
+demonstrated preserved left ventricular systolic function without significant
+valvular abnormality. His blood pressure was satisfactory. Because atrial
+fibrillation substantially increases the risk of thromboembolic stroke, I have
+recommended formal anticoagulation in preference to antiplatelet therapy.
+Management plan: apixaban 5 mg twice a day has been commenced to reduce the
+risk of stroke. Aspirin should be discontinued, as it provides no additional
+benefit once anticoagulation with apixaban is established. Bisoprolol should
+be increased from 1.25 mg to 2.5 mg once a day to improve control of the
+ventricular rate. He has been counselled to report any unusual bleeding or
+bruising to his general practitioner. I will review him in clinic in 3 months
+with repeat electrocardiography.
+"""
+child = """
+You came to the heart clinic because your heart does not beat in a steady way.
+Doctors call this atrial fibrillation, and it can make you feel very tired. It
+can also give you a funny feeling in your chest. We did a test on your heart
+today, and it was beating too fast. The other parts of your heart are working
+well, which is good news. This problem can cause a stroke if we do not treat
+it. A stroke is when blood can not reach part of the brain. We want to keep
+you safe, so you need a new medicine. Start taking apixaban 5 mg twice a day
+to keep your blood thin. Stop taking aspirin, because you do not need it now.
+Increase bisoprolol to 2.5 mg once a day to slow your heart down. Tell your
+doctor if you bleed or if you get a lot of bruises. We will see you at the
+clinic again in 3 months.
+"""
+teenager = """
+You came to the heart clinic because you have atrial fibrillation, which means
+your heartbeat is not regular. For some months you have felt tired and noticed
+a fluttering feeling in your chest. A heart tracing today showed the problem,
+and your heart was beating faster than normal. Your blood pressure was fine,
+and a scan showed that your heart is pumping well. This rhythm makes a stroke
+more likely, so you need a medicine to thin your blood. Start taking apixaban
+5 mg twice a day to cut the risk of a stroke. Stop taking aspirin, because you
+will not need it once you are on apixaban. Increase bisoprolol to 2.5 mg once
+a day to slow your heart rate. Tell your GP if you notice any unusual bleeding
+or bruising. We will see you in the clinic again in 3 months.
+"""
+adult = """
+You came to the heart clinic because you have atrial fibrillation, which is an
+irregular heartbeat. For several months you have noticed a fluttering feeling
+in your chest and you have felt increasingly tired. A heart tracing today
+confirmed the irregular heartbeat and showed that your heart was beating
+faster than normal. Your blood pressure was satisfactory, and an ultrasound
+scan showed that your heart is pumping well and its valves are healthy. This
+heart rhythm makes a stroke more likely, so we recommend a medicine that thins
+your blood. Start taking apixaban 5 mg twice a day to reduce the risk of a
+stroke. Stop taking aspirin, because it gives you no extra benefit once you
+are taking apixaban. Increase bisoprolol from 1.25 mg to 2.5 mg once a day to
+slow your heart rate down. Tell your GP if you notice any unusual bleeding or
+bruising. We will see you in the clinic again in 3 months and repeat the heart
+tracing.
+"""
+
+[[note]]
+id = "pilot-0003"
+type = "gp_medication_change"
+anchors = [
+  {id = "cholesterol", term = "cholesterol", synonyms = []},
+  {id = "simvastatin", term = "simvastatin", synonyms = []},
+  {id = "atorvastatin", term = "atorvastatin", synonyms = []},
+  {id = "muscle-pain", term = "muscle pain", synonyms = ["muscle aches", "sore muscles"]},
+]
+quantities = [
+  {value = "6.8", unit = "mmol/L", unit_aliases = [], anchor = "cholesterol"},
+  {value = "20", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "atorvastatin"},
+]
+instructions = [
+  {action = "stop", anchor = "simvastatin"},
+  {action = "start", anchor = "atorvastatin"},
+]
+text = """
+Dear Mrs Example, I am writing regarding your recent blood results and a
+proposed alteration to your regular medication. Your total cholesterol was 6.8
+mmol/L, which remains considerably higher than the recommended target.
+Persistently elevated cholesterol increases the long term risk of
+cardiovascular disease, including heart attack and stroke. You have been
+taking simvastatin for 2 years, but unfortunately it has not reduced your
+cholesterol sufficiently despite regular use. I would therefore recommend
+changing to a more effective alternative. Please discontinue simvastatin from
+today and commence atorvastatin 20 mg once a day, preferably taken in the
+evening. An electronic prescription has been forwarded to your nominated
+pharmacy. A minority of patients experience muscle aches while taking this
+medication, so please inform the surgery promptly if you develop any
+unexplained muscle pain or weakness. We will repeat your cholesterol
+measurement in 3 months to assess your response to the new treatment. Yours
+sincerely, your GP.
+"""
+child = """
+This letter is about your blood test and a change to your tablets. Your
+cholesterol was 6.8 mmol/L, and that number is too high. Cholesterol is a kind
+of fat that is carried round in your blood. Too much of it can harm your heart
+when you get older. You have taken simvastatin for 2 years, but it has not
+helped enough. Stop taking simvastatin from today, because we have a better
+tablet for you. Start taking atorvastatin 20 mg once a day, and take it in the
+evening. Your new tablets are waiting for you at your pharmacy. A few people
+get sore muscles when they take this medicine. Tell us fast if you get muscle
+pain or if you feel weak. We will test your cholesterol again in 3 months.
+Then we will know if the new tablet is working well.
+"""
+teenager = """
+This letter is about your blood test and a change to your regular tablets.
+Your cholesterol was 6.8 mmol/L, which is still higher than it should be. Over
+many years, high cholesterol can lead to heart attacks and strokes. You have
+taken simvastatin for 2 years, but it has not lowered your level enough. Stop
+taking simvastatin from today, because another tablet should work better.
+Start taking atorvastatin 20 mg once a day, and take it in the evening. Your
+new prescription has been sent to your usual pharmacy. A few people get muscle
+pain while they take this medicine. Tell the surgery quickly if you get muscle
+pain or feel weak for no clear reason. We will test your cholesterol again in
+3 months to see how the new tablet is working.
+"""
+adult = """
+I am writing about your recent blood results and a change that I would like to
+make to your regular tablets. Your cholesterol was 6.8 mmol/L, which is still
+considerably higher than the recommended level. Over many years, a high
+cholesterol level makes heart attacks and strokes more likely. You have taken
+simvastatin regularly for 2 years, but it has not brought your level down far
+enough. Stop taking simvastatin from today, because a different tablet should
+work better for you. Start taking atorvastatin 20 mg once a day, preferably in
+the evening. A prescription has been sent electronically to your usual
+pharmacy. A small number of people get muscle pain while they are taking this
+medicine. Tell the surgery promptly if you develop any muscle pain or weakness
+that you can not explain. We will measure your cholesterol again in 3 months
+to see how well the new tablet is working.
+"""
+
+[[note]]
+id = "pilot-0004"
+type = "imaging_report"
+anchors = [
+  {id = "kidney-stone", term = "kidney stone", synonyms = ["stone"]},
+  {id = "ureter", term = "ureter", synonyms = ["tube from the kidney"]},
+  {id = "hydronephrosis", term = "hydronephrosis", synonyms = ["swelling of the kidney", "swollen kidney"]},
+  {id = "bladder", term = "bladder", synonyms = []},
+]
+quantities = [
+  {value = "6", unit = "mm", unit_aliases = ["millimetres", "millimetre"], anchor = "kidney-stone"},
+]
+instructions = []
+text = """
+Computed tomography of the kidneys, ureters and bladder. Clinical indication:
+acute onset left sided flank pain radiating to the groin, with suspected
+kidney stone. Technique: unenhanced low dose helical acquisition through the
+abdomen and pelvis. Findings: there is a 6 mm kidney stone within the distal
+left ureter, immediately proximal to its junction with the bladder. This is
+associated with mild hydronephrosis and minor perinephric stranding on the
+left, but there is no radiological evidence of superimposed infection. The
+right kidney and right ureter are unremarkable, with no additional calculi
+identified. The bladder is unremarkable. The liver, spleen, pancreas and
+gallbladder demonstrate normal appearances within the limitations of an
+unenhanced examination. The appendix is normal, and no destructive bony
+abnormality is identified. Conclusion: obstructing 6 mm stone in the distal
+left ureter with mild secondary hydronephrosis. Calculi of this size
+frequently pass spontaneously without surgical intervention. Urological follow
+up is recommended.
+"""
+child = """
+You had a scan of your tummy because your left side was hurting a lot. The
+scan found a kidney stone, and the stone is 6 mm wide. That is very small,
+about as big as a pea. It is stuck in the ureter, which is the tube from the
+kidney to the bladder. The stone is near the end of the tube, close to the
+bladder. It makes the kidney swell a little, and doctors call this
+hydronephrosis. The scan did not find any infection, which is good news. Your
+right kidney is fine, and it has no stones in it. Your bladder is fine, and
+the rest of your tummy looks fine too. A stone this small often comes out by
+itself when you pee. This means you may not need to have an operation. The
+kidney doctors will see you soon to check on you.
+"""
+teenager = """
+This is the report of a CT scan of your kidneys and your bladder. You had the
+scan because of sudden pain in your left side. The scan shows a 6 mm kidney
+stone near the bottom of the left ureter. The ureter is the tube from the
+kidney to the bladder, and the stone is partly blocking it. This is causing
+mild hydronephrosis, which is a slight swelling of the kidney. There is no
+sign of any infection around the kidney. Your right kidney looks normal, and
+no other stones were found. Your bladder and the other organs in your tummy
+all look normal. Your bones look normal on the scan as well. A stone of this
+size often passes by itself without an operation. The kidney specialists will
+arrange to see you for follow up.
+"""
+adult = """
+This is the report of a CT scan of your kidneys, your bladder and the tubes
+that connect them. You had the scan because of sudden pain in your left side
+that spread towards your groin. The scan shows a 6 mm kidney stone in the
+lower end of the left ureter, which is the tube from the kidney to the
+bladder. The stone is sitting just above the point where this tube joins the
+bladder. It is partly blocking the tube and causing mild hydronephrosis, which
+means a slight swelling of the kidney. There is no evidence of infection around the kidney, and your right kidney and its tube look completely normal, with no other stones. Your bladder, liver, spleen, pancreas, gallbladder, appendix and
+bones all look normal on this scan. A stone of this size frequently passes naturally without the need for an operation. The report recommends that the
+kidney specialists arrange to follow you up.
+"""

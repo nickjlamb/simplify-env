@@ -1,0 +1,244 @@
+# Pilot notes 5 to 8. Synthetic. Written by hand for phase 0.
+# Line breaks inside the long texts are ignored when the file is loaded.
+
+[[note]]
+id = "pilot-0005"
+type = "lab_result_letter"
+anchors = [
+  {id = "anaemia", term = "anaemia", synonyms = ["low blood count"]},
+  {id = "haemoglobin", term = "haemoglobin", synonyms = []},
+  {id = "ferrous-sulfate", term = "ferrous sulfate", synonyms = ["iron tablets"]},
+  {id = "tea", term = "tea", synonyms = []},
+]
+quantities = [
+  {value = "98", unit = "g/L", unit_aliases = [], anchor = "haemoglobin"},
+  {value = "200", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "ferrous-sulfate"},
+]
+instructions = [
+  {action = "start", anchor = "ferrous-sulfate"},
+  {action = "do not", anchor = "tea"},
+]
+text = """
+Dear Mr Example, thank you for attending the surgery for your blood tests last
+week. The results demonstrate iron deficiency anaemia, which requires both
+treatment and further investigation. Your haemoglobin was 98 g/L, which is
+below the normal reference range of 130 to 170, and your ferritin, which
+reflects the iron stored in the body, was also significantly reduced. These
+findings are consistent with the tiredness and exertional breathlessness you
+described during your consultation. Anaemia of this type is ordinarily treated
+with oral iron tablets. Please commence ferrous sulfate 200 mg once a day,
+ideally taken on an empty stomach with a glass of orange juice to improve
+absorption. The tablets commonly cause darkening of the stools, which is
+entirely harmless. Do not take the tablets together with tea, as tea
+substantially reduces the amount of iron absorbed. We will repeat your blood
+count in 8 weeks. I have additionally referred you for further investigations
+to establish the underlying cause of the iron deficiency. Yours sincerely,
+your GP.
+"""
+child = """
+Thank you for coming to see us for your blood tests last week. The tests show
+that you have anaemia, which means your blood is low in iron. Your haemoglobin
+was 98 g/L, and that is lower than it should be. Haemoglobin is the part of
+your blood that carries air round your body. This is why you feel tired and
+why you get out of breath. Start taking ferrous sulfate 200 mg once a day to
+give you more iron. Take your iron tablets before you eat, with a glass of
+orange juice. The tablets will make your poo look dark, but that is okay. Do
+not take the tablets with tea, because tea stops the iron from working. We
+will test your blood again in 8 weeks to see if it is better. You will have
+some more tests to find out why your iron is low.
+"""
+adult = """
+Thank you for coming to the surgery for your blood tests last week. The
+results show that you have anaemia caused by a shortage of iron, and this
+needs both treatment and further tests. Your haemoglobin was 98 g/L, which is
+below the normal range, and the amount of iron stored in your body was also
+low. Haemoglobin is the substance in your blood that carries oxygen around
+your body. These results explain why you have been feeling tired and getting
+out of breath when you are active. Start taking ferrous sulfate 200 mg once a
+day, ideally on an empty stomach with a glass of orange juice. The tablets
+often turn your stools a darker colour, and this is completely harmless. Do
+not take the tablets with tea, because tea greatly reduces the amount of iron
+that your body absorbs. We will repeat your blood count in 8 weeks. You have
+also been referred for further tests to find out what is causing the shortage
+of iron.
+"""
+
+[[note]]
+id = "pilot-0006"
+type = "discharge_summary"
+anchors = [
+  {id = "asthma", term = "asthma", synonyms = []},
+  {id = "prednisolone", term = "prednisolone", synonyms = ["steroid tablets"]},
+  {id = "salbutamol", term = "salbutamol", synonyms = ["blue inhaler", "reliever inhaler"]},
+  {id = "beclometasone", term = "beclometasone", synonyms = ["brown inhaler", "preventer inhaler"]},
+]
+quantities = [
+  {value = "40", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "prednisolone"},
+  {value = "5", unit = "days", unit_aliases = ["day"], anchor = "prednisolone"},
+  {value = "2", unit = "puffs", unit_aliases = ["puff"], anchor = "beclometasone"},
+]
+instructions = [
+  {action = "start", anchor = "prednisolone"},
+  {action = "continue", anchor = "salbutamol"},
+  {action = "increase", anchor = "beclometasone"},
+]
+text = """
+Discharge summary. Miss Example, aged 24, was admitted on 11 October with an
+acute exacerbation of asthma precipitated by a viral respiratory tract
+infection. On presentation she was audibly wheezy and breathless at rest, with
+a peak expiratory flow substantially below her personal best. She received
+nebulised bronchodilators and supplementary oxygen, with progressive
+improvement over 24 hours. Her inhaler technique was reviewed and corrected by
+the respiratory specialist nurse prior to discharge. Medication on discharge:
+prednisolone 40 mg once a day has been commenced and should be continued for 5
+days. Salbutamol should continue to be used as required for wheeze or
+breathlessness. Beclometasone should be increased to 2 puffs twice a day to
+improve overall control of her asthma. She has been provided with a
+personalised written asthma action plan. She should attend her GP practice
+nurse within 2 days of discharge for a post admission review, and should
+telephone 999 immediately if her reliever inhaler is not providing adequate
+relief.
+"""
+child = """
+You were in hospital because your asthma got very bad after a chest bug. It
+was hard for you to breathe, even when you were sitting still. We gave you air
+and medicine to breathe in through a mask. You got better and better over the
+next 24 hours. The nurse checked how you use your inhalers before you went
+home. Start taking prednisolone 40 mg once a day, and take it for 5 days.
+Continue using salbutamol, your blue inhaler, when it is hard to breathe.
+Increase beclometasone, your brown inhaler, to 2 puffs twice a day. This will
+help to keep your asthma calm from now on. You have a plan on paper that tells
+you what to do. See the nurse at your doctor's in the next 2 days for a check.
+Call 999 right away if your blue inhaler does not help you.
+"""
+adult = """
+You were admitted to hospital because your asthma became much worse after a
+chest infection caused by a virus. When you arrived you were wheezy and short
+of breath even while resting, and your breathing test was well below your
+usual best. We treated you with oxygen and with medicine breathed in through a
+mask, and you improved steadily over 24 hours. The specialist nurse checked
+and corrected the way you use your inhalers before you went home. Start taking
+prednisolone 40 mg once a day for 5 days. Continue using salbutamol whenever
+you are wheezy or short of breath. Increase beclometasone to 2 puffs twice a
+day to give you better overall control of your asthma. You have been given a
+personal written plan that explains how to manage your asthma. See the nurse
+at your GP practice within 2 days of going home for a review. Telephone 999
+immediately if your reliever inhaler is not giving you enough relief.
+"""
+
+[[note]]
+id = "pilot-0007"
+type = "clinic_letter"
+anchors = [
+  {id = "diabetes", term = "diabetes", synonyms = []},
+  {id = "metformin", term = "metformin", synonyms = []},
+  {id = "gliclazide", term = "gliclazide", synonyms = []},
+  {id = "hypoglycaemia", term = "hypoglycaemia", synonyms = ["low blood sugar", "hypos"]},
+]
+quantities = [
+  {value = "1000", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "metformin"},
+  {value = "40", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "gliclazide"},
+]
+instructions = [
+  {action = "increase", anchor = "metformin"},
+  {action = "reduce", anchor = "gliclazide"},
+]
+text = """
+Diabetes clinic letter. I reviewed Mr Example, aged 58, in the diabetes
+outpatient clinic on 2 September. His glycaemic control has deteriorated
+progressively over the preceding year, and his most recent glycated
+haemoglobin measurement was considerably above his individualised target. He
+additionally reports recurrent episodes of symptomatic hypoglycaemia in the
+late afternoon, characterised by sweating and tremulousness. His weight has
+remained stable, his renal function is satisfactory, and examination of his
+feet revealed no evidence of neuropathy or ulceration. Management plan:
+metformin should be increased from 500 mg to 1000 mg twice a day with meals.
+Gliclazide should be reduced from 80 mg to 40 mg each morning, as this
+medication is the probable cause of the hypoglycaemia. He has been reminded to
+check his capillary blood glucose before driving. He has been referred to the
+specialist dietitian for individual dietary advice. I will review him again in
+4 months with a repeat blood test.
+"""
+child = """
+You came to the diabetes clinic so that we could check how you are doing. Your
+blood sugar has been too high for most of this year. Your last big sugar test
+was too high as well. On some days your sugar has dropped too low in the
+afternoon. Doctors call this hypoglycaemia, and it made you feel sweaty and
+shaky. Your weight is fine, your kidneys are fine and your feet are fine too.
+Increase metformin to 1000 mg twice a day, and take it with your meals. Reduce
+gliclazide to 40 mg each morning, because this tablet made your sugar too low.
+Check your sugar with a finger test before you drive a car. You will see a
+food expert who will help you with what you eat. We will see you again in 4
+months and test your blood again.
+"""
+adult = """
+You came to the diabetes clinic for a review of your treatment. Your blood
+sugar control has become gradually worse over the past year, and your most
+recent long term sugar test was well above your personal target. You have also
+had repeated episodes of hypoglycaemia, which means low blood sugar, during
+the late afternoon. These episodes made you sweaty and shaky. Your weight has
+stayed the same, your kidneys are working well and your feet showed no signs
+of damage. Increase metformin from 500 mg to 1000 mg twice a day, taken with
+meals. Reduce gliclazide from 80 mg to 40 mg each morning, because this
+medicine is the most likely cause of your low blood sugar. Remember to check
+your blood sugar with a finger prick test before you drive. You have been
+referred to a specialist dietitian for personal advice about your diet. We
+will see you again in 4 months and repeat your blood test.
+"""
+
+[[note]]
+id = "pilot-0008"
+type = "gp_medication_change"
+anchors = [
+  {id = "hypertension", term = "hypertension", synonyms = ["high blood pressure"]},
+  {id = "ramipril", term = "ramipril", synonyms = []},
+  {id = "amlodipine", term = "amlodipine", synonyms = []},
+  {id = "ibuprofen", term = "ibuprofen", synonyms = []},
+]
+quantities = [
+  {value = "10", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "ramipril"},
+  {value = "5", unit = "mg", unit_aliases = ["milligrams", "milligram"], anchor = "amlodipine"},
+]
+instructions = [
+  {action = "increase", anchor = "ramipril"},
+  {action = "continue", anchor = "amlodipine"},
+  {action = "do not", anchor = "ibuprofen"},
+]
+text = """
+Dear Mr Example, thank you for submitting your home blood pressure
+measurements. Your average reading was 156/94, which indicates that your
+hypertension remains inadequately controlled on your present treatment. I
+would therefore recommend an adjustment to your medication. Please increase
+ramipril from 5 mg to 10 mg once a day. Amlodipine 5 mg once a day should
+continue unchanged. Your most recent kidney function test was satisfactory, so
+this adjustment is considered appropriate. Please do not take ibuprofen or
+similar anti-inflammatory painkillers, because they can elevate blood pressure
+and adversely affect kidney function, particularly in combination with
+ramipril. Paracetamol is a safer alternative for pain relief. Please arrange a
+blood test for 2 weeks after starting the higher dose, so that we can reassess
+your kidney function and potassium level. Continue recording your blood
+pressure at home and submit a further set of readings in 4 weeks. Yours
+sincerely, your GP.
+"""
+child = """
+Thank you for sending us the blood pressure numbers that you took at home.
+They show that your high blood pressure is still too high. This means we need
+to change one of your tablets. Increase ramipril to 10 mg once a day, starting
+from today. Continue taking amlodipine 5 mg once a day, the same as before.
+Your kidney blood test was fine, so this change is safe for you. Do not take
+ibuprofen, because it can make your blood pressure worse. It can also hurt
+your kidneys, so please keep away from it. Paracetamol is a safer tablet to
+take when you have pain. Have a blood test 2 weeks after you start the new
+dose. This test will check that your kidneys are still working well. Keep
+writing down your blood pressure at home, and send us your numbers in 4 weeks.
+"""
+adult = """
+Thank you for sending in your home blood pressure readings. Your average reading shows that your high blood pressure is still not under control on your current tablets, so your treatment needs to change. Increase
+ramipril from 5 mg to 10 mg once a day. Continue taking amlodipine 5 mg once a
+day exactly as before. Your most recent kidney blood test was normal, so this change is safe for you. Do not take ibuprofen or similar
+anti-inflammatory painkillers, because they can push your blood pressure up
+and harm your kidneys, especially together with ramipril. Paracetamol is a safer choice when you need pain relief. Book a blood test for 2 weeks
+after you start the bigger dose, so that we can check your kidneys and your
+potassium level again. Carry on recording your blood pressure at home, and
+send us another set of readings in 4 weeks.
+"""
