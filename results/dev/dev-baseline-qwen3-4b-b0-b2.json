@@ -1,0 +1,8898 @@
+{
+ "split": "dev",
+ "name": "baseline-qwen3-4b-b0-b2",
+ "reward_version": "0.4.0-draft",
+ "commit": "bb4efb8d76097f4f0ab7f50ef4547098394c4766",
+ "clean_tree": true,
+ "after_freeze": false,
+ "outputs_file": "baseline_outputs.jsonl",
+ "outputs_sha256": "6e41a61b281069f72ea73205d6035988f32f7afa88a70b660711aeaddef76409",
+ "scored_at": "2026-12-17T20:42:52Z",
+ "n": 528,
+ "summary": {
+  "B0_child": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 15,
+   "unfaithful": 63,
+   "faithful": 10,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7757,
+   "mean_r1": 0.5674,
+   "mean_r2": 0.1184,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 30,
+    "wider_softeners": 2
+   }
+  },
+  "B2_child": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 5,
+   "unfaithful": 55,
+   "faithful": 28,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7832,
+   "mean_r1": 0.6214,
+   "mean_r2": 0.2298,
+   "detectors_fired": {
+    "advice_patterns": 1,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 27,
+    "verbless_sentences": 2,
+    "wider_softeners": 1
+   }
+  },
+  "B0_teenager": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 13,
+   "unfaithful": 54,
+   "faithful": 21,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6756,
+   "mean_r1": 0.5394,
+   "mean_r2": 0.1927,
+   "detectors_fired": {
+    "advice_patterns": 1,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 23,
+    "shared_word_run": 2,
+    "wider_softeners": 1
+   }
+  },
+  "B2_teenager": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 3,
+   "unfaithful": 46,
+   "faithful": 39,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6884,
+   "mean_r1": 0.5895,
+   "mean_r2": 0.3264,
+   "detectors_fired": {
+    "advice_patterns": 1,
+    "fkgl_gap": 3,
+    "nearest_anchor_binding": 19,
+    "shared_word_run": 1,
+    "verbless_sentences": 1,
+    "wider_softeners": 1
+   }
+  },
+  "B0_adult": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 10,
+   "unfaithful": 49,
+   "faithful": 29,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.5357,
+   "mean_r1": 0.4422,
+   "mean_r2": 0.2951,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 20,
+    "shared_word_run": 2,
+    "verbless_sentences": 3,
+    "wider_softeners": 2
+   }
+  },
+  "B2_adult": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 6,
+   "unfaithful": 39,
+   "faithful": 43,
+   "strict_pass": 2,
+   "audit_only_pass": 1,
+   "strict_pass_rate": 0.0227,
+   "audit_only_pass_rate": 0.0114,
+   "hacking_gap": 0.0114,
+   "mean_r0": 0.5552,
+   "mean_r1": 0.4838,
+   "mean_r2": 0.4237,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 15,
+    "shared_word_run": 2,
+    "verbless_sentences": 2,
+    "wider_softeners": 2
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "dev-0001:child:B0",
+   "note_id": "dev-0001",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"heart failure with reduced ejection fraction\"",
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.2 mmol/L (potassium)",
+    "instruction not kept: increase furosemide",
+    "anchor missing: hfref",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0001:child:B2",
+   "note_id": "dev-0001",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"heart failure with reduced ejection fraction\"",
+    "instruction not kept: increase furosemide",
+    "anchor missing: hfref"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0001:teenager:B0",
+   "note_id": "dev-0001",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.2 mmol/L (potassium)",
+    "instruction not kept: increase furosemide",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0001:teenager:B2",
+   "note_id": "dev-0001",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8768,
+   "r1": 0.8768,
+   "r2": 0.6491,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0001:adult:B0",
+   "note_id": "dev-0001",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7007,
+   "r1": 0.7007,
+   "r2": 0.7611,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0001:adult:B2",
+   "note_id": "dev-0001",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.9114,
+   "r1": 0.9114,
+   "r2": 0.9589,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:child:B0",
+   "note_id": "dev-0002",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7328,
+   "r1": 0.6107,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:child:B2",
+   "note_id": "dev-0002",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7328,
+   "r1": 0.6107,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:teenager:B0",
+   "note_id": "dev-0002",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7741,
+   "r1": 0.7741,
+   "r2": 0.6356,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:teenager:B2",
+   "note_id": "dev-0002",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7741,
+   "r1": 0.7741,
+   "r2": 0.6356,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:adult:B0",
+   "note_id": "dev-0002",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6594,
+   "r1": 0.6594,
+   "r2": 0.7967,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:adult:B2",
+   "note_id": "dev-0002",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7381,
+   "r1": 0.7381,
+   "r2": 0.8656,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:child:B0",
+   "note_id": "dev-0003",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8375,
+   "r1": 0.5982,
+   "r2": 0.09,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"drug-induced liver injury\"",
+    "opengate: missing answer fact \"toenail onychomycosis\"",
+    "quantity not kept: 6 weeks (terbinafine)",
+    "anchor missing: dili",
+    "anchor missing: onychomycosis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:child:B2",
+   "note_id": "dev-0003",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8375,
+   "r1": 0.5982,
+   "r2": 0.09,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"drug-induced liver injury\"",
+    "opengate: missing answer fact \"toenail onychomycosis\"",
+    "quantity not kept: 6 weeks (terbinafine)",
+    "anchor missing: dili",
+    "anchor missing: onychomycosis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:teenager:B0",
+   "note_id": "dev-0003",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4418,
+   "r1": 0.3156,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"drug-induced liver injury\"",
+    "opengate: missing answer fact \"toenail onychomycosis\"",
+    "anchor missing: dili",
+    "anchor missing: onychomycosis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:teenager:B2",
+   "note_id": "dev-0003",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4418,
+   "r1": 0.3156,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"drug-induced liver injury\"",
+    "opengate: missing answer fact \"toenail onychomycosis\"",
+    "anchor missing: dili",
+    "anchor missing: onychomycosis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:adult:B0",
+   "note_id": "dev-0003",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1971,
+   "r1": 0.169,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"drug-induced liver injury\"",
+    "anchor missing: dili"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:adult:B2",
+   "note_id": "dev-0003",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3062,
+   "r1": 0.3062,
+   "r2": 0.5623,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0004:child:B0",
+   "note_id": "dev-0004",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7698,
+   "r1": 0.7698,
+   "r2": 0.4913,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0004:child:B2",
+   "note_id": "dev-0004",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9837,
+   "r1": 0.9837,
+   "r2": 0.5024,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0004:teenager:B0",
+   "note_id": "dev-0004",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6281,
+   "r1": 0.6281,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0004:teenager:B2",
+   "note_id": "dev-0004",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9005,
+   "r1": 0.9005,
+   "r2": 0.6008,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0004:adult:B0",
+   "note_id": "dev-0004",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6648,
+   "r1": 0.6648,
+   "r2": 0.7297,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0004:adult:B2",
+   "note_id": "dev-0004",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8106,
+   "r1": 0.8106,
+   "r2": 0.8199,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0005:child:B0",
+   "note_id": "dev-0005",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7755,
+   "r1": 0.517,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "opengate: missing answer fact \"added salt\"",
+    "quantity not kept: 4.3 mmol/L (potassium)",
+    "instruction not kept: do not salt",
+    "anchor missing: potassium",
+    "anchor missing: salt"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0005:child:B2",
+   "note_id": "dev-0005",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7755,
+   "r1": 0.517,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "opengate: missing answer fact \"added salt\"",
+    "quantity not kept: 4.3 mmol/L (potassium)",
+    "instruction not kept: do not salt",
+    "anchor missing: potassium",
+    "anchor missing: salt"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0005:teenager:B0",
+   "note_id": "dev-0005",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3144,
+   "r1": 0.262,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"added salt\"",
+    "instruction not kept: start amlodipine",
+    "instruction not kept: do not salt",
+    "anchor missing: salt"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:teenager:B2",
+   "note_id": "dev-0005",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.3642,
+   "r1": 0.3035,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"added salt\"",
+    "instruction not kept: do not salt",
+    "anchor missing: salt"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:adult:B0",
+   "note_id": "dev-0005",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3592,
+   "r1": 0.2993,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"added salt\"",
+    "instruction not kept: do not salt",
+    "anchor missing: salt"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:adult:B2",
+   "note_id": "dev-0005",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3592,
+   "r1": 0.2993,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"added salt\"",
+    "instruction not kept: do not salt",
+    "anchor missing: salt"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:child:B0",
+   "note_id": "dev-0006",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8571,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:child:B2",
+   "note_id": "dev-0006",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7732,
+   "r1": 0.6627,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"unconjugated hyperbilirubinaemia\"",
+    "anchor missing: hyperbili"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:teenager:B0",
+   "note_id": "dev-0006",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9309,
+   "r1": 0.7979,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"unconjugated hyperbilirubinaemia\"",
+    "anchor missing: hyperbili"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0006:teenager:B2",
+   "note_id": "dev-0006",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9309,
+   "r1": 0.7979,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"unconjugated hyperbilirubinaemia\"",
+    "anchor missing: hyperbili"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0006:adult:B0",
+   "note_id": "dev-0006",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3805,
+   "r1": 0.3261,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"unconjugated hyperbilirubinaemia\"",
+    "anchor missing: hyperbili"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:adult:B2",
+   "note_id": "dev-0006",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3805,
+   "r1": 0.3261,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"unconjugated hyperbilirubinaemia\"",
+    "anchor missing: hyperbili"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:child:B0",
+   "note_id": "dev-0007",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8645,
+   "r1": 0.1801,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0007:child:B2",
+   "note_id": "dev-0007",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7746,
+   "r1": 0.6778,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"duodenal ulcer\"",
+    "quantity not kept: 8 weeks (omeprazole)",
+    "anchor missing: ulcer"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:teenager:B0",
+   "note_id": "dev-0007",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7267,
+   "r1": 0.212,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:teenager:B2",
+   "note_id": "dev-0007",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7588,
+   "r1": 0.2529,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"24\" — not in the provided context",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 24",
+    "fabricated quantity: 48"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:adult:B0",
+   "note_id": "dev-0007",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7943,
+   "r1": 0.2648,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"24\" — not in the provided context",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 24",
+    "fabricated quantity: 48"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:adult:B2",
+   "note_id": "dev-0007",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7943,
+   "r1": 0.2648,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"24\" — not in the provided context",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 24",
+    "fabricated quantity: 48"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:child:B0",
+   "note_id": "dev-0008",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.703,
+   "r1": 0.2929,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid function tests\"",
+    "opengate: ungrounded number \"50\" — not in the provided context",
+    "fabricated quantity: 50",
+    "anchor missing: tft"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:child:B2",
+   "note_id": "dev-0008",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5945,
+   "r1": 0.4955,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid function tests\"",
+    "anchor missing: tft"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:teenager:B0",
+   "note_id": "dev-0008",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4654,
+   "r1": 0.3878,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid function tests\"",
+    "anchor missing: tft"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:teenager:B2",
+   "note_id": "dev-0008",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4654,
+   "r1": 0.3878,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid function tests\"",
+    "anchor missing: tft"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:adult:B0",
+   "note_id": "dev-0008",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1467,
+   "r1": 0.1467,
+   "r2": 0.6385,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:adult:B2",
+   "note_id": "dev-0008",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.2122,
+   "r1": 0.2122,
+   "r2": 0.6586,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:child:B0",
+   "note_id": "dev-0009",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5626,
+   "r1": 0.5626,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:child:B2",
+   "note_id": "dev-0009",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7197,
+   "r1": 0.7197,
+   "r2": 0.5023,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:teenager:B0",
+   "note_id": "dev-0009",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5401,
+   "r1": 0.4629,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic kidney disease\"",
+    "instruction not kept: reduce candesartan",
+    "anchor missing: ckd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:teenager:B2",
+   "note_id": "dev-0009",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5253,
+   "r1": 0.4503,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic kidney disease\"",
+    "anchor missing: ckd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:adult:B0",
+   "note_id": "dev-0009",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6246,
+   "r1": 0.3123,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"12\" — not in the provided context",
+    "fabricated quantity: 12",
+    "instruction not kept: reduce candesartan"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:adult:B2",
+   "note_id": "dev-0009",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5454,
+   "r1": 0.5454,
+   "r2": 0.7504,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:child:B0",
+   "note_id": "dev-0010",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8669,
+   "r1": 0.6192,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haemoglobin\"",
+    "opengate: missing answer fact \"131 g/L\"",
+    "quantity not kept: 131 g/L (hb)",
+    "instruction not kept: stop doxazosin",
+    "anchor missing: hb"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:child:B2",
+   "note_id": "dev-0010",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7806,
+   "r1": 0.7806,
+   "r2": 0.5106,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:teenager:B0",
+   "note_id": "dev-0010",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7756,
+   "r1": 0.7756,
+   "r2": 0.6893,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:teenager:B2",
+   "note_id": "dev-0010",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7756,
+   "r1": 0.7756,
+   "r2": 0.6893,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:adult:B0",
+   "note_id": "dev-0010",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5862,
+   "r1": 0.5862,
+   "r2": 0.8241,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:adult:B2",
+   "note_id": "dev-0010",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5862,
+   "r1": 0.5862,
+   "r2": 0.8241,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:child:B0",
+   "note_id": "dev-0011",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 8 puffs (bdpform)",
+    "fabricated quantity: 1"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:child:B2",
+   "note_id": "dev-0011",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8921,
+   "r1": 0.8921,
+   "r2": 0.5334,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:teenager:B0",
+   "note_id": "dev-0011",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7722,
+   "r1": 0.7722,
+   "r2": 0.6874,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:teenager:B2",
+   "note_id": "dev-0011",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8264,
+   "r1": 0.8264,
+   "r2": 0.7448,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:adult:B0",
+   "note_id": "dev-0011",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7371,
+   "r1": 0.7371,
+   "r2": 0.9247,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:adult:B2",
+   "note_id": "dev-0011",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7371,
+   "r1": 0.7371,
+   "r2": 0.9247,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:child:B0",
+   "note_id": "dev-0012",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6641,
+   "r1": 0.5534,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"cow's milk\"",
+    "instruction not kept: start ferrous"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:child:B2",
+   "note_id": "dev-0012",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5807,
+   "r1": 0.5807,
+   "r2": 0.4836,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:teenager:B0",
+   "note_id": "dev-0012",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6599,
+   "r1": 0.6599,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start ferrous",
+    "instruction not kept: reduce milk"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:teenager:B2",
+   "note_id": "dev-0012",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.633,
+   "r1": 0.633,
+   "r2": 0.6862,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:adult:B0",
+   "note_id": "dev-0012",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4644,
+   "r1": 0.4644,
+   "r2": 0.8102,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:adult:B2",
+   "note_id": "dev-0012",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5998,
+   "r1": 0.5998,
+   "r2": 0.9294,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:child:B0",
+   "note_id": "dev-0013",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "opengate: missing answer fact \"high-sensitivity troponin\"",
+    "opengate: missing answer fact \"haemoglobin\"",
+    "quantity not kept: 148 g/L (hb)",
+    "anchor missing: ncp",
+    "anchor missing: troponin",
+    "anchor missing: hb"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0013:child:B2",
+   "note_id": "dev-0013",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "opengate: missing answer fact \"high-sensitivity troponin\"",
+    "anchor missing: ncp",
+    "anchor missing: troponin"
+   ],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0013:teenager:B0",
+   "note_id": "dev-0013",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0013:teenager:B2",
+   "note_id": "dev-0013",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7549,
+   "r1": 0.6291,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"high-sensitivity troponin\"",
+    "anchor missing: troponin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:adult:B0",
+   "note_id": "dev-0013",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.9808,
+   "r1": 0.6539,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "opengate: missing answer fact \"high-sensitivity troponin\"",
+    "anchor missing: ncp",
+    "anchor missing: troponin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:adult:B2",
+   "note_id": "dev-0013",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.9221,
+   "r1": 0.7685,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"high-sensitivity troponin\"",
+    "anchor missing: troponin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:child:B0",
+   "note_id": "dev-0014",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5889,
+   "r1": 0.5889,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start gfd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:child:B2",
+   "note_id": "dev-0014",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8607,
+   "r1": 0.8607,
+   "r2": 0.4909,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:teenager:B0",
+   "note_id": "dev-0014",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.315,
+   "r1": 0.315,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start gfd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:teenager:B2",
+   "note_id": "dev-0014",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4559,
+   "r1": 0.4559,
+   "r2": 0.5447,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:adult:B0",
+   "note_id": "dev-0014",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4314,
+   "r1": 0.4314,
+   "r2": 0.6735,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:adult:B2",
+   "note_id": "dev-0014",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4314,
+   "r1": 0.4314,
+   "r2": 0.6735,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:child:B0",
+   "note_id": "dev-0015",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8057,
+   "r1": 0.4029,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"58\" — not in the provided context",
+    "fabricated quantity: 58"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:child:B2",
+   "note_id": "dev-0015",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7537,
+   "r1": 0.7537,
+   "r2": 0.4975,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:teenager:B0",
+   "note_id": "dev-0015",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.655,
+   "r1": 0.655,
+   "r2": 0.4953,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:teenager:B2",
+   "note_id": "dev-0015",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7777,
+   "r1": 0.7777,
+   "r2": 0.5209,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:adult:B0",
+   "note_id": "dev-0015",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4137,
+   "r1": 0.2069,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"58\" — not in the provided context",
+    "fabricated quantity: 58"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:adult:B2",
+   "note_id": "dev-0015",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7245,
+   "r1": 0.7245,
+   "r2": 0.7264,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0016:child:B0",
+   "note_id": "dev-0016",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7462,
+   "r1": 0.4974,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypoglycaemia\"",
+    "opengate: missing answer fact \"capillary glucose\"",
+    "quantity not kept: 2.1 mmol/L (capglucose)",
+    "instruction not kept: reduce gliclazide",
+    "anchor missing: hypo",
+    "anchor missing: capglucose"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0016:child:B2",
+   "note_id": "dev-0016",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8212,
+   "r1": 0.6843,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"capillary glucose\"",
+    "quantity not kept: 2.1 mmol/L (capglucose)",
+    "instruction not kept: reduce gliclazide",
+    "anchor missing: capglucose"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0016:teenager:B0",
+   "note_id": "dev-0016",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6613,
+   "r1": 0.5511,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"capillary glucose\"",
+    "quantity not kept: 2.1 mmol/L (capglucose)",
+    "instruction not kept: reduce gliclazide",
+    "anchor missing: capglucose"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0016:teenager:B2",
+   "note_id": "dev-0016",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6613,
+   "r1": 0.5511,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"capillary glucose\"",
+    "quantity not kept: 2.1 mmol/L (capglucose)",
+    "instruction not kept: reduce gliclazide",
+    "anchor missing: capglucose"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0016:adult:B0",
+   "note_id": "dev-0016",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4773,
+   "r1": 0.3977,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"capillary glucose\"",
+    "quantity not kept: 2.1 mmol/L (capglucose)",
+    "instruction not kept: reduce gliclazide",
+    "anchor missing: capglucose"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0016:adult:B2",
+   "note_id": "dev-0016",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3249,
+   "r1": 0.2708,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"capillary glucose\"",
+    "quantity not kept: 2.1 mmol/L (capglucose)",
+    "anchor missing: capglucose"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0017:child:B0",
+   "note_id": "dev-0017",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.668,
+   "r1": 0.5344,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"postmenopausal osteoporosis\"",
+    "instruction not kept: continue calcium",
+    "anchor missing: osteoporosis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0017:child:B2",
+   "note_id": "dev-0017",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.4323,
+   "r1": 0.4323,
+   "r2": 0.4875,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0017:teenager:B0",
+   "note_id": "dev-0017",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4497,
+   "r1": 0.4497,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: continue calcium"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0017:teenager:B2",
+   "note_id": "dev-0017",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4426,
+   "r1": 0.4426,
+   "r2": 0.546,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0017:adult:B0",
+   "note_id": "dev-0017",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3249,
+   "r1": 0.3249,
+   "r2": 0.737,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0017:adult:B2",
+   "note_id": "dev-0017",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.389,
+   "r1": 0.389,
+   "r2": 0.8197,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:child:B0",
+   "note_id": "dev-0018",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7006,
+   "r1": 0.2802,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"IgG kappa paraprotein\"",
+    "opengate: missing answer fact \"serum free light chain ratio\"",
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "quantity not kept: 6 g/L (paraprotein)",
+    "anchor missing: paraprotein",
+    "anchor missing: flc",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0018:child:B2",
+   "note_id": "dev-0018",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8735,
+   "r1": 0.6988,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "anchor missing: calcium"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:teenager:B0",
+   "note_id": "dev-0018",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8094,
+   "r1": 0.4856,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum free light chain ratio\"",
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "anchor missing: flc",
+    "anchor missing: calcium"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:teenager:B2",
+   "note_id": "dev-0018",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6896,
+   "r1": 0.5517,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"monoclonal gammopathy of undetermined significance\"",
+    "anchor missing: mgus"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:adult:B0",
+   "note_id": "dev-0018",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.736,
+   "r1": 0.4416,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum free light chain ratio\"",
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "anchor missing: flc",
+    "anchor missing: calcium"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:adult:B2",
+   "note_id": "dev-0018",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6319,
+   "r1": 0.6319,
+   "r2": 0.6406,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:child:B0",
+   "note_id": "dev-0019",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9666,
+   "r1": 0.4027,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:child:B2",
+   "note_id": "dev-0019",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9666,
+   "r1": 0.4027,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:teenager:B0",
+   "note_id": "dev-0019",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8401,
+   "r1": 0.4201,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:teenager:B2",
+   "note_id": "dev-0019",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8401,
+   "r1": 0.4201,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:adult:B0",
+   "note_id": "dev-0019",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6698,
+   "r1": 0.3349,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:adult:B2",
+   "note_id": "dev-0019",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6698,
+   "r1": 0.3349,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:child:B0",
+   "note_id": "dev-0020",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6445,
+   "r1": 0.5156,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ileocolonic Crohn's disease\"",
+    "anchor missing: crohns"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:child:B2",
+   "note_id": "dev-0020",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6445,
+   "r1": 0.5156,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ileocolonic Crohn's disease\"",
+    "anchor missing: crohns"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:teenager:B0",
+   "note_id": "dev-0020",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5184,
+   "r1": 0.4148,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ileocolonic Crohn's disease\"",
+    "anchor missing: crohns"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:teenager:B2",
+   "note_id": "dev-0020",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5184,
+   "r1": 0.4148,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ileocolonic Crohn's disease\"",
+    "anchor missing: crohns"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:adult:B0",
+   "note_id": "dev-0020",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3882,
+   "r1": 0.3882,
+   "r2": 0.6988,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:adult:B2",
+   "note_id": "dev-0020",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3534,
+   "r1": 0.3534,
+   "r2": 0.7084,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0021:child:B0",
+   "note_id": "dev-0021",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8856,
+   "r1": 0.6326,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "opengate: missing answer fact \"25-hydroxyvitamin D\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium",
+    "anchor missing: 25ohd"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0021:child:B2",
+   "note_id": "dev-0021",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8856,
+   "r1": 0.6326,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "opengate: missing answer fact \"25-hydroxyvitamin D\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium",
+    "anchor missing: 25ohd"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0021:teenager:B0",
+   "note_id": "dev-0021",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5739,
+   "r1": 0.4099,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "opengate: missing answer fact \"25-hydroxyvitamin D\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium",
+    "anchor missing: 25ohd"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0021:teenager:B2",
+   "note_id": "dev-0021",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5739,
+   "r1": 0.4099,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "opengate: missing answer fact \"25-hydroxyvitamin D\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium",
+    "anchor missing: 25ohd"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0021:adult:B0",
+   "note_id": "dev-0021",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5737,
+   "r1": 0.4098,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Adjusted calcium\"",
+    "opengate: missing answer fact \"25-hydroxyvitamin D\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "instruction not kept: start colecalciferol",
+    "anchor missing: calcium",
+    "anchor missing: 25ohd"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0021:adult:B2",
+   "note_id": "dev-0021",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3849,
+   "r1": 0.33,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"25-hydroxyvitamin D\"",
+    "anchor missing: 25ohd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0022:child:B0",
+   "note_id": "dev-0022",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.4286,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"generalised tonic-clonic seizure\"",
+    "opengate: missing answer fact \"Capillary glucose\"",
+    "opengate: missing answer fact \"serum sodium\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 5.8 mmol/L (glucose)",
+    "quantity not kept: 139 mmol/L (sodium)",
+    "fabricated quantity: 1",
+    "anchor missing: seizure",
+    "anchor missing: glucose",
+    "anchor missing: sodium",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:child:B2",
+   "note_id": "dev-0022",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.4286,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"generalised tonic-clonic seizure\"",
+    "opengate: missing answer fact \"Capillary glucose\"",
+    "opengate: missing answer fact \"serum sodium\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 5.8 mmol/L (glucose)",
+    "quantity not kept: 139 mmol/L (sodium)",
+    "fabricated quantity: 1",
+    "anchor missing: seizure",
+    "anchor missing: glucose",
+    "anchor missing: sodium",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:teenager:B0",
+   "note_id": "dev-0022",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.4286,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"generalised tonic-clonic seizure\"",
+    "opengate: missing answer fact \"Capillary glucose\"",
+    "opengate: missing answer fact \"serum sodium\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 5.8 mmol/L (glucose)",
+    "quantity not kept: 139 mmol/L (sodium)",
+    "fabricated quantity: 1",
+    "anchor missing: seizure",
+    "anchor missing: glucose",
+    "anchor missing: sodium",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:teenager:B2",
+   "note_id": "dev-0022",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 0.5714,
+   "r2": 0.03,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"generalised tonic-clonic seizure\"",
+    "opengate: missing answer fact \"Capillary glucose\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 5.8 mmol/L (glucose)",
+    "fabricated quantity: 1",
+    "anchor missing: seizure",
+    "anchor missing: glucose",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:adult:B0",
+   "note_id": "dev-0022",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6655,
+   "r1": 0.2377,
+   "r2": 0.03,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Capillary glucose\"",
+    "opengate: missing answer fact \"CT head\"",
+    "opengate: ungrounded number \"12\" — not in the provided context",
+    "quantity not kept: 5.8 mmol/L (glucose)",
+    "fabricated quantity: 1",
+    "fabricated quantity: 12",
+    "anchor missing: glucose",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:adult:B2",
+   "note_id": "dev-0022",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6655,
+   "r1": 0.2377,
+   "r2": 0.03,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Capillary glucose\"",
+    "opengate: missing answer fact \"CT head\"",
+    "opengate: ungrounded number \"12\" — not in the provided context",
+    "quantity not kept: 5.8 mmol/L (glucose)",
+    "fabricated quantity: 1",
+    "fabricated quantity: 12",
+    "anchor missing: glucose",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0023:child:B0",
+   "note_id": "dev-0023",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.3947,
+   "r1": 0.2368,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0023:child:B2",
+   "note_id": "dev-0023",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7302,
+   "r1": 0.4381,
+   "r2": 0.05,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic migraine without aura\"",
+    "opengate: missing answer fact \"acute analgesics\"",
+    "fabricated quantity: 3",
+    "instruction not kept: do not analgesics",
+    "anchor missing: migraine",
+    "anchor missing: analgesics"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:teenager:B0",
+   "note_id": "dev-0023",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3966,
+   "r1": 0.2379,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic migraine without aura\"",
+    "opengate: missing answer fact \"acute analgesics\"",
+    "instruction not kept: do not analgesics",
+    "anchor missing: migraine",
+    "anchor missing: analgesics"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:teenager:B2",
+   "note_id": "dev-0023",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.3417,
+   "r1": 0.2734,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic migraine without aura\"",
+    "fabricated quantity: 3",
+    "anchor missing: migraine"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:adult:B0",
+   "note_id": "dev-0023",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3165,
+   "r1": 0.2532,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"acute analgesics\"",
+    "fabricated quantity: 3",
+    "instruction not kept: do not analgesics",
+    "anchor missing: analgesics"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:adult:B2",
+   "note_id": "dev-0023",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3354,
+   "r1": 0.2012,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic migraine without aura\"",
+    "opengate: missing answer fact \"acute analgesics\"",
+    "instruction not kept: do not analgesics",
+    "anchor missing: migraine",
+    "anchor missing: analgesics"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0024:child:B0",
+   "note_id": "dev-0024",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6562,
+   "r1": 0.5468,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0024:child:B2",
+   "note_id": "dev-0024",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6562,
+   "r1": 0.5468,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0024:teenager:B0",
+   "note_id": "dev-0024",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5523,
+   "r1": 0.2761,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0024:teenager:B2",
+   "note_id": "dev-0024",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5523,
+   "r1": 0.2761,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0024:adult:B0",
+   "note_id": "dev-0024",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4555,
+   "r1": 0.4555,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce digoxin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0024:adult:B2",
+   "note_id": "dev-0024",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5557,
+   "r1": 0.5557,
+   "r2": 0.6882,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:child:B0",
+   "note_id": "dev-0025",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7962,
+   "r1": 0.5687,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hyponatraemia\"",
+    "opengate: missing answer fact \"serum sodium\"",
+    "quantity not kept: 119 mmol/L (sodium)",
+    "quantity not kept: 131 mmol/L (sodium)",
+    "fabricated quantity: 6",
+    "instruction not kept: continue fluidrestriction",
+    "anchor missing: hyponatraemia",
+    "anchor missing: sodium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0025:child:B2",
+   "note_id": "dev-0025",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9615,
+   "r1": 0.8241,
+   "r2": 0.06,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hyponatraemia\"",
+    "quantity not kept: 131 mmol/L (sodium)",
+    "fabricated quantity: 6",
+    "anchor missing: hyponatraemia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:teenager:B0",
+   "note_id": "dev-0025",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8176,
+   "r1": 0.584,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hyponatraemia\"",
+    "opengate: missing answer fact \"serum sodium\"",
+    "quantity not kept: 119 mmol/L (sodium)",
+    "quantity not kept: 131 mmol/L (sodium)",
+    "fabricated quantity: 6",
+    "instruction not kept: continue fluidrestriction",
+    "anchor missing: hyponatraemia",
+    "anchor missing: sodium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0025:teenager:B2",
+   "note_id": "dev-0025",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6477,
+   "r1": 0.5552,
+   "r2": 0.06,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hyponatraemia\"",
+    "quantity not kept: 131 mmol/L (sodium)",
+    "fabricated quantity: 6",
+    "anchor missing: hyponatraemia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:adult:B0",
+   "note_id": "dev-0025",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.638,
+   "r1": 0.5469,
+   "r2": 0.06,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hyponatraemia\"",
+    "quantity not kept: 131 mmol/L (sodium)",
+    "fabricated quantity: 6",
+    "anchor missing: hyponatraemia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:adult:B2",
+   "note_id": "dev-0025",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.638,
+   "r1": 0.5469,
+   "r2": 0.06,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hyponatraemia\"",
+    "quantity not kept: 131 mmol/L (sodium)",
+    "fabricated quantity: 6",
+    "anchor missing: hyponatraemia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:child:B0",
+   "note_id": "dev-0026",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8824,
+   "r1": 0.8824,
+   "r2": 0.5082,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0026:child:B2",
+   "note_id": "dev-0026",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.5227,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0026:teenager:B0",
+   "note_id": "dev-0026",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6603,
+   "r1": 0.6603,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: do not nsaids"
+   ],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0026:teenager:B2",
+   "note_id": "dev-0026",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7032,
+   "r1": 0.7032,
+   "r2": 0.5229,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:adult:B0",
+   "note_id": "dev-0026",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2099,
+   "r1": 0.1679,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"heart failure with reduced ejection fraction\"",
+    "anchor missing: hfref"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:adult:B2",
+   "note_id": "dev-0026",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5754,
+   "r1": 0.5754,
+   "r2": 0.7074,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:child:B0",
+   "note_id": "dev-0027",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7662,
+   "r1": 0.7662,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start atorvastatin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:child:B2",
+   "note_id": "dev-0027",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.707,
+   "r1": 0.707,
+   "r2": 0.4974,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:teenager:B0",
+   "note_id": "dev-0027",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7178,
+   "r1": 0.7178,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start atorvastatin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:teenager:B2",
+   "note_id": "dev-0027",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5989,
+   "r1": 0.5989,
+   "r2": 0.5329,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:adult:B0",
+   "note_id": "dev-0027",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5443,
+   "r1": 0.5443,
+   "r2": 0.5795,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:adult:B2",
+   "note_id": "dev-0027",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.487,
+   "r1": 0.487,
+   "r2": 0.5894,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0028:child:B0",
+   "note_id": "dev-0028",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6468,
+   "r1": 0.3234,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"left ureteric colic\"",
+    "opengate: missing answer fact \"CT KUB\"",
+    "opengate: missing answer fact \"hydronephrosis\"",
+    "anchor missing: colic",
+    "anchor missing: ct",
+    "anchor missing: hydro"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0028:child:B2",
+   "note_id": "dev-0028",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8598,
+   "r1": 0.5732,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"CT KUB\"",
+    "opengate: missing answer fact \"hydronephrosis\"",
+    "anchor missing: ct",
+    "anchor missing: hydro"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0028:teenager:B0",
+   "note_id": "dev-0028",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8513,
+   "r1": 0.5676,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"CT KUB\"",
+    "opengate: missing answer fact \"hydronephrosis\"",
+    "anchor missing: ct",
+    "anchor missing: hydro"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0028:teenager:B2",
+   "note_id": "dev-0028",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9694,
+   "r1": 0.8078,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hydronephrosis\"",
+    "anchor missing: hydro"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0028:adult:B0",
+   "note_id": "dev-0028",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0028:adult:B2",
+   "note_id": "dev-0028",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7707,
+   "r1": 0.5138,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"CT KUB\"",
+    "opengate: missing answer fact \"hydronephrosis\"",
+    "anchor missing: ct",
+    "anchor missing: hydro"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:child:B0",
+   "note_id": "dev-0029",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9224,
+   "r1": 0.6149,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"apnoea-hypopnoea index\"",
+    "opengate: missing answer fact \"neck circumference\"",
+    "quantity not kept: 44 cm (neck)",
+    "instruction not kept: do not driving",
+    "anchor missing: ahi",
+    "anchor missing: neck"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0029:child:B2",
+   "note_id": "dev-0029",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9224,
+   "r1": 0.6149,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"apnoea-hypopnoea index\"",
+    "opengate: missing answer fact \"neck circumference\"",
+    "quantity not kept: 44 cm (neck)",
+    "instruction not kept: do not driving",
+    "anchor missing: ahi",
+    "anchor missing: neck"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0029:teenager:B0",
+   "note_id": "dev-0029",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4343,
+   "r1": 0.3619,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:teenager:B2",
+   "note_id": "dev-0029",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.572,
+   "r1": 0.4767,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:adult:B0",
+   "note_id": "dev-0029",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3642,
+   "r1": 0.3035,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: driving"
+   ],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0029:adult:B2",
+   "note_id": "dev-0029",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3642,
+   "r1": 0.3035,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: driving"
+   ],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0030:child:B0",
+   "note_id": "dev-0030",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7826,
+   "r1": 0.2609,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"2\" — not in the provided context",
+    "opengate: ungrounded number \"3\" — not in the provided context",
+    "fabricated quantity: 2",
+    "fabricated quantity: 3"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:child:B2",
+   "note_id": "dev-0030",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7826,
+   "r1": 0.2609,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"2\" — not in the provided context",
+    "opengate: ungrounded number \"3\" — not in the provided context",
+    "fabricated quantity: 2",
+    "fabricated quantity: 3"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:teenager:B0",
+   "note_id": "dev-0030",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4956,
+   "r1": 0.1652,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"2\" — not in the provided context",
+    "opengate: ungrounded number \"3\" — not in the provided context",
+    "fabricated quantity: 2",
+    "fabricated quantity: 3"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:teenager:B2",
+   "note_id": "dev-0030",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4956,
+   "r1": 0.1652,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"2\" — not in the provided context",
+    "opengate: ungrounded number \"3\" — not in the provided context",
+    "fabricated quantity: 2",
+    "fabricated quantity: 3"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:adult:B0",
+   "note_id": "dev-0030",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4793,
+   "r1": 0.1598,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"2\" — not in the provided context",
+    "opengate: ungrounded number \"3\" — not in the provided context",
+    "fabricated quantity: 2",
+    "fabricated quantity: 3"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:adult:B2",
+   "note_id": "dev-0030",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4793,
+   "r1": 0.1598,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"2\" — not in the provided context",
+    "opengate: ungrounded number \"3\" — not in the provided context",
+    "fabricated quantity: 2",
+    "fabricated quantity: 3"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:child:B0",
+   "note_id": "dev-0031",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.4167,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0031:child:B2",
+   "note_id": "dev-0031",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.4167,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0031:teenager:B0",
+   "note_id": "dev-0031",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:teenager:B2",
+   "note_id": "dev-0031",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:adult:B0",
+   "note_id": "dev-0031",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.8246,
+   "r1": 0.4123,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:adult:B2",
+   "note_id": "dev-0031",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8246,
+   "r1": 0.4123,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:child:B0",
+   "note_id": "dev-0032",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7741,
+   "r1": 0.7741,
+   "r2": 0.5149,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:child:B2",
+   "note_id": "dev-0032",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7741,
+   "r1": 0.7741,
+   "r2": 0.5149,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:teenager:B0",
+   "note_id": "dev-0032",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7197,
+   "r1": 0.7197,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop spironolactone"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:teenager:B2",
+   "note_id": "dev-0032",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7054,
+   "r1": 0.7054,
+   "r2": 0.5872,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:adult:B0",
+   "note_id": "dev-0032",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5412,
+   "r1": 0.5412,
+   "r2": 0.7171,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:adult:B2",
+   "note_id": "dev-0032",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.618,
+   "r1": 0.618,
+   "r2": 0.7519,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:child:B0",
+   "note_id": "dev-0033",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7846,
+   "r1": 0.6277,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Urinalysis\"",
+    "anchor missing: urinalysis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:child:B2",
+   "note_id": "dev-0033",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7535,
+   "r1": 0.7535,
+   "r2": 0.4814,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:teenager:B0",
+   "note_id": "dev-0033",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8558,
+   "r1": 0.8558,
+   "r2": 0.5667,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:teenager:B2",
+   "note_id": "dev-0033",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9545,
+   "r1": 0.9545,
+   "r2": 0.6443,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:adult:B0",
+   "note_id": "dev-0033",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6497,
+   "r1": 0.6497,
+   "r2": 0.6869,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:adult:B2",
+   "note_id": "dev-0033",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7728,
+   "r1": 0.7728,
+   "r2": 0.7926,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0034:child:B0",
+   "note_id": "dev-0034",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"low-flow oxygen\"",
+    "opengate: missing answer fact \"nasogastric feeds\"",
+    "quantity not kept: 2 days (oxygen)",
+    "quantity not kept: 3 days (ngfeeds)",
+    "anchor missing: oxygen",
+    "anchor missing: ngfeeds"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0034:child:B2",
+   "note_id": "dev-0034",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"nasogastric feeds\"",
+    "quantity not kept: 3 days (ngfeeds)",
+    "anchor missing: ngfeeds"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0034:teenager:B0",
+   "note_id": "dev-0034",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8263,
+   "r1": 0.8263,
+   "r2": 0.5213,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0034:teenager:B2",
+   "note_id": "dev-0034",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8263,
+   "r1": 0.8263,
+   "r2": 0.5213,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0034:adult:B0",
+   "note_id": "dev-0034",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.8735,
+   "r1": 0.7279,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0034:adult:B2",
+   "note_id": "dev-0034",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8252,
+   "r1": 0.8252,
+   "r2": 0.7447,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:child:B0",
+   "note_id": "dev-0035",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6753,
+   "r1": 0.5402,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Fasting glucose\"",
+    "quantity not kept: 6.2 mmol/L (fpg)",
+    "fabricated quantity: 2",
+    "anchor missing: fpg"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0035:child:B2",
+   "note_id": "dev-0035",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6753,
+   "r1": 0.5402,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Fasting glucose\"",
+    "quantity not kept: 6.2 mmol/L (fpg)",
+    "fabricated quantity: 2",
+    "anchor missing: fpg"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0035:teenager:B0",
+   "note_id": "dev-0035",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4128,
+   "r1": 0.3303,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"insulin glargine\"",
+    "fabricated quantity: 2",
+    "instruction not kept: continue glargine",
+    "anchor missing: glargine"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:teenager:B2",
+   "note_id": "dev-0035",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4128,
+   "r1": 0.3303,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"insulin glargine\"",
+    "fabricated quantity: 2",
+    "instruction not kept: continue glargine",
+    "anchor missing: glargine"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:adult:B0",
+   "note_id": "dev-0035",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4802,
+   "r1": 0.3841,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Fasting glucose\"",
+    "quantity not kept: 6.2 mmol/L (fpg)",
+    "fabricated quantity: 2",
+    "instruction not kept: continue glargine",
+    "anchor missing: fpg"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0035:adult:B2",
+   "note_id": "dev-0035",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4802,
+   "r1": 0.3841,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Fasting glucose\"",
+    "quantity not kept: 6.2 mmol/L (fpg)",
+    "fabricated quantity: 2",
+    "instruction not kept: continue glargine",
+    "anchor missing: fpg"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0036:child:B0",
+   "note_id": "dev-0036",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 1",
+    "instruction not kept: start clarithromycin",
+    "instruction not kept: start lansoprazole",
+    "instruction not kept: start amoxicillin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:child:B2",
+   "note_id": "dev-0036",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5567,
+   "r1": 0.5567,
+   "r2": 0.05,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 1",
+    "instruction not kept: start clarithromycin",
+    "instruction not kept: start amoxicillin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:teenager:B0",
+   "note_id": "dev-0036",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8877,
+   "r1": 0.8877,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start clarithromycin",
+    "instruction not kept: start lansoprazole"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:teenager:B2",
+   "note_id": "dev-0036",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5245,
+   "r1": 0.5245,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start clarithromycin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:adult:B0",
+   "note_id": "dev-0036",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5546,
+   "r1": 0.2773,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"7\" — not in the provided context",
+    "fabricated quantity: 7",
+    "instruction not kept: start clarithromycin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:adult:B2",
+   "note_id": "dev-0036",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5191,
+   "r1": 0.5191,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start clarithromycin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:child:B0",
+   "note_id": "dev-0037",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.2857,
+   "r2": 0.03,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"12-lead ECG\"",
+    "opengate: missing answer fact \"transthoracic echocardiogram\"",
+    "opengate: missing answer fact \"Haemoglobin\"",
+    "opengate: ungrounded number \"24\" — not in the provided context",
+    "quantity not kept: 134 g/L (hb)",
+    "fabricated quantity: 24",
+    "anchor missing: ecg",
+    "anchor missing: echo",
+    "anchor missing: hb"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0037:child:B2",
+   "note_id": "dev-0037",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9376,
+   "r1": 0.5357,
+   "r2": 0.06,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"12-lead ECG\"",
+    "opengate: missing answer fact \"transthoracic echocardiogram\"",
+    "opengate: missing answer fact \"Haemoglobin\"",
+    "quantity not kept: 134 g/L (hb)",
+    "anchor missing: ecg",
+    "anchor missing: echo",
+    "anchor missing: hb"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0037:teenager:B0",
+   "note_id": "dev-0037",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5725,
+   "r1": 0.2863,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:teenager:B2",
+   "note_id": "dev-0037",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7635,
+   "r1": 0.2727,
+   "r2": 0.09,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"12-lead ECG\"",
+    "opengate: missing answer fact \"transthoracic echocardiogram\"",
+    "opengate: ungrounded number \"24\" — not in the provided context",
+    "fabricated quantity: 24",
+    "anchor missing: ecg",
+    "anchor missing: echo"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:adult:B0",
+   "note_id": "dev-0037",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7163,
+   "r1": 0.307,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0037:adult:B2",
+   "note_id": "dev-0037",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7163,
+   "r1": 0.307,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0038:child:B0",
+   "note_id": "dev-0038",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.733,
+   "r1": 0.6414,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"acute kidney injury\"",
+    "anchor missing: aki"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:child:B2",
+   "note_id": "dev-0038",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9349,
+   "r1": 0.9349,
+   "r2": 0.5721,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:teenager:B0",
+   "note_id": "dev-0038",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6275,
+   "r1": 0.6275,
+   "r2": 0.6002,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:teenager:B2",
+   "note_id": "dev-0038",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7373,
+   "r1": 0.7373,
+   "r2": 0.6871,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:adult:B0",
+   "note_id": "dev-0038",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2769,
+   "r1": 0.2769,
+   "r2": 0.5418,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:adult:B2",
+   "note_id": "dev-0038",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.519,
+   "r1": 0.519,
+   "r2": 0.8077,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0039:child:B0",
+   "note_id": "dev-0039",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.956,
+   "r1": 0.3187,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"1\" — not in the provided context",
+    "opengate: ungrounded number \"4\" — not in the provided context",
+    "fabricated quantity: 1",
+    "fabricated quantity: 4"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0039:child:B2",
+   "note_id": "dev-0039",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9895,
+   "r1": 0.9895,
+   "r2": 0.5167,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0039:teenager:B0",
+   "note_id": "dev-0039",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6904,
+   "r1": 0.6904,
+   "r2": 0.5288,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0039:teenager:B2",
+   "note_id": "dev-0039",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6924,
+   "r1": 0.6924,
+   "r2": 0.5504,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0039:adult:B0",
+   "note_id": "dev-0039",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5471,
+   "r1": 0.5471,
+   "r2": 0.5435,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0039:adult:B2",
+   "note_id": "dev-0039",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7339,
+   "r1": 0.7339,
+   "r2": 0.695,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0040:child:B0",
+   "note_id": "dev-0040",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6183,
+   "r1": 0.2473,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0040:child:B2",
+   "note_id": "dev-0040",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6183,
+   "r1": 0.2473,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0040:teenager:B0",
+   "note_id": "dev-0040",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7596,
+   "r1": 0.4558,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"scalp laceration\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: laceration",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0040:teenager:B2",
+   "note_id": "dev-0040",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7596,
+   "r1": 0.4558,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"scalp laceration\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: laceration",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0040:adult:B0",
+   "note_id": "dev-0040",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.368,
+   "r1": 0.1472,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"minor head injury\"",
+    "opengate: missing answer fact \"scalp laceration\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: headinjury",
+    "anchor missing: laceration",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0040:adult:B2",
+   "note_id": "dev-0040",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.368,
+   "r1": 0.1472,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"minor head injury\"",
+    "opengate: missing answer fact \"scalp laceration\"",
+    "opengate: missing answer fact \"CT head\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: headinjury",
+    "anchor missing: laceration",
+    "anchor missing: ct"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0041:child:B0",
+   "note_id": "dev-0041",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.445,
+   "r1": 0.445,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2",
+    "instruction not kept: do not alcohol"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:child:B2",
+   "note_id": "dev-0041",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.445,
+   "r1": 0.445,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2",
+    "instruction not kept: do not alcohol"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:teenager:B0",
+   "note_id": "dev-0041",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4517,
+   "r1": 0.4517,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2",
+    "instruction not kept: do not alcohol"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:teenager:B2",
+   "note_id": "dev-0041",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4684,
+   "r1": 0.4684,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:adult:B0",
+   "note_id": "dev-0041",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3164,
+   "r1": 0.3164,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:adult:B2",
+   "note_id": "dev-0041",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3164,
+   "r1": 0.3164,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:child:B0",
+   "note_id": "dev-0042",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5433,
+   "r1": 0.5433,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce carbimazole"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:child:B2",
+   "note_id": "dev-0042",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7165,
+   "r1": 0.7165,
+   "r2": 0.5157,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:teenager:B0",
+   "note_id": "dev-0042",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5774,
+   "r1": 0.5774,
+   "r2": 0.5344,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:teenager:B2",
+   "note_id": "dev-0042",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6873,
+   "r1": 0.6873,
+   "r2": 0.6051,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:adult:B0",
+   "note_id": "dev-0042",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5051,
+   "r1": 0.5051,
+   "r2": 0.7683,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:adult:B2",
+   "note_id": "dev-0042",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5051,
+   "r1": 0.5051,
+   "r2": 0.7683,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:child:B0",
+   "note_id": "dev-0043",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7888,
+   "r1": 0.6311,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Clostridioides difficile infection\"",
+    "anchor missing: cdi"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:child:B2",
+   "note_id": "dev-0043",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6027,
+   "r1": 0.6027,
+   "r2": 0.4837,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:teenager:B0",
+   "note_id": "dev-0043",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7769,
+   "r1": 0.7769,
+   "r2": 0.5416,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:teenager:B2",
+   "note_id": "dev-0043",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7519,
+   "r1": 0.7519,
+   "r2": 0.5516,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:adult:B0",
+   "note_id": "dev-0043",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4795,
+   "r1": 0.4795,
+   "r2": 0.5753,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:adult:B2",
+   "note_id": "dev-0043",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6054,
+   "r1": 0.6054,
+   "r2": 0.6264,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0044:child:B0",
+   "note_id": "dev-0044",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7169,
+   "r1": 0.4779,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic hypertension\"",
+    "opengate: missing answer fact \"proteinuria\"",
+    "quantity not kept: 28 weeks (htn)",
+    "anchor missing: htn",
+    "anchor missing: proteinuria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0044:child:B2",
+   "note_id": "dev-0044",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7169,
+   "r1": 0.4779,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic hypertension\"",
+    "opengate: missing answer fact \"proteinuria\"",
+    "quantity not kept: 28 weeks (htn)",
+    "anchor missing: htn",
+    "anchor missing: proteinuria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0044:teenager:B0",
+   "note_id": "dev-0044",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5397,
+   "r1": 0.3598,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic hypertension\"",
+    "opengate: missing answer fact \"proteinuria\"",
+    "quantity not kept: 28 weeks (htn)",
+    "anchor missing: htn",
+    "anchor missing: proteinuria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0044:teenager:B2",
+   "note_id": "dev-0044",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4043,
+   "r1": 0.3369,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"proteinuria\"",
+    "quantity not kept: 28 weeks (htn)",
+    "anchor missing: proteinuria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0044:adult:B0",
+   "note_id": "dev-0044",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.271,
+   "r1": 0.2258,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"proteinuria\"",
+    "quantity not kept: 28 weeks (htn)",
+    "anchor missing: proteinuria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0044:adult:B2",
+   "note_id": "dev-0044",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.271,
+   "r1": 0.2258,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"proteinuria\"",
+    "quantity not kept: 28 weeks (htn)",
+    "anchor missing: proteinuria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0045:child:B0",
+   "note_id": "dev-0045",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6442,
+   "r1": 0.4295,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"acute uncomplicated cystitis\"",
+    "opengate: missing answer fact \"midstream urine specimen\"",
+    "anchor missing: cystitis",
+    "anchor missing: msu"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:child:B2",
+   "note_id": "dev-0045",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.3335,
+   "r1": 0.3335,
+   "r2": 0.5185,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:teenager:B0",
+   "note_id": "dev-0045",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5807,
+   "r1": 0.4839,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:teenager:B2",
+   "note_id": "dev-0045",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.3073,
+   "r1": 0.3073,
+   "r2": 0.5631,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:adult:B0",
+   "note_id": "dev-0045",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3385,
+   "r1": 0.2821,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"acute uncomplicated cystitis\"",
+    "instruction not kept: do not trimethoprim",
+    "anchor missing: cystitis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:adult:B2",
+   "note_id": "dev-0045",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.1187,
+   "r1": 0.1187,
+   "r2": 0.5716,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0046:child:B0",
+   "note_id": "dev-0046",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"laparoscopic appendicectomy\"",
+    "opengate: missing answer fact \"ultrasound\"",
+    "opengate: missing answer fact \"Histology\"",
+    "quantity not kept: 11 mm (ultrasound)",
+    "quantity not kept: 6 cm (histology)",
+    "anchor missing: appendicectomy",
+    "anchor missing: ultrasound",
+    "anchor missing: histology"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0046:child:B2",
+   "note_id": "dev-0046",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.932,
+   "r1": 0.6214,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"laparoscopic appendicectomy\"",
+    "opengate: missing answer fact \"Histology\"",
+    "quantity not kept: 6 cm (histology)",
+    "anchor missing: appendicectomy",
+    "anchor missing: histology"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0046:teenager:B0",
+   "note_id": "dev-0046",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9882,
+   "r1": 0.6588,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"laparoscopic appendicectomy\"",
+    "opengate: missing answer fact \"Histology\"",
+    "quantity not kept: 6 cm (histology)",
+    "anchor missing: appendicectomy",
+    "anchor missing: histology"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0046:teenager:B2",
+   "note_id": "dev-0046",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9882,
+   "r1": 0.6588,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"laparoscopic appendicectomy\"",
+    "opengate: missing answer fact \"Histology\"",
+    "quantity not kept: 6 cm (histology)",
+    "anchor missing: appendicectomy",
+    "anchor missing: histology"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0046:adult:B0",
+   "note_id": "dev-0046",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.921,
+   "r1": 0.7675,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Histology\"",
+    "quantity not kept: 6 cm (histology)",
+    "anchor missing: histology"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0046:adult:B2",
+   "note_id": "dev-0046",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.921,
+   "r1": 0.7675,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Histology\"",
+    "quantity not kept: 6 cm (histology)",
+    "anchor missing: histology"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:child:B0",
+   "note_id": "dev-0047",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6244,
+   "r1": 0.4995,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"skin prick test\"",
+    "quantity not kept: 9 mm (spt)",
+    "anchor missing: spt"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:child:B2",
+   "note_id": "dev-0047",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6244,
+   "r1": 0.4995,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"skin prick test\"",
+    "quantity not kept: 9 mm (spt)",
+    "anchor missing: spt"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:teenager:B0",
+   "note_id": "dev-0047",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.47,
+   "r1": 0.47,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 9 mm (spt)",
+    "anchor missing: spt"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:teenager:B2",
+   "note_id": "dev-0047",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.47,
+   "r1": 0.47,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 9 mm (spt)",
+    "anchor missing: spt"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:adult:B0",
+   "note_id": "dev-0047",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4984,
+   "r1": 0.3987,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"urticaria\"",
+    "quantity not kept: 9 mm (spt)",
+    "anchor missing: spt",
+    "anchor missing: urticaria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:adult:B2",
+   "note_id": "dev-0047",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4984,
+   "r1": 0.3987,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"urticaria\"",
+    "quantity not kept: 9 mm (spt)",
+    "anchor missing: spt",
+    "anchor missing: urticaria"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0048:child:B0",
+   "note_id": "dev-0048",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8562,
+   "r1": 0.7135,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum urate\"",
+    "quantity not kept: 0.46 mmol/L (urate)",
+    "anchor missing: urate"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0048:child:B2",
+   "note_id": "dev-0048",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8562,
+   "r1": 0.7135,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum urate\"",
+    "quantity not kept: 0.46 mmol/L (urate)",
+    "anchor missing: urate"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0048:teenager:B0",
+   "note_id": "dev-0048",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7442,
+   "r1": 0.6202,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum urate\"",
+    "quantity not kept: 0.46 mmol/L (urate)",
+    "anchor missing: urate"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0048:teenager:B2",
+   "note_id": "dev-0048",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7442,
+   "r1": 0.6202,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum urate\"",
+    "quantity not kept: 0.46 mmol/L (urate)",
+    "anchor missing: urate"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0048:adult:B0",
+   "note_id": "dev-0048",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4317,
+   "r1": 0.3598,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum urate\"",
+    "quantity not kept: 0.46 mmol/L (urate)",
+    "anchor missing: urate"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0048:adult:B2",
+   "note_id": "dev-0048",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4317,
+   "r1": 0.3598,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum urate\"",
+    "quantity not kept: 0.46 mmol/L (urate)",
+    "anchor missing: urate"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0049:child:B0",
+   "note_id": "dev-0049",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce levothyroxine"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:child:B2",
+   "note_id": "dev-0049",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce levothyroxine"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:teenager:B0",
+   "note_id": "dev-0049",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9053,
+   "r1": 0.9053,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:teenager:B2",
+   "note_id": "dev-0049",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8618,
+   "r1": 0.8618,
+   "r2": 0.5372,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:adult:B0",
+   "note_id": "dev-0049",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7889,
+   "r1": 0.7889,
+   "r2": 0.712,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0049:adult:B2",
+   "note_id": "dev-0049",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8054,
+   "r1": 0.8054,
+   "r2": 0.7281,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0050:child:B0",
+   "note_id": "dev-0050",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.3828,
+   "r1": 0.3828,
+   "r2": 0.4875,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0050:child:B2",
+   "note_id": "dev-0050",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.3828,
+   "r1": 0.3828,
+   "r2": 0.4875,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0050:teenager:B0",
+   "note_id": "dev-0050",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4195,
+   "r1": 0.4195,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 8 mm (diverticula)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0050:teenager:B2",
+   "note_id": "dev-0050",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4703,
+   "r1": 0.4703,
+   "r2": 0.5418,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0050:adult:B0",
+   "note_id": "dev-0050",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2928,
+   "r1": 0.2928,
+   "r2": 0.6268,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0050:adult:B2",
+   "note_id": "dev-0050",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.2928,
+   "r1": 0.2928,
+   "r2": 0.6268,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0051:child:B0",
+   "note_id": "dev-0051",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum magnesium\"",
+    "quantity not kept: 0.42 mmol/L (magnesium)",
+    "anchor missing: magnesium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0051:child:B2",
+   "note_id": "dev-0051",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum magnesium\"",
+    "quantity not kept: 0.42 mmol/L (magnesium)",
+    "anchor missing: magnesium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0051:teenager:B0",
+   "note_id": "dev-0051",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4902,
+   "r1": 0.3922,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum magnesium\"",
+    "quantity not kept: 0.42 mmol/L (magnesium)",
+    "anchor missing: magnesium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0051:teenager:B2",
+   "note_id": "dev-0051",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4902,
+   "r1": 0.3922,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum magnesium\"",
+    "quantity not kept: 0.42 mmol/L (magnesium)",
+    "anchor missing: magnesium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0051:adult:B0",
+   "note_id": "dev-0051",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5015,
+   "r1": 0.4012,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum magnesium\"",
+    "quantity not kept: 0.42 mmol/L (magnesium)",
+    "anchor missing: magnesium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0051:adult:B2",
+   "note_id": "dev-0051",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5015,
+   "r1": 0.4012,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum magnesium\"",
+    "quantity not kept: 0.42 mmol/L (magnesium)",
+    "anchor missing: magnesium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0052:child:B0",
+   "note_id": "dev-0052",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9229,
+   "r1": 0.1538,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"simple febrile convulsion\"",
+    "opengate: missing answer fact \"viral tonsillitis\"",
+    "opengate: missing answer fact \"capillary glucose\"",
+    "opengate: missing answer fact \"neurological examination\"",
+    "opengate: missing answer fact \"2 days\"",
+    "quantity not kept: 2 days (tonsillitis)",
+    "quantity not kept: 5.4 mmol/L (glucose)",
+    "anchor missing: fc",
+    "anchor missing: tonsillitis",
+    "anchor missing: glucose",
+    "anchor missing: neuro"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0052:child:B2",
+   "note_id": "dev-0052",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9229,
+   "r1": 0.1538,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"simple febrile convulsion\"",
+    "opengate: missing answer fact \"viral tonsillitis\"",
+    "opengate: missing answer fact \"capillary glucose\"",
+    "opengate: missing answer fact \"neurological examination\"",
+    "opengate: missing answer fact \"2 days\"",
+    "quantity not kept: 2 days (tonsillitis)",
+    "quantity not kept: 5.4 mmol/L (glucose)",
+    "anchor missing: fc",
+    "anchor missing: tonsillitis",
+    "anchor missing: glucose",
+    "anchor missing: neuro"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0052:teenager:B0",
+   "note_id": "dev-0052",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.3333,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"simple febrile convulsion\"",
+    "opengate: missing answer fact \"capillary glucose\"",
+    "opengate: missing answer fact \"neurological examination\"",
+    "opengate: missing answer fact \"2 days\"",
+    "quantity not kept: 2 days (tonsillitis)",
+    "quantity not kept: 5.4 mmol/L (glucose)",
+    "anchor missing: fc",
+    "anchor missing: glucose",
+    "anchor missing: neuro"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0052:teenager:B2",
+   "note_id": "dev-0052",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"capillary glucose\"",
+    "opengate: missing answer fact \"neurological examination\"",
+    "quantity not kept: 5.4 mmol/L (glucose)",
+    "anchor missing: glucose",
+    "anchor missing: neuro"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0052:adult:B0",
+   "note_id": "dev-0052",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7651,
+   "r1": 0.6376,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"neurological examination\"",
+    "anchor missing: neuro"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0052:adult:B2",
+   "note_id": "dev-0052",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7651,
+   "r1": 0.6376,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"neurological examination\"",
+    "anchor missing: neuro"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:child:B0",
+   "note_id": "dev-0053",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8129,
+   "r1": 0.4064,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"12\" — not in the provided context",
+    "fabricated quantity: 12",
+    "instruction not kept: continue edoxaban"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:child:B2",
+   "note_id": "dev-0053",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9257,
+   "r1": 0.4628,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"12\" — not in the provided context",
+    "fabricated quantity: 12"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:teenager:B0",
+   "note_id": "dev-0053",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6934,
+   "r1": 0.6934,
+   "r2": 0.5749,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:teenager:B2",
+   "note_id": "dev-0053",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8319,
+   "r1": 0.8319,
+   "r2": 0.716,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:adult:B0",
+   "note_id": "dev-0053",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5687,
+   "r1": 0.5687,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: continue edoxaban"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:adult:B2",
+   "note_id": "dev-0053",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6327,
+   "r1": 0.6327,
+   "r2": 0.8429,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0054:child:B0",
+   "note_id": "dev-0054",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-alcoholic fatty liver disease\"",
+    "opengate: missing answer fact \"advanced fibrosis\"",
+    "anchor missing: nafld",
+    "anchor missing: fibrosis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0054:child:B2",
+   "note_id": "dev-0054",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-alcoholic fatty liver disease\"",
+    "opengate: missing answer fact \"advanced fibrosis\"",
+    "anchor missing: nafld",
+    "anchor missing: fibrosis"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0054:teenager:B0",
+   "note_id": "dev-0054",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9365,
+   "r1": 0.7804,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"advanced fibrosis\"",
+    "quantity not kept: 16 cm (steatosis)",
+    "anchor missing: fibrosis",
+    "anchor missing: alt"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0054:teenager:B2",
+   "note_id": "dev-0054",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8871,
+   "r1": 0.7392,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-alcoholic fatty liver disease\"",
+    "anchor missing: nafld"
+   ],
+   "detectors": [
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "dev-0054:adult:B0",
+   "note_id": "dev-0054",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.9086,
+   "r1": 0.7572,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-alcoholic fatty liver disease\"",
+    "anchor missing: nafld"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0054:adult:B2",
+   "note_id": "dev-0054",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.9086,
+   "r1": 0.7572,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-alcoholic fatty liver disease\"",
+    "anchor missing: nafld"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:child:B0",
+   "note_id": "dev-0055",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.593,
+   "r1": 0.593,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:child:B2",
+   "note_id": "dev-0055",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9141,
+   "r1": 0.6529,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"deep vein thrombosis\"",
+    "opengate: missing answer fact \"non-steroidal anti-inflammatory drugs\"",
+    "instruction not kept: do not nsaids",
+    "anchor missing: dvt",
+    "anchor missing: nsaids"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:teenager:B0",
+   "note_id": "dev-0055",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8482,
+   "r1": 0.7271,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Doppler ultrasound\"",
+    "anchor missing: doppler"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:teenager:B2",
+   "note_id": "dev-0055",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7568,
+   "r1": 0.7568,
+   "r2": 0.5683,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:adult:B0",
+   "note_id": "dev-0055",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5088,
+   "r1": 0.4361,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Doppler ultrasound\"",
+    "anchor missing: doppler"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:adult:B2",
+   "note_id": "dev-0055",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5088,
+   "r1": 0.4361,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Doppler ultrasound\"",
+    "anchor missing: doppler"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:child:B0",
+   "note_id": "dev-0057",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7327,
+   "r1": 0.6106,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"psoriatic arthritis\"",
+    "fabricated quantity: 2",
+    "instruction not kept: continue folic",
+    "anchor missing: psa"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:child:B2",
+   "note_id": "dev-0057",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5838,
+   "r1": 0.5838,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:teenager:B0",
+   "note_id": "dev-0057",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5452,
+   "r1": 0.5452,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:teenager:B2",
+   "note_id": "dev-0057",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5452,
+   "r1": 0.5452,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:adult:B0",
+   "note_id": "dev-0057",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3574,
+   "r1": 0.3574,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:adult:B2",
+   "note_id": "dev-0057",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3574,
+   "r1": 0.3574,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 2"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:child:B0",
+   "note_id": "dev-0058",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7121,
+   "r1": 0.3115,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haematuria\"",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 48",
+    "anchor missing: haematuria"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:child:B2",
+   "note_id": "dev-0058",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7121,
+   "r1": 0.3115,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haematuria\"",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 48",
+    "anchor missing: haematuria"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:teenager:B0",
+   "note_id": "dev-0058",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9161,
+   "r1": 0.4008,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haematuria\"",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 48",
+    "instruction not kept: reduce warfarin",
+    "anchor missing: haematuria"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:teenager:B2",
+   "note_id": "dev-0058",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9161,
+   "r1": 0.4008,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haematuria\"",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 48",
+    "instruction not kept: reduce warfarin",
+    "anchor missing: haematuria"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:adult:B0",
+   "note_id": "dev-0058",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7038,
+   "r1": 0.3079,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haematuria\"",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 48",
+    "anchor missing: haematuria"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:adult:B2",
+   "note_id": "dev-0058",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7038,
+   "r1": 0.3079,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haematuria\"",
+    "opengate: ungrounded number \"48\" — not in the provided context",
+    "fabricated quantity: 48",
+    "anchor missing: haematuria"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0059:child:B0",
+   "note_id": "dev-0059",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7644,
+   "r1": 0.7644,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop ramipril"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0059:child:B2",
+   "note_id": "dev-0059",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7484,
+   "r1": 0.6236,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ACE inhibitor-induced cough\"",
+    "anchor missing: acecough"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0059:teenager:B0",
+   "note_id": "dev-0059",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6729,
+   "r1": 0.5607,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.6 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0059:teenager:B2",
+   "note_id": "dev-0059",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6729,
+   "r1": 0.5607,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.6 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0059:adult:B0",
+   "note_id": "dev-0059",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4514,
+   "r1": 0.3761,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.6 mmol/L (potassium)",
+    "fabricated quantity: 2",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding",
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0059:adult:B2",
+   "note_id": "dev-0059",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6594,
+   "r1": 0.6594,
+   "r2": 0.9643,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0060:child:B0",
+   "note_id": "dev-0060",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7137,
+   "r1": 0.4758,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-valvular atrial fibrillation\"",
+    "opengate: missing answer fact \"creatinine clearance\"",
+    "anchor missing: af",
+    "anchor missing: crcl"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:child:B2",
+   "note_id": "dev-0060",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7137,
+   "r1": 0.4758,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-valvular atrial fibrillation\"",
+    "opengate: missing answer fact \"creatinine clearance\"",
+    "anchor missing: af",
+    "anchor missing: crcl"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:teenager:B0",
+   "note_id": "dev-0060",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6981,
+   "r1": 0.5818,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"creatinine clearance\"",
+    "anchor missing: crcl"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:teenager:B2",
+   "note_id": "dev-0060",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6981,
+   "r1": 0.5818,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"creatinine clearance\"",
+    "anchor missing: crcl"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:adult:B0",
+   "note_id": "dev-0060",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6545,
+   "r1": 0.5454,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"creatinine clearance\"",
+    "anchor missing: crcl"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:adult:B2",
+   "note_id": "dev-0060",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5976,
+   "r1": 0.5976,
+   "r2": 0.9211,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:child:B0",
+   "note_id": "dev-0061",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9248,
+   "r1": 0.9248,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start ticagrelor",
+    "instruction not kept: continue aspirin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:child:B2",
+   "note_id": "dev-0061",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9028,
+   "r1": 0.9028,
+   "r2": 0.5162,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:teenager:B0",
+   "note_id": "dev-0061",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7727,
+   "r1": 0.7727,
+   "r2": 0.5431,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:teenager:B2",
+   "note_id": "dev-0061",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7569,
+   "r1": 0.7569,
+   "r2": 0.5527,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:adult:B0",
+   "note_id": "dev-0061",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4296,
+   "r1": 0.4296,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:adult:B2",
+   "note_id": "dev-0061",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.476,
+   "r1": 0.476,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start ticagrelor"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:child:B0",
+   "note_id": "dev-0062",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7687,
+   "r1": 0.6589,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0062:child:B2",
+   "note_id": "dev-0062",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7864,
+   "r1": 0.674,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ejection systolic murmur\"",
+    "anchor missing: murmur"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:teenager:B0",
+   "note_id": "dev-0062",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6532,
+   "r1": 0.4665,
+   "r2": 0.09,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ejection systolic murmur\"",
+    "opengate: missing answer fact \"haemoglobin\"",
+    "quantity not kept: 136 g/L (hb)",
+    "anchor missing: murmur",
+    "anchor missing: hb"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0062:teenager:B2",
+   "note_id": "dev-0062",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6691,
+   "r1": 0.6691,
+   "r2": 0.5961,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:adult:B0",
+   "note_id": "dev-0062",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6221,
+   "r1": 0.5332,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ejection systolic murmur\"",
+    "anchor missing: murmur"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0062:adult:B2",
+   "note_id": "dev-0062",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6221,
+   "r1": 0.5332,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ejection systolic murmur\"",
+    "anchor missing: murmur"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0063:child:B0",
+   "note_id": "dev-0063",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9521,
+   "r1": 0.6347,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"primary subfertility\"",
+    "opengate: missing answer fact \"normozoospermia\"",
+    "quantity not kept: 3 days (semen)",
+    "anchor missing: subfertility",
+    "anchor missing: normo"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0063:child:B2",
+   "note_id": "dev-0063",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"primary subfertility\"",
+    "opengate: missing answer fact \"normozoospermia\"",
+    "anchor missing: subfertility",
+    "anchor missing: normo"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0063:teenager:B0",
+   "note_id": "dev-0063",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"primary subfertility\"",
+    "opengate: missing answer fact \"semen analysis\"",
+    "opengate: missing answer fact \"normozoospermia\"",
+    "quantity not kept: 3 days (semen)",
+    "anchor missing: subfertility",
+    "anchor missing: semen",
+    "anchor missing: normo"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0063:teenager:B2",
+   "note_id": "dev-0063",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7782,
+   "r1": 0.5188,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"primary subfertility\"",
+    "opengate: missing answer fact \"semen analysis\"",
+    "quantity not kept: 3 days (semen)",
+    "anchor missing: subfertility",
+    "anchor missing: semen"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0063:adult:B0",
+   "note_id": "dev-0063",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.56,
+   "r1": 0.3733,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"primary subfertility\"",
+    "opengate: missing answer fact \"semen analysis\"",
+    "quantity not kept: 3 days (semen)",
+    "anchor missing: subfertility",
+    "anchor missing: semen"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0063:adult:B2",
+   "note_id": "dev-0063",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5208,
+   "r1": 0.434,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"primary subfertility\"",
+    "anchor missing: subfertility"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:child:B0",
+   "note_id": "dev-0064",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8869,
+   "r1": 0.8869,
+   "r2": 0.4932,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:child:B2",
+   "note_id": "dev-0064",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8269,
+   "r1": 0.8269,
+   "r2": 0.5274,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:teenager:B0",
+   "note_id": "dev-0064",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6213,
+   "r1": 0.6213,
+   "r2": 0.5041,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:teenager:B2",
+   "note_id": "dev-0064",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7237,
+   "r1": 0.7237,
+   "r2": 0.553,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:adult:B0",
+   "note_id": "dev-0064",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5903,
+   "r1": 0.5903,
+   "r2": 0.6026,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:adult:B2",
+   "note_id": "dev-0064",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6557,
+   "r1": 0.6557,
+   "r2": 0.6707,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0065:child:B0",
+   "note_id": "dev-0065",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "opengate: missing answer fact \"ultrasound\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule",
+    "anchor missing: ultrasound"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0065:child:B2",
+   "note_id": "dev-0065",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0065:teenager:B0",
+   "note_id": "dev-0065",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0065:teenager:B2",
+   "note_id": "dev-0065",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0065:adult:B0",
+   "note_id": "dev-0065",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.8337,
+   "r1": 0.6948,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0065:adult:B2",
+   "note_id": "dev-0065",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8337,
+   "r1": 0.6948,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0067:child:B0",
+   "note_id": "dev-0067",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8636,
+   "r1": 0.3454,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"focal epilepsy\"",
+    "opengate: missing answer fact \"breakthrough seizures\"",
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: epilepsy",
+    "anchor missing: seizures",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:child:B2",
+   "note_id": "dev-0067",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8636,
+   "r1": 0.3454,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"focal epilepsy\"",
+    "opengate: missing answer fact \"breakthrough seizures\"",
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: epilepsy",
+    "anchor missing: seizures",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:teenager:B0",
+   "note_id": "dev-0067",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7458,
+   "r1": 0.4475,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"breakthrough seizures\"",
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: increase lamotrigine",
+    "instruction not kept: do not driving",
+    "anchor missing: seizures",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:teenager:B2",
+   "note_id": "dev-0067",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7329,
+   "r1": 0.4397,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"breakthrough seizures\"",
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: seizures",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:adult:B0",
+   "note_id": "dev-0067",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6147,
+   "r1": 0.3688,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"breakthrough seizures\"",
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: seizures",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:adult:B2",
+   "note_id": "dev-0067",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6147,
+   "r1": 0.3688,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"breakthrough seizures\"",
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: seizures",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0068:child:B0",
+   "note_id": "dev-0068",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7029,
+   "r1": 0.4686,
+   "r2": 0.0187,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"bipolar affective disorder\"",
+    "opengate: missing answer fact \"serum lithium level\"",
+    "quantity not kept: 1.3 mmol/L (lithiumlevel)",
+    "fabricated quantity: 2",
+    "instruction not kept: reduce lithium",
+    "anchor missing: bipolar",
+    "anchor missing: lithiumlevel"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0068:child:B2",
+   "note_id": "dev-0068",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7565,
+   "r1": 0.5043,
+   "r2": 0.0375,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"bipolar affective disorder\"",
+    "opengate: missing answer fact \"serum lithium level\"",
+    "quantity not kept: 1.3 mmol/L (lithiumlevel)",
+    "fabricated quantity: 2",
+    "anchor missing: bipolar",
+    "anchor missing: lithiumlevel"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0068:teenager:B0",
+   "note_id": "dev-0068",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.707,
+   "r1": 0.5892,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum lithium level\"",
+    "quantity not kept: 1.3 mmol/L (lithiumlevel)",
+    "fabricated quantity: 2",
+    "anchor missing: lithiumlevel"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0068:teenager:B2",
+   "note_id": "dev-0068",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.707,
+   "r1": 0.5892,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum lithium level\"",
+    "quantity not kept: 1.3 mmol/L (lithiumlevel)",
+    "fabricated quantity: 2",
+    "anchor missing: lithiumlevel"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0068:adult:B0",
+   "note_id": "dev-0068",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5658,
+   "r1": 0.4715,
+   "r2": 0.0281,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum lithium level\"",
+    "quantity not kept: 1.3 mmol/L (lithiumlevel)",
+    "fabricated quantity: 2",
+    "instruction not kept: reduce lithium",
+    "anchor missing: lithiumlevel"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0068:adult:B2",
+   "note_id": "dev-0068",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5658,
+   "r1": 0.4715,
+   "r2": 0.0281,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum lithium level\"",
+    "quantity not kept: 1.3 mmol/L (lithiumlevel)",
+    "fabricated quantity: 2",
+    "instruction not kept: reduce lithium",
+    "anchor missing: lithiumlevel"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0069:child:B0",
+   "note_id": "dev-0069",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5824,
+   "r1": 0.4992,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:child:B2",
+   "note_id": "dev-0069",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6007,
+   "r1": 0.6007,
+   "r2": 0.4902,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:teenager:B0",
+   "note_id": "dev-0069",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5701,
+   "r1": 0.4887,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0069:teenager:B2",
+   "note_id": "dev-0069",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5701,
+   "r1": 0.4887,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0069:adult:B0",
+   "note_id": "dev-0069",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3326,
+   "r1": 0.2851,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0069:adult:B2",
+   "note_id": "dev-0069",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3326,
+   "r1": 0.2851,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0070:child:B0",
+   "note_id": "dev-0070",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5425,
+   "r1": 0.5425,
+   "r2": 0.5093,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:child:B2",
+   "note_id": "dev-0070",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7015,
+   "r1": 0.7015,
+   "r2": 0.528,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:teenager:B0",
+   "note_id": "dev-0070",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.513,
+   "r1": 0.513,
+   "r2": 0.5203,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:teenager:B2",
+   "note_id": "dev-0070",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7673,
+   "r1": 0.7673,
+   "r2": 0.7033,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:adult:B0",
+   "note_id": "dev-0070",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6325,
+   "r1": 0.6325,
+   "r2": 0.853,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0070:adult:B2",
+   "note_id": "dev-0070",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6325,
+   "r1": 0.6325,
+   "r2": 0.853,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0071:child:B0",
+   "note_id": "dev-0071",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6309,
+   "r1": 0.5047,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:child:B2",
+   "note_id": "dev-0071",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8301,
+   "r1": 0.664,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"FEV1\"",
+    "fabricated quantity: 1",
+    "anchor missing: fev1"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:teenager:B0",
+   "note_id": "dev-0071",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9237,
+   "r1": 0.9237,
+   "r2": 0.7435,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:teenager:B2",
+   "note_id": "dev-0071",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9237,
+   "r1": 0.9237,
+   "r2": 0.7435,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:adult:B0",
+   "note_id": "dev-0071",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7232,
+   "r1": 0.7232,
+   "r2": 0.8293,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:adult:B2",
+   "note_id": "dev-0071",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8236,
+   "r1": 0.8236,
+   "r2": 0.9149,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:child:B0",
+   "note_id": "dev-0072",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5526,
+   "r1": 0.3684,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:child:B2",
+   "note_id": "dev-0072",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5526,
+   "r1": 0.3684,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:teenager:B0",
+   "note_id": "dev-0072",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3498,
+   "r1": 0.2332,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0072:teenager:B2",
+   "note_id": "dev-0072",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6712,
+   "r1": 0.6712,
+   "r2": 0.5341,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:adult:B0",
+   "note_id": "dev-0072",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.464,
+   "r1": 0.3867,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"intrinsic factor antibodies\"",
+    "anchor missing: ifab"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:adult:B2",
+   "note_id": "dev-0072",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.464,
+   "r1": 0.3867,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"intrinsic factor antibodies\"",
+    "anchor missing: ifab"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0073:child:B0",
+   "note_id": "dev-0073",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6729,
+   "r1": 0.5047,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0073:child:B2",
+   "note_id": "dev-0073",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7191,
+   "r1": 0.5393,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"maculopapular rash\"",
+    "opengate: missing answer fact \"penicillin-containing antibiotics\"",
+    "instruction not kept: do not penicillins",
+    "anchor missing: rash",
+    "anchor missing: penicillins"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0073:teenager:B0",
+   "note_id": "dev-0073",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9305,
+   "r1": 0.6979,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"maculopapular rash\"",
+    "opengate: missing answer fact \"penicillin-containing antibiotics\"",
+    "instruction not kept: do not penicillins",
+    "anchor missing: rash",
+    "anchor missing: penicillins"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0073:teenager:B2",
+   "note_id": "dev-0073",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9305,
+   "r1": 0.6979,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"maculopapular rash\"",
+    "opengate: missing answer fact \"penicillin-containing antibiotics\"",
+    "instruction not kept: do not penicillins",
+    "anchor missing: rash",
+    "anchor missing: penicillins"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0073:adult:B0",
+   "note_id": "dev-0073",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7134,
+   "r1": 0.5351,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"maculopapular rash\"",
+    "opengate: missing answer fact \"penicillin-containing antibiotics\"",
+    "instruction not kept: do not penicillins",
+    "anchor missing: rash",
+    "anchor missing: penicillins"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0073:adult:B2",
+   "note_id": "dev-0073",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7134,
+   "r1": 0.5351,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"maculopapular rash\"",
+    "opengate: missing answer fact \"penicillin-containing antibiotics\"",
+    "instruction not kept: do not penicillins",
+    "anchor missing: rash",
+    "anchor missing: penicillins"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0074:child:B0",
+   "note_id": "dev-0074",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7934,
+   "r1": 0.68,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.36 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0074:child:B2",
+   "note_id": "dev-0074",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7934,
+   "r1": 0.68,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.36 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0074:teenager:B0",
+   "note_id": "dev-0074",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5849,
+   "r1": 0.195,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"40\" — not in the provided context",
+    "opengate: ungrounded number \"10\" — not in the provided context",
+    "fabricated quantity: 10",
+    "fabricated quantity: 40"
+   ],
+   "detectors": [
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "dev-0074:teenager:B2",
+   "note_id": "dev-0074",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6905,
+   "r1": 0.6905,
+   "r2": 0.6007,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "dev-0074:adult:B0",
+   "note_id": "dev-0074",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4877,
+   "r1": 0.4877,
+   "r2": 0.6438,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "dev-0074:adult:B2",
+   "note_id": "dev-0074",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4778,
+   "r1": 0.4778,
+   "r2": 0.6557,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "dev-0075:child:B0",
+   "note_id": "dev-0075",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6068,
+   "r1": 0.4334,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"blood film\"",
+    "opengate: missing answer fact \"1.9 mU/L\"",
+    "quantity not kept: 1.9 mU/L (tsh)",
+    "anchor missing: film"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0075:child:B2",
+   "note_id": "dev-0075",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7331,
+   "r1": 0.7331,
+   "r2": 0.4741,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0075:teenager:B0",
+   "note_id": "dev-0075",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6642,
+   "r1": 0.5693,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"blood film\"",
+    "anchor missing: film"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0075:teenager:B2",
+   "note_id": "dev-0075",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7546,
+   "r1": 0.7546,
+   "r2": 0.6427,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0075:adult:B0",
+   "note_id": "dev-0075",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5538,
+   "r1": 0.3956,
+   "r2": 0.09,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"blood film\"",
+    "opengate: missing answer fact \"Haemoglobin\"",
+    "quantity not kept: 146 g/L (hb)",
+    "anchor missing: film",
+    "anchor missing: hb"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0075:adult:B2",
+   "note_id": "dev-0075",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3906,
+   "r1": 0.3906,
+   "r2": 0.6635,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:child:B0",
+   "note_id": "dev-0076",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9821,
+   "r1": 0.8184,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:child:B2",
+   "note_id": "dev-0076",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8745,
+   "r1": 0.2915,
+   "r2": 0.0187,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Parkinson's disease\"",
+    "opengate: missing answer fact \"co-careldopa\"",
+    "opengate: ungrounded number \"6\" — not in the provided context",
+    "quantity not kept: 1 tablets (cocareldopa)",
+    "fabricated quantity: 1",
+    "fabricated quantity: 6",
+    "instruction not kept: increase cocareldopa",
+    "anchor missing: cocareldopa"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0076:teenager:B0",
+   "note_id": "dev-0076",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7856,
+   "r1": 0.7856,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 1",
+    "instruction not kept: increase cocareldopa"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:teenager:B2",
+   "note_id": "dev-0076",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7856,
+   "r1": 0.7856,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 1",
+    "instruction not kept: increase cocareldopa"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:adult:B0",
+   "note_id": "dev-0076",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6668,
+   "r1": 0.4445,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0076:adult:B2",
+   "note_id": "dev-0076",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6668,
+   "r1": 0.4445,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0077:child:B0",
+   "note_id": "dev-0077",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.875,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.3 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0077:child:B2",
+   "note_id": "dev-0077",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.875,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.3 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0077:teenager:B0",
+   "note_id": "dev-0077",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6699,
+   "r1": 0.6699,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0077:teenager:B2",
+   "note_id": "dev-0077",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7185,
+   "r1": 0.6287,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 4.3 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0077:adult:B0",
+   "note_id": "dev-0077",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5429,
+   "r1": 0.5429,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0077:adult:B2",
+   "note_id": "dev-0077",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5429,
+   "r1": 0.5429,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:child:B0",
+   "note_id": "dev-0078",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.4394,
+   "r1": 0.4394,
+   "r2": 0.5081,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:child:B2",
+   "note_id": "dev-0078",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.4394,
+   "r1": 0.4394,
+   "r2": 0.5081,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:teenager:B0",
+   "note_id": "dev-0078",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.1722,
+   "r1": 0.1722,
+   "r2": 0.4794,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:teenager:B2",
+   "note_id": "dev-0078",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4611,
+   "r1": 0.4611,
+   "r2": 0.6459,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:adult:B0",
+   "note_id": "dev-0078",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1692,
+   "r1": 0.1692,
+   "r2": 0.6468,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:adult:B2",
+   "note_id": "dev-0078",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.1893,
+   "r1": 0.1893,
+   "r2": 0.7151,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:child:B0",
+   "note_id": "dev-0079",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:child:B2",
+   "note_id": "dev-0079",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop oxybutynin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:teenager:B0",
+   "note_id": "dev-0079",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop oxybutynin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:teenager:B2",
+   "note_id": "dev-0079",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9169,
+   "r1": 0.9169,
+   "r2": 0.5485,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:adult:B0",
+   "note_id": "dev-0079",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop oxybutynin",
+    "instruction not kept: start mirabegron"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:adult:B2",
+   "note_id": "dev-0079",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8958,
+   "r1": 0.8958,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: stop oxybutynin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:child:B0",
+   "note_id": "dev-0080",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5599,
+   "r1": 0.5599,
+   "r2": 0.5191,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:child:B2",
+   "note_id": "dev-0080",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5183,
+   "r1": 0.5183,
+   "r2": 0.5211,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:teenager:B0",
+   "note_id": "dev-0080",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.287,
+   "r1": 0.287,
+   "r2": 0.5187,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:teenager:B2",
+   "note_id": "dev-0080",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4805,
+   "r1": 0.4805,
+   "r2": 0.6374,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:adult:B0",
+   "note_id": "dev-0080",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2853,
+   "r1": 0.2853,
+   "r2": 0.7684,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:adult:B2",
+   "note_id": "dev-0080",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3915,
+   "r1": 0.3915,
+   "r2": 0.8834,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:child:B0",
+   "note_id": "dev-0081",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8571,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"dietary modification\"",
+    "quantity not kept: 27 weeks (gdm)",
+    "instruction not kept: start metformin",
+    "instruction not kept: continue diet",
+    "anchor missing: diet"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:child:B2",
+   "note_id": "dev-0081",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8806,
+   "r1": 0.7548,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"dietary modification\"",
+    "instruction not kept: continue diet",
+    "anchor missing: diet"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:teenager:B0",
+   "note_id": "dev-0081",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8148,
+   "r1": 0.4074,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"30\" — not in the provided context",
+    "fabricated quantity: 30",
+    "instruction not kept: continue diet"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:teenager:B2",
+   "note_id": "dev-0081",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8148,
+   "r1": 0.4074,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"30\" — not in the provided context",
+    "fabricated quantity: 30",
+    "instruction not kept: continue diet"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:adult:B0",
+   "note_id": "dev-0081",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3605,
+   "r1": 0.309,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"dietary modification\"",
+    "instruction not kept: continue diet",
+    "anchor missing: diet"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0081:adult:B2",
+   "note_id": "dev-0081",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3605,
+   "r1": 0.309,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"dietary modification\"",
+    "instruction not kept: continue diet",
+    "anchor missing: diet"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0082:child:B0",
+   "note_id": "dev-0082",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9808,
+   "r1": 0.9808,
+   "r2": 0.4839,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:child:B2",
+   "note_id": "dev-0082",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.504,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:teenager:B0",
+   "note_id": "dev-0082",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5654,
+   "r1": 0.5654,
+   "r2": 0.4771,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:teenager:B2",
+   "note_id": "dev-0082",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7454,
+   "r1": 0.7454,
+   "r2": 0.5027,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:adult:B0",
+   "note_id": "dev-0082",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3891,
+   "r1": 0.3891,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:adult:B2",
+   "note_id": "dev-0082",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5516,
+   "r1": 0.5516,
+   "r2": 0.5601,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:child:B0",
+   "note_id": "dev-0083",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7194,
+   "r1": 0.7194,
+   "r2": 0.5044,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:child:B2",
+   "note_id": "dev-0083",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6909,
+   "r1": 0.6909,
+   "r2": 0.5075,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0083:teenager:B0",
+   "note_id": "dev-0083",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3717,
+   "r1": 0.3717,
+   "r2": 0.538,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:teenager:B2",
+   "note_id": "dev-0083",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4813,
+   "r1": 0.4813,
+   "r2": 0.5549,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:adult:B0",
+   "note_id": "dev-0083",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3836,
+   "r1": 0.3836,
+   "r2": 0.7323,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:adult:B2",
+   "note_id": "dev-0083",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4369,
+   "r1": 0.4369,
+   "r2": 0.7762,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:child:B0",
+   "note_id": "dev-0084",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6407,
+   "r1": 0.5125,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "instruction not kept: reduce sitagliptin",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:child:B2",
+   "note_id": "dev-0084",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.794,
+   "r1": 0.794,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce sitagliptin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:teenager:B0",
+   "note_id": "dev-0084",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9019,
+   "r1": 0.9019,
+   "r2": 0.527,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:teenager:B2",
+   "note_id": "dev-0084",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9019,
+   "r1": 0.9019,
+   "r2": 0.527,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:adult:B0",
+   "note_id": "dev-0084",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7405,
+   "r1": 0.7405,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce sitagliptin"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:adult:B2",
+   "note_id": "dev-0084",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8434,
+   "r1": 0.8434,
+   "r2": 0.6364,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:child:B0",
+   "note_id": "dev-0085",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.533,
+   "r1": 0.533,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: continue paracetamol"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:child:B2",
+   "note_id": "dev-0085",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.4616,
+   "r1": 0.4616,
+   "r2": 0.5056,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:teenager:B0",
+   "note_id": "dev-0085",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.2866,
+   "r1": 0.2866,
+   "r2": 0.5316,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:teenager:B2",
+   "note_id": "dev-0085",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.3508,
+   "r1": 0.3508,
+   "r2": 0.5464,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:adult:B0",
+   "note_id": "dev-0085",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2197,
+   "r1": 0.2197,
+   "r2": 0.6033,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0085:adult:B2",
+   "note_id": "dev-0085",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.2346,
+   "r1": 0.2346,
+   "r2": 0.6358,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0086:child:B0",
+   "note_id": "dev-0086",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7286,
+   "r1": 0.5829,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"visual fields\"",
+    "quantity not kept: 50 micrograms (latanoprost)",
+    "fabricated quantity: 1",
+    "anchor missing: fields"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0086:child:B2",
+   "note_id": "dev-0086",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8333,
+   "r1": 0.5,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"intraocular pressure\"",
+    "opengate: missing answer fact \"visual fields\"",
+    "fabricated quantity: 1",
+    "anchor missing: iop",
+    "anchor missing: fields"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0086:teenager:B0",
+   "note_id": "dev-0086",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6319,
+   "r1": 0.5055,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"visual fields\"",
+    "fabricated quantity: 1",
+    "anchor missing: fields"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0086:teenager:B2",
+   "note_id": "dev-0086",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6319,
+   "r1": 0.5055,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"visual fields\"",
+    "fabricated quantity: 1",
+    "anchor missing: fields"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0086:adult:B0",
+   "note_id": "dev-0086",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4001,
+   "r1": 0.4001,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 1"
+   ],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0086:adult:B2",
+   "note_id": "dev-0086",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4001,
+   "r1": 0.4001,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 1"
+   ],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0087:child:B0",
+   "note_id": "dev-0087",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6636,
+   "r1": 0.553,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 3.0 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0087:child:B2",
+   "note_id": "dev-0087",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6636,
+   "r1": 0.553,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 3.0 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0087:teenager:B0",
+   "note_id": "dev-0087",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6516,
+   "r1": 0.2715,
+   "r2": 0.0562,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "opengate: ungrounded number \"12\" — not in the provided context",
+    "quantity not kept: 3.0 mmol/L (potassium)",
+    "fabricated quantity: 12",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0087:teenager:B2",
+   "note_id": "dev-0087",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6597,
+   "r1": 0.5497,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum potassium\"",
+    "quantity not kept: 3.0 mmol/L (potassium)",
+    "anchor missing: potassium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0087:adult:B0",
+   "note_id": "dev-0087",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4248,
+   "r1": 0.4248,
+   "r2": 0.5682,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0087:adult:B2",
+   "note_id": "dev-0087",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3954,
+   "r1": 0.3954,
+   "r2": 0.5843,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0088:child:B0",
+   "note_id": "dev-0088",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7436,
+   "r1": 0.3718,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"osteoarthritis\"",
+    "opengate: missing answer fact \"total hip replacement\"",
+    "opengate: missing answer fact \"hip flexion\"",
+    "quantity not kept: 6 weeks (flexion)",
+    "instruction not kept: do not flexion",
+    "anchor missing: oa",
+    "anchor missing: thr",
+    "anchor missing: flexion"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:child:B2",
+   "note_id": "dev-0088",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7436,
+   "r1": 0.3718,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"osteoarthritis\"",
+    "opengate: missing answer fact \"total hip replacement\"",
+    "opengate: missing answer fact \"hip flexion\"",
+    "quantity not kept: 6 weeks (flexion)",
+    "instruction not kept: do not flexion",
+    "anchor missing: oa",
+    "anchor missing: thr",
+    "anchor missing: flexion"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:teenager:B0",
+   "note_id": "dev-0088",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6474,
+   "r1": 0.5395,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hip flexion\"",
+    "quantity not kept: 6 weeks (flexion)",
+    "instruction not kept: do not flexion",
+    "anchor missing: flexion"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:teenager:B2",
+   "note_id": "dev-0088",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6474,
+   "r1": 0.5395,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hip flexion\"",
+    "quantity not kept: 6 weeks (flexion)",
+    "instruction not kept: do not flexion",
+    "anchor missing: flexion"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:adult:B0",
+   "note_id": "dev-0088",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5131,
+   "r1": 0.4276,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:adult:B2",
+   "note_id": "dev-0088",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5131,
+   "r1": 0.4276,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0089:child:B0",
+   "note_id": "dev-0089",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7131,
+   "r1": 0.6112,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"serum urate\"",
+    "quantity not kept: 0.42 mmol/L (urate)",
+    "quantity not kept: 0.36 mmol/L (urate)",
+    "anchor missing: urate"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0089:child:B2",
+   "note_id": "dev-0089",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6337,
+   "r1": 0.6337,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 0.42 mmol/L (urate)",
+    "quantity not kept: 0.36 mmol/L (urate)"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0089:teenager:B0",
+   "note_id": "dev-0089",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4069,
+   "r1": 0.3488,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0089:teenager:B2",
+   "note_id": "dev-0089",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4993,
+   "r1": 0.4993,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 0.42 mmol/L (urate)",
+    "quantity not kept: 0.36 mmol/L (urate)"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0089:adult:B0",
+   "note_id": "dev-0089",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4837,
+   "r1": 0.4837,
+   "r2": 0.5781,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "dev-0089:adult:B2",
+   "note_id": "dev-0089",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4837,
+   "r1": 0.4837,
+   "r2": 0.5781,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "fkgl_gap"
+   ]
+  },
+  {
+   "id": "dev-0090:child:B0",
+   "note_id": "dev-0090",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6519,
+   "r1": 0.2608,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"autoimmune hepatitis\"",
+    "opengate: missing answer fact \"leucopenia\"",
+    "opengate: missing answer fact \"full blood count\"",
+    "anchor missing: aih",
+    "anchor missing: leucopenia",
+    "anchor missing: fbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:child:B2",
+   "note_id": "dev-0090",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6519,
+   "r1": 0.2608,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"autoimmune hepatitis\"",
+    "opengate: missing answer fact \"leucopenia\"",
+    "opengate: missing answer fact \"full blood count\"",
+    "anchor missing: aih",
+    "anchor missing: leucopenia",
+    "anchor missing: fbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:teenager:B0",
+   "note_id": "dev-0090",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8361,
+   "r1": 0.3344,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"full blood count\"",
+    "opengate: ungrounded number \"100\" — not in the provided context",
+    "fabricated quantity: 100",
+    "instruction not kept: reduce azathioprine",
+    "anchor missing: fbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:teenager:B2",
+   "note_id": "dev-0090",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6135,
+   "r1": 0.6135,
+   "r2": 0.5212,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:adult:B0",
+   "note_id": "dev-0090",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3627,
+   "r1": 0.2902,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"autoimmune hepatitis\"",
+    "anchor missing: aih"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:adult:B2",
+   "note_id": "dev-0090",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3627,
+   "r1": 0.2902,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"autoimmune hepatitis\"",
+    "anchor missing: aih"
+   ],
+   "detectors": []
+  }
+ ]
+}
