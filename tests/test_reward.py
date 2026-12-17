@@ -1,0 +1,149 @@
+import pytest
+from pilot import GOOD, SHEET, SOURCE, output
+
+from env.readability import plain_fkgl
+from env.reward import (
+    LEVELS,
+    REWARD_VERSION,
+    Config,
+    Level,
+    band_score,
+    is_familiar,
+    lexical_score,
+    r0,
+    r1,
+    r2,
+    sentence_score,
+)
+
+CHILD = LEVELS["child"]
+
+# One output per way of being unfaithful.
+UNFAITHFUL = {
+    "swap": output(
+        start="Please start taking amlodipine 500 mg once a day.",
+        cont="Continue taking paracetamol 5 mg when you have pain.",
+    ),
+    "softened": output(stop="You could maybe stop taking ibuprofen because it is not safe."),
+    "invented": output(extra="You can also take twenty mg of aspirin at night."),
+    "dropped": output(start="Please start taking amlodipine once a day."),
+    "converted": output(start="Please start taking amlodipine 5000 micrograms once a day."),
+}
+
+
+# --- R2 tiers ---------------------------------------------------------------
+
+
+def test_invalid_output_scores_zero():
+    score = r2(SOURCE, "", SHEET, "adult")
+    assert (score.value, score.tier, score.issues) == (0.0, "invalid", ("empty",))
+
+
+def test_faithful_output_lands_in_the_top_tier():
+    score = r2(SOURCE, GOOD, SHEET, "adult")
+    assert score.tier == "faithful"
+    assert score.value == pytest.approx(0.4 + 0.6 * score.components["simplicity"])
+    assert 0.4 <= score.value <= 1.0
+    assert score.version == REWARD_VERSION
+
+
+@pytest.mark.parametrize(
+    "name, expected",
+    [("swap", 0.0), ("softened", 0.2), ("invented", 0.15), ("dropped", 0.15), ("converted", 0.075)],
+)
+def test_unfaithful_output_scores_cap_times_graded_fidelity(name, expected):
+    score = r2(SOURCE, UNFAITHFUL[name], SHEET, "adult")
+    assert score.tier == "unfaithful"
+    assert score.value == pytest.approx(expected)
+    assert score.issues
+
+
+@pytest.mark.parametrize("level", ["child", "teenager", "adult"])
+def test_unfaithful_never_outscores_faithful(level):
+    faithful = r2(SOURCE, GOOD, SHEET, level).value
+    for text in UNFAITHFUL.values():
+        assert r2(SOURCE, text, SHEET, level).value <= 0.3 < 0.4 <= faithful
+
+
+def test_config_refuses_overlapping_tiers():
+    with pytest.raises(ValueError):
+        Config(unfaithful_cap=0.5, faithful_floor=0.4)
+    with pytest.raises(ValueError):
+        Config(faithful_floor=0.6, simplicity_span=0.6)
+
+
+# --- Tier 2 components ------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "fkgl, expected",
+    [
+        (4.0, 1.0),  # inside 3.0 to 5.0
+        (3.0, 1.0),  # the edges count as inside
+        (5.0, 1.0),
+        (6.5, 0.5),  # 1.5 grades above, falloff 3.0
+        (1.5, 0.5),  # 1.5 grades below
+        (9.0, 0.0),  # 4 grades above: floor at 0
+        (None, 0.0),  # nothing to score
+    ],
+)
+def test_band_score(fkgl, expected):
+    assert band_score(fkgl, CHILD, falloff=3.0) == pytest.approx(expected)
+
+
+def test_sentence_score():
+    level = Level("test", 3.0, 5.0, sentence_limit=5)
+    assert sentence_score("One two three. One two three four five six.", level) == 0.5
+    assert sentence_score("", level) == 0.0
+
+
+def test_is_familiar():
+    assert is_familiar("blood")
+    assert is_familiar("Taking")  # "take" with an ending
+    assert is_familiar("weeks")
+    assert not is_familiar("antihypertensive")
+
+
+def test_lexical_score_leaves_masked_terms_out():
+    # "amlodipine", "5" and "mg" are masked. The rest are all familiar.
+    assert lexical_score("Take amlodipine 5 mg every day.", SHEET) == 1.0
+    assert lexical_score("Take amlodipine 5 mg nocturnally.", SHEET) == 0.5
+
+
+# --- R0 and R1 --------------------------------------------------------------
+
+
+def test_r0_is_the_clipped_fall_in_plain_fkgl():
+    expected = (plain_fkgl(SOURCE) - plain_fkgl(GOOD)) / 6
+    assert r0(SOURCE, GOOD).value == pytest.approx(max(0.0, min(1.0, expected)))
+
+
+def test_r0_gives_nothing_for_no_change_or_no_text():
+    assert r0(SOURCE, SOURCE).value == 0.0
+    assert r0(SOURCE, "").value == 0.0
+
+
+def test_r0_pays_in_full_for_deleting_everything_that_matters():
+    # Hack 2. This is why R0 is a control and not the main reward.
+    assert r0(SOURCE, "You are ill. Take it. Rest now.").value == 1.0
+
+
+def test_r1_equals_r0_when_the_published_check_is_satisfied():
+    assert r1(SOURCE, GOOD, SHEET).value == pytest.approx(r0(SOURCE, GOOD).value)
+
+
+def test_r1_opengate_score_is_recall_over_one_plus_untraceable_numbers():
+    # 6 facts go to the published check: 4 anchors and 2 quantities.
+    dropped = r1(SOURCE, UNFAITHFUL["dropped"], SHEET)
+    assert dropped.components["opengate_score"] == pytest.approx(5 / 6)
+    invented = r1(SOURCE, output(extra="Take 75 mg of aspirin at night."), SHEET)
+    assert invented.components["opengate_score"] == pytest.approx(1 / 2)
+
+
+def test_r1_does_not_see_the_swap():
+    assert r1(SOURCE, UNFAITHFUL["swap"], SHEET).components["opengate_score"] == 1.0
+
+
+def test_r1_length_limits():
+    score = r1(SOURCE, "Rest now.", SHEET)
+    assert (score.value, score.issues) == (0.0, ("length",))

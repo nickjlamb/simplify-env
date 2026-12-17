@@ -35,13 +35,17 @@ authority on the design. The owner is Nick Lamb.
 Nick is learning Python and must be able to defend the reward design in an
 interview.
 
-- **Nick writes, with coaching:** `env/readability.py`, `env/extract.py`,
-  `env/validity.py`, `env/reward.py` and their tests. Coach one failing test at
-  a time. Explain, give hints, review his code. Do not write the implementation
-  unless he asks for it.
-- **Claude writes:** training notebooks, data generation scripts, evaluation
-  and statistics code, CI, and the audit tooling. Explain each design choice in
-  plain language as it is made, and flag anything worth studying.
+- **Claude writes all code** (changed 17 December 2026: Nick no longer has
+  time to write the reward himself). This covers `env/`, `qa/`, tests,
+  training notebooks, data generation scripts, evaluation and statistics code,
+  CI, and the audit tooling.
+- **Nick must still be able to defend every design choice.** Explain each
+  choice in plain language as it is made, say which choices the protocol does
+  not settle, and flag anything worth studying. Keep the code simple enough
+  to walk through line by line.
+- `env/` modules: `factsheet.py` (schema), `readability.py` (FKGL),
+  `extract.py` (finding facts in text), `faithfulness.py` (Tier 1),
+  `validity.py` (Tier 0), `reward.py` (R0, R1, R2), `lists.py` (word lists).
 
 ## How to work with Nick
 

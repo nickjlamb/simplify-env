@@ -1,0 +1,20 @@
+{
+  "note_id": "pilot-0002",
+  "note_type": "clinic_letter",
+  "split": "pilot",
+  "anchors": [
+    {"id": "amlodipine", "term": "amlodipine", "synonyms": []},
+    {"id": "ibuprofen", "term": "ibuprofen", "synonyms": []},
+    {"id": "paracetamol", "term": "paracetamol", "synonyms": []},
+    {"id": "hypertension", "term": "hypertension", "synonyms": ["high blood pressure"]}
+  ],
+  "quantities": [
+    {"value": "5", "unit": "mg", "unit_aliases": ["milligrams", "milligram"], "anchor": "amlodipine"},
+    {"value": "500", "unit": "mg", "unit_aliases": ["milligrams", "milligram"], "anchor": "paracetamol"}
+  ],
+  "instructions": [
+    {"action": "start", "anchor": "amlodipine"},
+    {"action": "stop", "anchor": "ibuprofen"},
+    {"action": "continue", "anchor": "paracetamol"}
+  ]
+}

@@ -196,6 +196,11 @@ def mask(text: str, sheet: FactSheet) -> str:
     return text
 
 
+def unmasked_words(text: str, sheet: FactSheet) -> list[str]:
+    """The words of the text that are left after masking, in order."""
+    return [t for t in _TOKEN.findall(mask(text, sheet)) if t != MASK]
+
+
 def hardened_fkgl(text: str, sheet: FactSheet, min_words: int = 4) -> float | None:
     """Hardened FKGL. Returns None if nothing is left to score.
 
