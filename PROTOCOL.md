@@ -40,7 +40,9 @@ build a useful simplifier, and no clinical-benefit claim is made.
 
 ## What is under test
 
-- **Base model:** `[FREEZE]` (one model, chosen in phase 1 by measurement).
+- **Base model:** `[FREEZE: Qwen/Qwen3-4B-Instruct-2507]`, loaded in 16-bit
+  form (one model, chosen by the timing measurement below; the model
+  revision is recorded at the freeze).
 - **Method:** LoRA adapters trained with GRPO. Library versions `[FREEZE]`,
   pinned in `pyproject.toml`.
 - **OpenGATE:** the Python package `opengate-grounding`, version 0.1.0,
@@ -48,7 +50,25 @@ build a useful simplifier, and no clinical-benefit claim is made.
   held-out run.
 - **Training settings:** LoRA rank, alpha and target modules; learning rate;
   group size; KL coefficient; loss variant; sampling temperature; maximum
-  output tokens; number of steps. All `[FREEZE]`.
+  output tokens; number of steps. All `[FREEZE]`. Proposed: group size 8,
+  maximum output tokens 384, `[FREEZE: 900]` steps per run, one note per step.
+- **Hardware:** one NVIDIA T4 (16 GB), on Kaggle's or Colab's free tier.
+
+**Timing measurement (17 December 2026).** Two runs of 20 GRPO steps under
+R2 on a Colab T4, using only the 12 pilot notes, with 8 outputs sampled per
+step. These measure cost. They are not training results.
+
+| Loading | Seconds per step | Peak memory | Hours for 900 steps |
+|---|---|---|---|
+| 4-bit | 41.9 | 6.8 GB | 10.5 |
+| 16-bit | 33.6 | 9.6 GB | 8.4 |
+
+Each is a single run on a shared GPU. At 33.6 seconds a step, 900 steps fit
+one 12-hour session with 3.6 hours to spare, and the five training runs take
+about 42 GPU hours. One full pass over the 1,200 training episodes would
+take 11.2 hours, too close to the session limit. So each run sees three
+quarters of the training episodes once. The result files are
+`results/pilot/timing-run-colab-t4-qwen3-4b-4bit.json` and `-16bit.json`.
 - **Code:** the commit recorded with each run. Every results file records its
   commit and whether the working tree was clean.
 
@@ -449,7 +469,13 @@ shown individually and as a mean.
 
 ## Open decisions
 
-- Base model and library versions.
+- Library versions, and the base model's revision and licence check. The
+  timing runs used trl 1.20.0, peft 0.22.0, transformers 5.24.1 and torch
+  2.14.1; these are not yet pinned in `pyproject.toml`.
+- Whether 900 steps is enough to learn anything. To be judged on the
+  development set before the freeze.
+- Whether the quota also covers baselines and evaluation, which generate
+  text without training.
 - Whether B4 is run.
 - Repository name.
 - Every `[FREEZE]` value above.

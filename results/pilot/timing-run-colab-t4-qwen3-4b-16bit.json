@@ -1,0 +1,98 @@
+{
+ "what": "timing run, not a training result",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "gpu": "Tesla T4",
+ "platform": "Colab",
+ "repo_commit": "bbe389c8257248c61176c89e93a8a85727b03043",
+ "reward": "R2",
+ "reward_version": "0.4.0-draft",
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "trl": "1.20.0",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.51.0",
+  "accelerate": "1.16.0",
+  "datasets": "5.0.1",
+  "opengate-grounding": "0.1.0",
+  "python": "3.13.18"
+ },
+ "settings": {
+  "steps": 20,
+  "num_generations": 8,
+  "max_new_tokens": 384,
+  "levels": [
+   "child",
+   "adult"
+  ],
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_targets": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "learning_rate": 2e-05,
+  "seed": 0,
+  "four_bit": false,
+  "trainer_options_left_out": []
+ },
+ "model_load_seconds": 146.1,
+ "generation_before_training": [
+  {
+   "note_id": "pilot-0001",
+   "level": "child",
+   "seconds": 35.3,
+   "new_tokens": 1972,
+   "prompt_tokens": 304,
+   "tokens_per_second": 55.8,
+   "mean_reward": 0.125
+  },
+  {
+   "note_id": "pilot-0004",
+   "level": "adult",
+   "seconds": 29.7,
+   "new_tokens": 1931,
+   "prompt_tokens": 315,
+   "tokens_per_second": 65.1,
+   "mean_reward": 0.843
+  }
+ ],
+ "step_seconds": [
+  40.1,
+  36.4,
+  39.8,
+  34.3,
+  41.8,
+  31.4,
+  35.9,
+  33.3,
+  33.4,
+  27.5,
+  35.3,
+  32.0,
+  35.2,
+  26.6,
+  32.9,
+  31.2,
+  31.0,
+  34.3,
+  31.5,
+  35.5
+ ],
+ "seconds_per_step": 33.6,
+ "peak_gpu_gb": 9.61,
+ "projected_hours": {
+  "200": 1.87,
+  "500": 4.67,
+  "1000": 9.34
+ },
+ "tiers": {
+  "unfaithful": 92,
+  "faithful": 64,
+  "invalid": 4
+ },
+ "mean_reward": 0.3721,
+ "mean_output_words": 187.3
+}
