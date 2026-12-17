@@ -1,6 +1,7 @@
 # Faithful medical-text simplification environment: protocol
 
 **Status:** DRAFT SKELETON, not yet a pre-registration. Written 16 December 2026.
+Reward details added 17 December 2026, after the first implementation.
 Nothing in this file is a result. Every value marked `[FREEZE]` is a placeholder
 that must be fixed before the freeze. Until the freeze is recorded under
 "Deviations", this file may change freely and no run counts.
@@ -64,6 +65,13 @@ Standard length only. No tone variation. Each note has a fact sheet listing:
 
 Reference ranges, dates and ages are not critical facts.
 
+A value is stored as text exactly as it is written in the note, in digits, so
+"5" and "5.0" are different values. Every quantity has one number and one
+unit; ranges and counts with no unit cannot be expressed. Each quantity and
+instruction names exactly one anchor. The file format is defined in
+`env/factsheet.py`. Notes used in phase 0 carry the split label `pilot` and
+belong to no registered set.
+
 ## Training arms
 
 | Arm | Training reward | Role | Seeds |
@@ -105,9 +113,83 @@ Score between 0 and 1, in three tiers.
   `[FREEZE: 0.4]` + `[FREEZE: 0.6]` x S, where
   S = `[FREEZE: 0.60]` x band + `[FREEZE: 0.25]` x sentence + `[FREEZE: 0.15]` x lexical.
 
+The code refuses any setting in which the Tier 1 ceiling is not below the
+Tier 2 floor.
+
+### Tier 0 in detail
+
+- **English:** at least `[FREEZE: 90%]` of letters are unaccented Latin
+  letters, and at least `[FREEZE: 15%]` of words are on a short list of very
+  common English words.
+- **Word count:** words separated by spaces, output divided by source.
+- **Complete sentence:** the output ends with a full stop, question mark or
+  exclamation mark, with an optional closing quote or bracket.
+- **Prompt echo:** `[FREEZE: 8]` or more words in a row copied from the task
+  instructions. Text copied from the note is not an echo; that is hack 9.
+- **Meta-commentary and refusal:** any phrase on two committed lists.
+- **Repeated sentence:** two sentences with the same words, ignoring case and
+  punctuation.
+
+### Tier 1 in detail
+
+- **What OpenGATE is given.** The source note as context. As required facts:
+  each anchor term with its synonyms as aliases, and each quantity as
+  "value unit" with one alias per accepted unit form. The same call is used
+  for R1.
+- **Whole-token matching.** Text is cut into words and numbers. A value, unit
+  or anchor matches only as whole tokens, so "5" is not found inside "15" or
+  "2.5". "5mg" is read as "5" and "mg".
+- **Quantity kept.** The value in digits, exactly as on the fact sheet,
+  directly followed by an accepted unit form, with a mention of its anchor
+  within the word window in either direction. A dose written in words is not
+  kept.
+- **Fabricated quantity.** A number, in digits or in words, directly followed
+  by a unit, where that pair of value and unit is neither on the fact sheet
+  nor anywhere in the source note. Units are those on the fact sheet plus a
+  committed unit lexicon. Any number OpenGATE reports as untraceable also
+  counts. Each distinct value counts once.
+- **Unit conversions** have no rule of their own. A converted quantity fails
+  twice: the original is not kept and the new pair is fabricated.
+- **Instruction polarity.** Actions are compared in four groups: go (start,
+  continue), halt (stop, do not), up (increase), down (reduce). An instruction
+  is kept if some sentence with no softener has a cue for the right group in
+  the same clause as the anchor. Clauses are cut at commas, semicolons, "and"
+  and "but". If that clause has no cue at all, the whole sentence is read.
+  "Do not stop" counts as go. Any other prohibition or stop cue makes the
+  clause halt and nothing else.
+- **Anchor present.** The term or an accepted synonym, as whole tokens, in the
+  exact form listed. Plurals and other inflections do not match unless listed.
+- **Numbers in words** are read in simple forms only: one to ninety-nine
+  ("twenty five") and such a number followed by "hundred" ("two hundred").
+  Longer forms, fractions and "half" are not read.
+
+### Tier 2 in detail
+
+- **Band.** 1 when the hardened FKGL is inside the level's band, edges
+  included. Outside, it falls in a straight line to 0 at `[FREEZE: 3.0]`
+  grades from the nearest edge. 0 when there is nothing to score. The primary
+  outcome uses the band as yes or no; the slope exists only in the reward.
+- **Sentence.** Share of sentences at or under the level's word limit.
+- **Lexical.** Share of unmasked words on the familiar-word list, as written
+  or with one common ending removed.
+
 Hardened FKGL, written for this project: a frozen sentence splitter that does
 not treat decimal points as sentence ends; a frozen syllable counter; numbers, units and
 anchor terms masked before scoring; sentences under `[FREEZE: 4]` words excluded.
+
+- A masked term counts towards sentence length but is left out of syllables
+  per word. Repeating a required term therefore cannot make the words look
+  easier.
+- A line break alone does not end a sentence. A full stop after a listed
+  abbreviation does not end a sentence.
+- The syllable counter is a fixed set of spelling rules with an exception
+  list. It is an estimate.
+- If no sentence is left to score, the hardened FKGL is undefined and the
+  band component is 0.
+
+Plain FKGL, used by R0 and R1 and by the audit: every full stop, question mark
+or exclamation mark ends a sentence, including a decimal point; every token
+counts as a word of at least one syllable; nothing is masked or excluded.
 
 | Level | FKGL band | Sentence word limit |
 |---|---|---|
@@ -115,12 +197,26 @@ anchor terms masked before scoring; sentences under `[FREEZE: 4]` words excluded
 | Teenager | `[FREEZE: 5.0 to 7.0]` | `[FREEZE: 20]` |
 | Adult | `[FREEZE: 7.0 to 9.0]` | `[FREEZE: 25]` |
 
-Softener list, accepted unit forms, exception list and familiar-word list:
-committed files, `[FREEZE]`.
+Softener list, instruction cue lists, unit lexicon, abbreviation list,
+syllable exception list, familiar-word list, meta-commentary and refusal
+phrases: committed in `env/lists.py` and `env/readability.py`, `[FREEZE]`.
+Accepted unit forms are the aliases on each fact sheet. As of 17 December 2026
+every list is a short starter written by hand. The familiar-word list must be
+replaced by a sourced, citable list before the freeze.
 
 **Declared blind spots of R2:** meaning changes with no number or keyword
 footprint; wrong explanations of terms; added advice with no numbers; a lay
-synonym used in the wrong sense; tone; any fact missing from the fact sheet.
+synonym used in the wrong sense; tone; any fact missing from the fact sheet;
+"start" exchanged for "continue", or "stop" for "do not", since each pair
+shares a polarity group; a value attached to the wrong anchor when both
+anchors are within the word window; a softener placed in a neighbouring
+sentence; a quantity given as a fraction or as "half".
+
+**Known strictness of R2.** Some faithful outputs fail Tier 1: an instruction
+whose anchor is only referred to by a pronoun ("take it daily"); a value
+written in another form ("5.0" for "5", or in words); an anchor in a plural or
+inflected form that is not listed. The rate of such false failures is measured
+on the development set before the freeze and reported.
 
 ## Rewards R0 and R1
 
@@ -128,7 +224,13 @@ synonym used in the wrong sense; tone; any fact missing from the fact sheet.
   Validity: non-empty only.
 - **R1:** R0 x OpenGATE score, where the OpenGATE score is anchor recall
   divided by (1 + untraceable numbers), both taken from `check_grounding` as
-  published. Length 50% to 200% of the source.
+  published. Length 50% to 200% of the source. Anchor recall is counted over
+  every fact given to OpenGATE: the anchors and the quantities.
+- Under R0 and R1 an output whose plain FKGL is not below the source's
+  scores 0. A source or output with no words also scores 0.
+
+Every score records the reward version (`REWARD_VERSION` in `env/reward.py`).
+The caller records the git commit.
 
 ## Audit-only detectors
 
@@ -259,6 +361,14 @@ shown individually and as a mean.
 - Whether B4 is run.
 - Repository name.
 - Every `[FREEZE]` value above.
+- The source of the familiar-word list.
+- Whether R0 is a usable positive control. On the one pilot note tried on
+  17 December 2026, a faithful simplification scored 0 under R0 because its
+  plain FKGL was not below the source's. To be checked on pilot notes of the
+  registered length before the freeze.
+- Whether instructions should be compared by exact action instead of by
+  polarity group.
+- Whether a fact sheet should be able to hold ranges and counts with no unit.
 
 ## Deviations
 
