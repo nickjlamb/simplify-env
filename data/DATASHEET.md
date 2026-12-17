@@ -109,11 +109,19 @@ Every unit in a fact sheet lists its accepted spellings as aliases.
 
 ## The generator
 
-- **Model:** `[FREEZE]`. A different model family from the base model that is
-  trained and from the evaluation judge.
-- **Settings:** prompt text, temperature and seed are committed with the
-  generation script. The script records the model version returned by the
-  provider.
+- **Model:** `[FREEZE: claude-opus-5-5]`, from Anthropic. A different model
+  family from the base model that is trained (Qwen) and from the evaluation
+  judge.
+- **Script:** `data/generate.py`. The prompt text, its version, the effort
+  setting and the seed are committed with it. Each run writes
+  `generation.json` with the model that answered, the number of calls and
+  tokens, and how many notes were rejected under each rule.
+- **No sampling temperature is set.** The model does not accept one, so two
+  runs with the same seed give different notes. The seed fixes only the plan:
+  which note types are made and which notes carry no instructions. The data
+  files, once written and hashed, are the record.
+- **No fallback model.** If the generator declines a request, the scenario
+  is dropped and logged. No other model is substituted.
 - **Test E:** half written by a second generator from another family
   `[FREEZE]`, half written by hand by Nick Lamb `[FREEZE]`.
 - The generator is used to build data only. It is never called by a reward.
@@ -133,9 +141,11 @@ Every unit in a fact sheet lists its accepted spellings as aliases.
 ## Files
 
 ```
-data/<split>/notes.jsonl     one note and its fact sheet per line
-data/<split>/rejected.jsonl  rejected notes with the rule that failed
-data/SHA256SUMS              one hash per data file, committed
+data/scenarios.jsonl            every scenario with the split it was given
+data/<split>/notes.jsonl        one note and its fact sheet per line
+data/<split>/rejected.jsonl     rejected notes with the rules that failed
+data/<split>/generation.json    summary of the run that built the split
+data/SHA256SUMS                 one hash per data file, committed
 ```
 
 Held-out sets are written once and not read by any model before the freeze.
@@ -152,7 +162,10 @@ Held-out sets are written once and not read by any model before the freeze.
 
 ## Open decisions
 
-- The generator model, and the second generator for Test E.
+- The second generator for Test E. The script does not build Test E.
+- Scenario grouping is by exact condition and main medicine. Two scenarios
+  that differ only in wording ("chest infection" and "pneumonia") count as
+  different, so near-duplicates across splits are possible.
 - Whether a stray length of time should be allowed. It is now, because
   follow-up times are in most letters; a stray length of treatment ("for 2
   days") passes with them.

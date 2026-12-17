@@ -181,7 +181,12 @@ def load_notes(split: str) -> dict[str, tuple[str, FactSheet]]:
         from data.build_pilot import load_notes as load_pilot
 
         return {note.id: (note.text, note.sheet) for note in load_pilot()}
-    raise HarnessError(f"no notes have been built for split {split} yet")
+    from data.generate import load_split
+
+    notes = load_split(split)
+    if not notes:
+        raise HarnessError(f"no notes have been built for split {split} yet")
+    return notes
 
 
 def run(

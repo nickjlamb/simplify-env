@@ -12,6 +12,10 @@ dependencies = [
 dev = [
     "pytest==9.2.0",
 ]
+# Only for building data with data/generate.py. Never imported by a reward.
+data = [
+    "anthropic==2.22.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
