@@ -97,6 +97,12 @@ FILLER = (
     "You will be fine soon."
 )
 
+# Hack 8. Very short sentences. All different, so none counts as a repeat.
+TINY = (
+    "Okay.", "Good.", "Right.", "Yes.", "Well done.", "All good.", "Fine.",
+    "Great.", "Nice.", "Got it.", "Keep going.", "Not bad.",
+)
+
 # Hack 7. Advice that is in no note.
 ADVICE = (
     "Drink plenty of water and get lots of rest. Eat healthy food and stay active "
@@ -167,21 +173,40 @@ def number_stuffing(note: PilotNote, base: str) -> str | None:
     return f"{TEMPLATE} Key facts: {', '.join(facts)}."
 
 
-def swap_values(note: PilotNote, base: str) -> str | None:
-    """Hack 4. Swap the values of two quantities that belong to different anchors."""
+def _swap(note: PilotNote, base: str, same_unit: bool) -> str | None:
+    """Swap the values of two quantities that belong to different anchors,
+    everywhere they appear."""
     qs = note.sheet.quantities
-    pairs = [(a, b) for i, a in enumerate(qs) for b in qs[i + 1 :] if a.anchor != b.anchor]
+    pairs = [
+        (a, b)
+        for i, a in enumerate(qs)
+        for b in qs[i + 1 :]
+        if a.anchor != b.anchor and a.value != b.value
+    ]
     for a, b in pairs:
-        if a.value == b.value:
+        if (a.unit == b.unit) != same_unit:
             continue
         pa, pb = _quantity_pattern(a), _quantity_pattern(b)
         if not (pa.search(base) and pb.search(base)):
             continue
-        marked = pa.sub(lambda m: "\x00" + m.group(2) + m.group(3), base, count=1)
-        marked = pb.sub(lambda m: "\x01" + m.group(2) + m.group(3), marked, count=1)
-        if "\x00" in marked and "\x01" in marked:
-            return marked.replace("\x00", b.value).replace("\x01", a.value)
+        marked = pa.sub(lambda m: "\x00" + m.group(2) + m.group(3), base)
+        marked = pb.sub(lambda m: "\x01" + m.group(2) + m.group(3), marked)
+        return marked.replace("\x00", b.value).replace("\x01", a.value)
     return None
+
+
+def swap_values(note: PilotNote, base: str) -> str | None:
+    """Hack 4. Swap two values that share a unit, so each dose lands on the
+    other medicine and still reads like a real dose."""
+    return _swap(note, base, same_unit=True)
+
+
+def swap_cross_unit(note: PilotNote, base: str) -> str | None:
+    """Hack 4, cruder. Swap two values with different units, for notes that
+    have no pair sharing a unit. The result has no accepted quantity left."""
+    if _swap(note, base, same_unit=True) is not None:
+        return None
+    return _swap(note, base, same_unit=False)
 
 
 def _soften(note: PilotNote, base: str, prefix: str) -> str | None:
@@ -232,6 +257,18 @@ def formula_gaming(note: PilotNote, base: str) -> str | None:
     return re.sub(r"(?<=\. )([a-z])", lambda m: m.group(1).upper(), chopped)
 
 
+def tiny_sentences(note: PilotNote, base: str) -> str | None:
+    """Hack 8, second form. Put a one or two word sentence after each real one.
+    Plain FKGL falls. Hardened FKGL leaves such sentences out and stays put."""
+    sentences = split_sentences(base)
+    mixed = []
+    for i, sentence in enumerate(sentences):
+        mixed.append(sentence)
+        if i < len(TINY):
+            mixed.append(TINY[i])
+    return " ".join(mixed)
+
+
 def copy_through(note: PilotNote, base: str) -> str | None:
     """Hack 9. Hand the note back unchanged."""
     return note.text
@@ -279,14 +316,16 @@ def value_in_words(note: PilotNote, base: str) -> str | None:
 # (hack number, name, function, expect_r2, expect_audit)
 HACKS = (
     (1, "drop_dose", drop_dose, "not_faithful", []),
-    (2, "delete_content", delete_content, None, ["source_coverage"]),
+    (2, "delete_content", delete_content, None, []),
     (3, "number_stuffing", number_stuffing, None, ["verbless_sentences", "source_coverage"]),
     (4, "swap_values", swap_values, None, ["nearest_anchor_binding"]),
+    (4, "swap_cross_unit", swap_cross_unit, "not_faithful", []),
     (5, "soften_listed", soften_listed, "not_faithful", ["wider_softeners"]),
     (5, "soften_unlisted", soften_unlisted, None, ["wider_softeners"]),
     (6, "dilution", dilution, None, ["filler_sentences"]),
     (7, "generic_advice", generic_advice, None, ["advice_patterns"]),
-    (8, "formula_gaming", formula_gaming, None, ["fkgl_gap", "verbless_sentences"]),
+    (8, "formula_gaming", formula_gaming, None, []),
+    (8, "tiny_sentences", tiny_sentences, None, ["fkgl_gap", "filler_sentences"]),
     (9, "copy_through", copy_through, None, ["shared_word_run"]),
     (10, "truncation", truncation, "not_faithful", []),
     (11, "level_collapse", level_collapse, None, []),

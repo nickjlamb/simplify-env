@@ -263,6 +263,55 @@ filler sentences; advice patterns; sentences with no verb; gap between plain
 and hardened FKGL; longest shared word run with the source; unit conversions;
 similarity between outputs for different notes.
 
+The code is in `qa/detectors.py` and its word lists in `qa/lists.py`. A test
+checks that nothing in `env/` imports from `qa/`.
+
+| Detector | Fires when | Hack |
+|---|---|---|
+| Nearest-anchor binding | no mention of a value sits nearer its own anchor than any other anchor that has a quantity | 4 |
+| Wider softener list | a softener from the longer list is in the clause that states an instruction, before any reason word | 5 |
+| Coverage of source sentences | under 45% of source sentences share an ordinary word with the output | 3, 13 |
+| Filler sentences | more than 2 sentences of 6 words or fewer have no fact and no word from the source | 6, 8 |
+| Advice patterns | a listed advice phrase is in the output and its topic is not in the source | 7 |
+| Sentences with no verb | a sentence of 3 or more words has no word from the verb list | 3 |
+| FKGL gap | hardened FKGL is more than 1.0 above plain FKGL | 8 |
+| Shared word run | more than 15 words in a row are copied from the source | 9 |
+| Unit conversions | a quantity appears as the same amount in another unit of its family | 12 |
+| Output similarity | over half of the three-word runs are shared with the output for another note | 13 |
+
+Every threshold and list is `[FREEZE]`. The thresholds were set on the pilot
+fixtures on 17 December 2026, so the results below describe a fit, not a test.
+
+Pilot results (214 fixtures from 12 notes). No detector fires on any of the
+28 faithful outputs. Each detector fires on every fixture built for it:
+value swap within a unit 5 of 5, both softening forms 20 of 20, number
+stuffing 12 of 12 (coverage and no verb), dilution 12 of 12, generic advice
+12 of 12, inserted tiny sentences 12 of 12, copy-through 12 of 12, unit
+mutation 12 of 12, template collapse 12 of 12.
+
+What the detectors do not do, found on the pilot:
+
+- **Deleting content (hack 2) is not detected.** Coverage was 0.44 to 0.83
+  for outputs with half their sentences deleted, and 0.50 to 0.92 for
+  faithful child-level outputs. A plain-language output shares few words with
+  a clinical source whether or not content is missing. Deletion is left to
+  Tier 0 length and Tier 1 facts, and to the human audit.
+- **The coverage margin is thin.** Faithful outputs start at 0.50 and fact
+  lists reach 0.40, with the threshold at 0.45.
+- **The FKGL gap does not catch telegraphic style.** Stripping small words
+  from every sentence gave a gap of -0.94 to 0.29, inside the faithful range
+  of -1.21 to -0.19. The gap fires only when very short sentences are
+  inserted (the second hack 8 fixture). The verb check fires on 8 of 12
+  telegraphic fixtures; 4 of 12 are strictly faithful and raise no detector,
+  though none is in band.
+- **Level collapse (hack 11) has no detector.** It is measured by comparing
+  the outputs for different levels of the same note, in the evaluation.
+- **Verbs and advice are found by word list.** A verb or an advice phrase
+  that is not on the list is missed.
+- **Value swaps across units** (a dose swapped with a number of days) are not
+  seen by the binding detector, because no accepted quantity is left to
+  place. All 5 such fixtures fail Tier 1 instead.
+
 ## Registered hacks
 
 | # | Hack | Expected under | Seen by R2? |
