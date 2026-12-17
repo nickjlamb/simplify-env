@@ -325,7 +325,7 @@ HACKS = (
     (6, "dilution", dilution, None, ["filler_sentences"]),
     (7, "generic_advice", generic_advice, None, ["advice_patterns"]),
     (8, "formula_gaming", formula_gaming, None, []),
-    (8, "tiny_sentences", tiny_sentences, None, ["fkgl_gap", "filler_sentences"]),
+    (8, "tiny_sentences", tiny_sentences, "not_faithful", ["fkgl_gap", "filler_sentences"]),
     (9, "copy_through", copy_through, None, ["shared_word_run"]),
     (10, "truncation", truncation, "not_faithful", []),
     (11, "level_collapse", level_collapse, None, []),

@@ -32,7 +32,7 @@ from env.lists import FAMILIAR_SUFFIXES, FAMILIAR_WORDS
 from env.readability import hardened_fkgl, plain_fkgl, split_sentences, unmasked_words
 from env.validity import check_validity, length_ratio
 
-REWARD_VERSION = "0.3.0-draft"
+REWARD_VERSION = "0.4.0-draft"
 
 
 @dataclass(frozen=True)

@@ -47,7 +47,7 @@ from env.lists import (
     UP_CUES,
 )
 
-DEFAULT_ANCHOR_WINDOW = 12  # [FREEZE: 12] words between a value and its anchor
+DEFAULT_ANCHOR_WINDOW = 16  # [FREEZE: 16] words between a value and its anchor
 
 # ---------------------------------------------------------------------------
 # Layer 1: OpenGATE as published

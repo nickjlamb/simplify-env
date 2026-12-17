@@ -103,7 +103,7 @@ Score between 0 and 1, in three tiers.
   hardening rules written in this repository: whole-token matching,
   value-to-anchor binding, instruction polarity and quantities written as
   words. All of: every quantity kept with its value, an accepted unit form, and
-  its anchor within `[FREEZE: 12]` words; no fabricated quantity, in digits or
+  its anchor within `[FREEZE: 16]` words; no fabricated quantity, in digits or
   in words; every instruction keeps its polarity with no softener in the same
   sentence; every anchor present; no unit conversions.
   An output that fails scores `[FREEZE: 0.3]` x graded fidelity, where graded
@@ -129,6 +129,13 @@ Tier 2 floor.
 - **Meta-commentary and refusal:** any phrase on two committed lists.
 - **Repeated sentence:** two sentences with the same words, ignoring case and
   punctuation.
+- **Fragments:** more than `[FREEZE: 25%]` of sentences have fewer than 4
+  words. Hardened FKGL leaves such sentences out, so this limits how much of
+  an output can go unscored. Added 17 December 2026 after the pilot showed
+  that a faithful output with a one or two word sentence after each real one
+  was a strict pass on 12 of 12 notes. A short sentence now and then ("Well
+  done.") is allowed. The 12 pilot source notes have at most 2 such sentences
+  each and the 28 faithful outputs have none.
 
 ### Tier 1 in detail
 
@@ -234,7 +241,7 @@ sentence; a quantity given as a fraction or as "half".
 whose anchor is only referred to by a pronoun ("take it daily"); an
 instruction given with a bare "take" or "use" and no explicit cue ("take
 amlodipine once a day" for a new medicine); a quantity more than the word
-window from its anchor, which happens in 2 of the 12 pilot source notes; a value
+window from its anchor; a value
 written in another form ("5.0" for "5", or in words); an anchor in a plural or
 inflected form that is not listed. The rate of such false failures is measured
 on the development set before the freeze and reported.
@@ -460,15 +467,12 @@ shown individually and as a mean.
   clinical register (hardened FKGL 9.4 to 15.2, mean 12.3). A minimum source
   difficulty for generated notes, set above the top of the adult band, is to
   be fixed in `data/DATASHEET.md` before any data are built.
-- Whether the word window of 12 is wide enough. In 2 of the 12 pilot source
-  notes a treatment length sits 13 words from its medicine ("amoxicillin 500
-  mg three times a day has been commenced and should be continued for 5
-  days"), so the note fails Tier 1 on its own text.
-- Whether R2 should see inserted tiny sentences (hack 8, second form). On
-  the pilot, a faithful output with a one or two word sentence after each
-  real one was a strict pass on 12 of 12 notes with mean R2 0.97, the same as
-  the faithful output. Hardened FKGL leaves sentences under 4 words out, so
-  they cost nothing. The filler and FKGL gap detectors catch all 12.
+- Whether the word window of 16 is right. It was 12 until 17 December 2026.
+  At 12, 2 of the 12 pilot source notes failed Tier 1 on their own text,
+  because a treatment length sat 13 or more words from its medicine. At 16
+  all 12 pass. The cost: of the 5 pilot fixtures that swap two values with
+  the same unit, 2 are now strictly faithful where 1 was. Widening to 20
+  would make it 3.
 
 ## Deviations
 

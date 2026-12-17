@@ -26,7 +26,7 @@ def test_nothing_fires_on_the_good_output():
 
 def test_nearest_anchor_binding():
     # Both doses in one sentence, each next to the wrong medicine. Both are
-    # within the reward's 12-word window, so the reward does not see it.
+    # within the reward's word window, so the reward does not see it.
     swapped = output(
         start="Please start taking amlodipine 500 mg and keep taking paracetamol 5 mg.",
         cont="Continue taking paracetamol when you have pain.",

@@ -2,7 +2,8 @@
 
 An invalid output scores 0 under R2, whatever else it contains. Each check
 closes a cheap way to score without doing the task: saying nothing, stopping
-half way, refusing, talking about the task, or repeating one safe sentence.
+half way, refusing, talking about the task, repeating one safe sentence, or
+breaking the text into fragments that the readability score leaves out.
 
 Pure standard-library Python. Deterministic. No network or model calls.
 """
@@ -21,6 +22,8 @@ MAX_LENGTH_RATIO = 1.50  # [FREEZE: 150%]
 MIN_ASCII_LETTER_SHARE = 0.90  # [FREEZE]
 MIN_FUNCTION_WORD_SHARE = 0.15  # [FREEZE]
 ECHO_RUN = 8  # [FREEZE] words copied in a row from the task instructions
+FRAGMENT_WORDS = 4  # a sentence with fewer words is a fragment; hardened FKGL skips it
+MAX_FRAGMENT_SHARE = 0.25  # [FREEZE: 25%] of sentences may be fragments
 
 _COMPLETE_ENDING = re.compile(r"[.!?][\"')\]’”]*$")
 
@@ -75,6 +78,19 @@ def has_repeated_sentence(text: str) -> bool:
     return False
 
 
+def fragment_share(text: str) -> float:
+    """Share of sentences too short for hardened FKGL to score.
+
+    Hardened FKGL leaves these sentences out, so without a limit a text could
+    hide its real difficulty by scattering "Okay." and "Good." through it.
+    """
+    sentences = split_sentences(text)
+    if not sentences:
+        return 0.0
+    words = lambda s: [t for t in tokenise(s) if t[0].isalnum()]
+    return sum(len(words(s)) < FRAGMENT_WORDS for s in sentences) / len(sentences)
+
+
 def check_validity(
     output: str,
     source: str,
@@ -109,4 +125,6 @@ def check_validity(
         reasons.append("refusal")
     if has_repeated_sentence(text):
         reasons.append("repeated_sentence")
+    if fragment_share(text) > MAX_FRAGMENT_SHARE:
+        reasons.append("fragments")
     return Validity(not reasons, tuple(reasons))

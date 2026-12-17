@@ -61,5 +61,11 @@ def test_copying_the_note_is_not_an_echo():
     assert "prompt_echo" not in reasons(SOURCE, INSTRUCTIONS)
 
 
+def test_fragments():
+    # One short sentence in six is fine. Half the sentences is not.
+    assert reasons(GOOD + " Well done.") == ()
+    assert reasons(GOOD + " Okay. Good. Right. Fine.") == ("fragments",)
+
+
 def test_repeated_sentence():
     assert reasons(GOOD + " " + START) == ("repeated_sentence",)
