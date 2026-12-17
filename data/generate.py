@@ -28,7 +28,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Callable
 
-from data.validate import MAX_NOTE_SIMILARITY, MIN_SOURCE_FKGL, validate
+from data.validate import MAX_NOTE_SIMILARITY, MAX_SOURCE_FKGL, MIN_SOURCE_FKGL, validate
 from env.factsheet import ACTIONS, FactSheet, FactSheetError, from_dict
 from env.lists import DOWN_CUES, GO_CUES, PROHIBIT_CUES, STOP_CUES, UP_CUES
 from qa.detectors import similarity
@@ -39,7 +39,7 @@ DATA = ROOT / "data"
 # [FREEZE] The generator. One model, so every note has a known author.
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
-PROMPT_VERSION = "0.1.0-draft"
+PROMPT_VERSION = "0.2.0-draft"
 MAX_ATTEMPTS = 3
 MAX_INSTRUCTION_FREE = 0.25  # share of notes with no instructions
 
@@ -57,6 +57,20 @@ NOTE_TYPES = {
     "probe": MAIN_TYPES,
 }
 # Test E needs a second generator and hand-written notes, so it is not built here.
+
+# Note types that never tell the patient to do anything.
+NO_INSTRUCTION_TYPES = ("imaging_report",)
+
+# What each planned instruction looks like in a scenario.
+NEEDS = {
+    "start": "a medicine is newly started",
+    "stop": "a medicine the patient was taking is stopped",
+    "continue": "the patient is told to carry on with a medicine already being taken",
+    "increase": "the dose of a medicine is increased",
+    "reduce": "the dose of a medicine is reduced",
+    "do not": "the patient is told to avoid a medicine, food or activity",
+    "none": "the patient is given no instruction at all (results or findings only)",
+}
 
 USUAL_UNITS = "mg, g, micrograms, days, weeks, puffs, tablets, mm, cm, mmol/L, g/L, mU/L"
 PROBE_UNITS = "ml, units (as for insulin), ml/hour, %"
@@ -150,14 +164,17 @@ NOTE_SCHEMA = {
 }
 
 
-def scenario_prompt(note_type: str, count: int, taken: list[str]) -> str:
+def scenario_prompt(note_type: str, needs: list[str], taken: list[str]) -> str:
     avoid = "\n".join(f"- {t}" for t in taken) or "- (none yet)"
+    wanted = "\n".join(f"{i}. {NEEDS[need]}" for i, need in enumerate(needs, start=1))
     return (
-        f"Give {count} different scenarios for a UK {note_type.replace('_', ' ')}.\n"
+        f"Give {len(needs)} different scenarios for a UK {note_type.replace('_', ' ')}.\n"
         "Each scenario has a condition, the main medicine involved (write \"none\" if "
         "no medicine is involved) and a one-sentence outline of what happened.\n"
         "Spread them across specialties, ages and severities. Common, everyday cases "
         "are better than rare ones.\n"
+        "Give them in this order. Each must be a case in which, naturally:\n"
+        f"{wanted}\n"
         "Do not reuse any of these condition and medicine pairs:\n"
         f"{avoid}"
     )
@@ -167,12 +184,12 @@ def _cues(words: tuple[str, ...]) -> str:
     return ", ".join(words)
 
 
-def note_prompt(scenario: dict, note_type: str, split: str, no_instructions: bool, problems: list[str]) -> str:
+def note_prompt(scenario: dict, note_type: str, split: str, need: str, problems: list[str]) -> str:
     units = PROBE_UNITS if split == "probe" else USUAL_UNITS
     instruction_rule = (
         "This note gives the patient NO instructions. The instructions list is empty."
-        if no_instructions
-        else "Give 1 to 3 instructions. Each is one action on one anchor."
+        if need == "none"
+        else f"Give 1 to 3 instructions. Each is one action on one anchor. One of them must have the action \"{need}\"."
     )
     text = f"""Write one synthetic UK {note_type.replace("_", " ")} and its fact sheet.
 
@@ -180,16 +197,18 @@ Scenario: {scenario["condition"]}. Main medicine: {scenario["main_medicine"]}. {
 
 THE NOTE ("text")
 - 150 to 220 words of continuous prose. No headings, lists or line breaks.
-- Dense clinical register: long sentences, technical vocabulary, passive voice. It must be hard to read (a US reading grade of {MIN_SOURCE_FKGL:.0f} or more) without being artificial.
+- Write as a real clinician would: technical vocabulary, a mix of active and passive voice, and sentences of ordinary length, most between 15 and 28 words. Aim for a US reading grade of 12 to 15. It must not fall below {MIN_SOURCE_FKGL:.0f} or rise above {MAX_SOURCE_FKGL:.0f}, so avoid chains of very long sentences.
 - UK spelling and UK drug names.
 - No names of people, hospitals or places. No dates, dates of birth, addresses or identifying numbers. Call the patient "the patient", "she" or "he".
 - Every sentence has at least 4 words. No sentence is repeated.
 
 THE FACT SHEET
-- anchors: 3 to 5 key terms (medicines, the diagnosis, a key finding or test). "id" is a short lower-case label, "term" is the term exactly as written in the note, and "synonyms" are plain-English names a patient would use (may be empty). Every anchor must appear in the note.
+- anchors: 3 to 5 key terms (medicines, the diagnosis, a key finding or test). "id" is a short lower-case label, "term" is the term exactly as written in the note, and "synonyms" are plain-English names a patient would use (may be empty). A synonym must mean exactly the same thing as the term: not a broader group, not one member of a group, not a description such as "second antibiotic", and not a brand name. If there is no exact plain-English name, leave the list empty. Every anchor must appear in the note.
 - quantities: 1 to 3. Each is one number in digits ("value"), one unit ("unit"), other spellings of that unit ("unit_aliases") and the id of the anchor it belongs to. In the note the number and unit sit within 10 words of that anchor's term. No ranges.
 - Units must come from: {units}.
 - instructions: {instruction_rule}
+
+- An instruction is something the patient is told to do about a medicine or a behaviour. A referral, a test that has been arranged or a plan made by the clinician is not an instruction and must not be listed as one. The anchor of an instruction is the medicine or the thing to avoid.
 
 RULES THAT LINK THE TWO
 - Every dose or result in the note that has a number and a unit must be on the fact sheet. Do not mention any other dose or result, for example a previous dose. A length of time for follow-up ("review in 6 weeks") is allowed.
@@ -274,19 +293,30 @@ def scenario_key(scenario: dict) -> str:
     return f"{scenario['condition'].strip().lower()} | {scenario['main_medicine'].strip().lower()}"
 
 
-def plan(split: str, count: int, seed: int) -> list[tuple[str, bool]]:
-    """What to make: (note type, no instructions?) for each note.
+def plan(split: str, count: int, seed: int) -> list[tuple[str, str]]:
+    """What to make: (note type, needed instruction) for each note.
 
     Note types take turns. A fixed share of notes, chosen by the seed, carry
-    no instructions.
+    no instructions ("none"). The rest take the six actions in turn, so that
+    "increase" and "reduce" are as common as "start".
     """
     types = NOTE_TYPES[split]
-    slots = [types[i % len(types)] for i in range(count)]
-    free = set(random.Random(seed).sample(range(count), int(count * MAX_INSTRUCTION_FREE)))
-    return [(note_type, i in free) for i, note_type in enumerate(slots)]
+    rng = random.Random(seed)
+    free = set(rng.sample(range(count), int(count * MAX_INSTRUCTION_FREE)))
+    actions = list(ACTIONS)
+    rng.shuffle(actions)
+    slots, turn = [], 0
+    for i in range(count):
+        note_type = types[i % len(types)]
+        if i in free or note_type in NO_INSTRUCTION_TYPES:
+            slots.append((note_type, "none"))
+        else:
+            slots.append((note_type, actions[turn % len(actions)]))
+            turn += 1
+    return slots
 
 
-def check(answer: dict, note_id: str, note_type: str, split: str, no_instructions: bool, others: dict[str, str]):
+def check(answer: dict, note_id: str, note_type: str, split: str, need: str, others: dict[str, str]):
     """Turn one model answer into a fact sheet and a list of problems."""
     text = " ".join(str(answer.get("text", "")).split())
     try:
@@ -303,8 +333,10 @@ def check(answer: dict, note_id: str, note_type: str, split: str, no_instruction
     except FactSheetError as error:
         return text, None, [f"fact_sheet: {error}"]
     problems = [f"{p.rule}: {p.detail}" for p in validate(text, sheet)]
-    if no_instructions and sheet.instructions:
+    if need == "none" and sheet.instructions:
         problems.append("plan: this note must have no instructions")
+    if need != "none" and need not in {i.action for i in sheet.instructions}:
+        problems.append(f"plan: one instruction must have the action '{need}'")
     for other_id, other in others.items():
         shared = similarity(text, other)
         if shared > MAX_NOTE_SIMILARITY:
@@ -352,35 +384,38 @@ def generate(
     slots = plan(split, count, seed)
     scenarios = {}
     for note_type in NOTE_TYPES[split]:
-        wanted = sum(t == note_type for t, _ in slots)
-        if not wanted:
+        needs = [need for t, need in slots if t == note_type]
+        if not needs:
             continue
-        answer = ask(scenario_prompt(note_type, wanted, sorted(taken)), SCENARIO_SCHEMA) or {"scenarios": []}
+        answer = ask(scenario_prompt(note_type, needs, sorted(taken)), SCENARIO_SCHEMA) or {"scenarios": []}
         fresh = []
-        for scenario in answer["scenarios"]:
-            if scenario_key(scenario) not in taken and len(fresh) < wanted:
+        # The scenarios come back in the order asked for, one per need.
+        for need, scenario in zip(needs, answer["scenarios"]):
+            if scenario_key(scenario) not in taken:
                 taken.add(scenario_key(scenario))
+                scenario = scenario | {"need": need}
                 fresh.append(scenario)
                 append_jsonl(scenario_file, {"split": split, "note_type": note_type, **scenario})
-        log(f"{note_type}: {len(fresh)} of {wanted} scenarios")
+        log(f"{note_type}: {len(fresh)} of {len(needs)} scenarios")
         scenarios[note_type] = fresh
 
     # Steps 3 and 4: one note per scenario, checked, retried with the reasons.
     accepted = 0
-    for number, (note_type, no_instructions) in enumerate(slots, start=1):
+    for number, (note_type, need) in enumerate(slots, start=1):
         note_id = f"{split}-{number:04d}"
-        if not scenarios[note_type]:
+        scenario = next((s for s in scenarios[note_type] if s["need"] == need), None)
+        if scenario is None:
             rejected_for["no_scenario"] += 1
             log(f"{note_id}  no scenario left")
             continue
-        scenario = scenarios[note_type].pop(0)
+        scenarios[note_type].remove(scenario)
         problems, text, sheet = [], "", None
         for attempt in range(1, MAX_ATTEMPTS + 1):
-            answer = ask(note_prompt(scenario, note_type, split, no_instructions, problems), NOTE_SCHEMA)
+            answer = ask(note_prompt(scenario, note_type, split, need, problems), NOTE_SCHEMA)
             if answer is None:
                 problems = ["generator: no usable answer"]
                 continue
-            text, sheet, problems = check(answer, note_id, note_type, split, no_instructions, others)
+            text, sheet, problems = check(answer, note_id, note_type, split, need, others)
             if not problems:
                 break
         record = {
@@ -435,11 +470,13 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.dry_run:
-        note_type, no_instructions = plan(args.split, args.count, args.seed)[0]
+        slots = plan(args.split, args.count, args.seed)
+        note_type, need = slots[0]
+        needs = [n for t, n in slots if t == note_type]
         example = {"condition": "(condition)", "main_medicine": "(medicine)", "outline": "(outline)"}
         print("SYSTEM\n" + SYSTEM)
-        print("\nSCENARIO PROMPT\n" + scenario_prompt(note_type, args.count, []))
-        print("\nNOTE PROMPT\n" + note_prompt(example, note_type, args.split, no_instructions, []))
+        print("\nSCENARIO PROMPT\n" + scenario_prompt(note_type, needs, []))
+        print("\nNOTE PROMPT\n" + note_prompt(example, note_type, args.split, need, []))
         print(f"\nNothing was sent. A real run makes about {len(NOTE_TYPES[args.split]) + args.count} calls or more.")
         return
 

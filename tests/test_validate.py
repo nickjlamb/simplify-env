@@ -38,6 +38,12 @@ def test_too_easy():
     assert "too_easy" in rules(easy.text, easy.sheet)
 
 
+def test_too_hard():
+    # One very long sentence of long words.
+    hard = GOOD.text.replace(". ", ", notwithstanding considerable multidisciplinary deliberation, and ")
+    assert "too_hard" in rules(hard)
+
+
 def test_fact_count():
     assert "fact_count" in rules(GOOD.text, replace(GOOD.sheet, quantities=()))
 

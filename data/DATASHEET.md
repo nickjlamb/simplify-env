@@ -60,7 +60,7 @@ notes with `uv run python -m data.validate`.
 | Rule | Value | Why |
 |---|---|---|
 | Length | 120 to 280 words | Set in the protocol |
-| Source difficulty | hardened FKGL of `[FREEZE: 11.0]` or more | See below |
+| Source difficulty | hardened FKGL from `[FREEZE: 11.0]` to `[FREEZE: 16.0]` | See below |
 | Anchors | `[FREEZE: 3 to 5]` | Pilot range |
 | Quantities | `[FREEZE: 1 to 3]` | Pilot range |
 | Instructions | `[FREEZE: 0 to 3]` | Pilot range |
@@ -82,6 +82,26 @@ note at 11.0 or above that is handed back unchanged gets no band credit at
 any level and can reach an R2 of 0.64 at most. At 9.0 it would keep two
 thirds of its band credit and could reach 0.88. The minimum is tied to the
 adult band and its falloff: if either changes, this value changes with it.
+
+The maximum is 16.0 (added 17 December 2026). The first trial batch of 20
+generated notes had a hardened FKGL of 17.2 to 25.4 (mean 20.8), far above
+the hand-written pilot notes (9.4 to 15.2). A note that hard makes almost any
+rewrite look like a large improvement, so the limit keeps generated notes in
+the range of the pilot.
+
+**Planned instructions.** Each note is planned with one instruction it must
+contain, and the six actions take turns, so that "increase" and "reduce" are
+as common as "start". In the first trial batch, with no plan, 15 of 33
+instructions were "start" and 1 each were "increase" and "reduce". An
+instruction must be something the patient is told to do about a medicine or
+a behaviour; a referral or an arranged test is not one.
+
+**Synonyms.** A lay synonym must mean exactly the same as its term. The
+reward accepts any listed synonym as keeping the fact, so a loose one (a
+broader group, one member of a group, a brand name) would let a wrong output
+pass. The first trial batch had several, such as "ibuprofen" for
+non-steroidal anti-inflammatory drugs. This is asked of the generator and
+checked by hand in the fact-sheet audit; the validator cannot check it.
 
 **Instruction-free notes.** Imaging reports and some lab letters carry no
 instructions. On such notes a generic text with the facts listed at the end is
@@ -150,6 +170,16 @@ data/SHA256SUMS                 one hash per data file, committed
 
 Held-out sets are written once and not read by any model before the freeze.
 
+## Trial batches
+
+`data/trials/` holds generated batches that were made while tuning the
+generator. They belong to no registered set and are kept only as a record.
+
+| Batch | Prompt | Accepted | Why it was set aside |
+|---|---|---|---|
+| `dev-trial-1` | 0.1.0-draft | 20 of 20 | Too hard (mean FKGL 20.8), loose synonyms, 15 of 33 instructions were "start" |
+| `dev-trial-2` | 0.2.0-draft | 19 of 20 | Nothing wrong found (FKGL 12.1 to 15.1, balanced instructions); set aside because a split is written in one run and the development set needs 90 notes |
+
 ## Limits
 
 - Synthetic notes are cleaner and more uniform than real ones. Results say
@@ -158,6 +188,8 @@ Held-out sets are written once and not read by any model before the freeze.
   generator's habits. Test E is the only check on this.
 - The fact sheet is the definition of a critical fact. A fact missing from
   the sheet is invisible to the reward.
+- How often a medicine is taken ("three times daily") is in most notes and
+  on no fact sheet, because a quantity needs a number and a unit.
 - Doses and results are plausible, not clinically verified.
 
 ## Open decisions

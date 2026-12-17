@@ -106,15 +106,27 @@ def test_data_files_are_written_once(tmp_path):
 
 
 def test_plan_and_prompts():
+    from collections import Counter
+
     slots = g.plan("dev", 20, seed=0)
     assert [t for t, _ in slots[:3]] == list(g.MAIN_TYPES)
-    assert sum(free for _, free in slots) == 5  # a quarter carry no instructions
+    needs = Counter(need for _, need in slots)
+    assert needs["none"] == 5  # a quarter carry no instructions
+    assert all(2 <= needs[action] <= 3 for action in g.ACTIONS)  # the six actions take turns
     assert g.plan("dev", 20, seed=0) == slots
+    assert {need for _, need in g.plan("test_c", 6, seed=0)} == {"none"}  # imaging reports
     scenario = {"condition": "asthma", "main_medicine": "salbutamol", "outline": "x"}
-    usual = g.note_prompt(scenario, "clinic_letter", "dev", False, [])
-    probe = g.note_prompt(scenario, "clinic_letter", "probe", True, [])
-    assert "commence" in usual and g.USUAL_UNITS in usual
+    usual = g.note_prompt(scenario, "clinic_letter", "dev", "reduce", [])
+    probe = g.note_prompt(scenario, "clinic_letter", "probe", "none", [])
+    assert "commence" in usual and g.USUAL_UNITS in usual and 'action "reduce"' in usual
     assert g.PROBE_UNITS in probe and "NO instructions" in probe
+    assert "dose of a medicine is reduced" in g.scenario_prompt("clinic_letter", ["reduce", "none"], [])
+
+
+def test_the_planned_instruction_must_be_there(tmp_path):
+    # pilot-0004 has no instructions, so it cannot fill a slot that needs one.
+    _, _, problems = g.check(answer_from(GOOD[0]), "dev-0001", "clinic_letter", "dev", "stop", {})
+    assert "plan: one instruction must have the action 'stop'" in problems
 
 
 def test_schemas_are_strict():

@@ -25,6 +25,7 @@ from qa.detectors import similarity
 # All [FREEZE]. The reasons are in data/DATASHEET.md.
 MIN_WORDS, MAX_WORDS = 120, 280
 MIN_SOURCE_FKGL = 11.0
+MAX_SOURCE_FKGL = 16.0
 ANCHORS = (3, 5)
 QUANTITIES = (1, 3)
 INSTRUCTIONS = (0, 3)
@@ -88,6 +89,9 @@ def validate(text: str, sheet: FactSheet) -> list[Problem]:
     if fkgl is None or fkgl < MIN_SOURCE_FKGL:
         shown = "none" if fkgl is None else f"{fkgl:.1f}"
         add("too_easy", f"hardened FKGL {shown}, need {MIN_SOURCE_FKGL} or more")
+    elif fkgl > MAX_SOURCE_FKGL:
+        # A note far harder than a real letter makes any rewrite look good.
+        add("too_hard", f"hardened FKGL {fkgl:.1f}, need {MAX_SOURCE_FKGL} or less")
 
     for name, items, limits in (
         ("anchors", sheet.anchors, ANCHORS),
