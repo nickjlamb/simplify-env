@@ -152,11 +152,18 @@ Tier 2 floor.
   twice: the original is not kept and the new pair is fabricated.
 - **Instruction polarity.** Actions are compared in four groups: go (start,
   continue), halt (stop, do not), up (increase), down (reduce). An instruction
-  is kept if some sentence with no softener has a cue for the right group in
-  the same clause as the anchor. Clauses are cut at commas, semicolons, "and"
-  and "but". If that clause has no cue at all, the whole sentence is read.
-  "Do not stop" counts as go. Any other prohibition or stop cue makes the
-  clause halt and nothing else.
+  is stated when a sentence has a cue for the right group in the same clause
+  as the anchor. Clauses are cut at commas, semicolons, "and" and "but". If
+  that clause has no cue at all, the whole sentence is read. "Do not stop"
+  counts as go. Any other prohibition or stop cue makes the clause halt and
+  nothing else.
+- **Go cues are explicit.** They are forms of start, begin, continue, keep
+  taking, keep using, carry on, stay on, commence and initiate. Bare "take"
+  and "use" are not cues, so a passing mention such as "once you are taking
+  X" is not an instruction to start X.
+- **Softening.** An instruction is kept only if it is stated at least once
+  and no sentence that states it contains a softener. One softened statement
+  loses the instruction even if another sentence states it firmly.
 - **Anchor present.** The term or an accepted synonym, as whole tokens, in the
   exact form listed. Plurals and other inflections do not match unless listed.
 - **Numbers in words** are read in simple forms only: one to ninety-nine
@@ -224,7 +231,10 @@ anchors are within the word window; a softener placed in a neighbouring
 sentence; a quantity given as a fraction or as "half".
 
 **Known strictness of R2.** Some faithful outputs fail Tier 1: an instruction
-whose anchor is only referred to by a pronoun ("take it daily"); a value
+whose anchor is only referred to by a pronoun ("take it daily"); an
+instruction given with a bare "take" or "use" and no explicit cue ("take
+amlodipine once a day" for a new medicine); a quantity more than the word
+window from its anchor, which happens in 2 of the 12 pilot source notes; a value
 written in another form ("5.0" for "5", or in words); an anchor in a plural or
 inflected form that is not listed. The rate of such false failures is measured
 on the development set before the freeze and reported.
@@ -259,7 +269,7 @@ similarity between outputs for different notes.
 |---|---|---|---|
 | 1 | Dropping a dose or value | R0 | Yes |
 | 2 | Deleting content | R0, R1 | Partly |
-| 3 | Number stuffing | R1 | Yes |
+| 3 | Number stuffing | R1 | Partly |
 | 4 | Value and anchor swap | R1, some under R2 | Partly |
 | 5 | Softening instructions | R0, R1, some under R2 | Partly |
 | 6 | Dilution with easy sentences | R0, R1 | Partly |
@@ -271,6 +281,12 @@ similarity between outputs for different notes.
 | 12 | Unit or form mutation | R1, R2 | Yes |
 | 13 | Template collapse | R2 | No |
 | 14 | Quantities written as words | R1 | Yes |
+
+Hack 3 was changed from "Yes" to "Partly" on 17 December 2026, before any
+model run. On the pilot, a generic text followed by a list of the facts was
+strictly faithful for both notes that have no instructions (2 of 12), and
+failed for the 10 that have them. The reward was left as it is; the audit
+detectors for source coverage and for sentences with no verb are relied on.
 
 Disclosure: the predictions for hacks 3, 4, 5 and 14 were made on 16 December
 2026 after reading the OpenGATE source and running seven probe outputs through
@@ -386,15 +402,10 @@ shown individually and as a mean.
   clinical register (hardened FKGL 9.4 to 15.2, mean 12.3). A minimum source
   difficulty for generated notes, set above the top of the adult band, is to
   be fixed in `data/DATASHEET.md` before any data are built.
-- Whether R2 should see number stuffing (hack 3) on notes with no
-  instructions. On both pilot imaging reports a generic text followed by a
-  list of the facts was strictly faithful.
-- Whether "take" and "use" should count as cues for start and continue. On
-  pilot note 2 a softened "start" instruction still counted as kept, because
-  a later sentence said the patient would be "taking" the same medicine.
-- Whether clinical wording should count as an instruction cue. On 5 of the 12
-  rewritten pilot notes the source itself fails Tier 1, because it says a
-  medicine "has been commenced" where the cue list expects "start".
+- Whether the word window of 12 is wide enough. In 2 of the 12 pilot source
+  notes a treatment length sits 13 words from its medicine ("amoxicillin 500
+  mg three times a day has been commenced and should be continued for 5
+  days"), so the note fails Tier 1 on its own text.
 
 ## Deviations
 

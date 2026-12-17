@@ -43,10 +43,14 @@ DOWN_CUES = (
     "reduce", "reduced", "reducing", "lower", "lowered", "decrease",
     "decreased", "cut down", "go down", "goes down", "going down",
 )
+# Explicit words only. Bare "take", "taking", "use" and "keep" are left out on
+# purpose: "once you are taking X" would otherwise count as an instruction to
+# start X. The last five are clinical wording, so that a note which says a
+# medicine "has been commenced" does not fail on its own text.
 GO_CUES = (
     "start", "started", "starting", "begin", "beginning", "continue",
-    "continued", "continuing", "keep", "carry on", "stay on", "take",
-    "taking", "use", "using",
+    "continued", "continuing", "keep taking", "keep using", "carry on",
+    "stay on", "commence", "commenced", "commencing", "initiate", "initiated",
 )
 
 # --- Tier 1: unit lexicon --------------------------------------------------

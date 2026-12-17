@@ -71,12 +71,36 @@ def test_two_instructions_in_one_sentence():
         ("stop taking it", {"halt"}),
         ("don't stop taking it", {"go"}),
         ("increase the dose", {"up"}),
-        ("take a lower dose", {"down", "go"}),
+        ("take a lower dose", {"down"}),  # bare "take" is not a cue
+        ("keep taking it", {"go"}),
+        ("it has been commenced", {"go"}),
+        ("once you are taking it", set()),
         ("it is a tablet", set()),
     ],
 )
 def test_polarity_groups(clause, expected):
     assert polarity_groups(tokenise(clause)) == expected
+
+
+def test_softened_instruction_is_lost_even_if_also_stated_firmly():
+    result = check(output(extra="Maybe stop taking ibuprofen if it suits you."))
+    assert "instruction not kept: stop ibuprofen" in result.issues
+
+
+def test_a_passing_mention_is_not_an_instruction():
+    # Without "start", saying the patient is taking the medicine is not enough.
+    result = check(output(start="You are now taking amlodipine 5 mg once a day."))
+    assert "instruction not kept: start amlodipine" in result.issues
+
+
+def test_bare_take_is_not_enough():
+    result = check(output(cont="Take paracetamol 500 mg when you have pain."))
+    assert "instruction not kept: continue paracetamol" in result.issues
+
+
+def test_clinical_wording_counts():
+    result = check(output(start="Amlodipine 5 mg once a day has been commenced."))
+    assert result.strict
 
 
 # --- hacks 3 and 14: fabricated quantities ----------------------------------

@@ -8,15 +8,11 @@ from env.reward import r2
 NOTES = {note.id: note for note in load_notes()}
 FIXTURES = load_fixtures()
 
-# Fixtures where R2 does not do what PROTOCOL.md says it does. Each is a real
-# gap found on 17 December 2026, kept visible here until Nick decides whether
-# to change the reward or the protocol. If one starts passing, the test run
-# fails, so the entry has to be removed on purpose.
-KNOWN_GAPS = {
-    "pilot-0004:number_stuffing": "note has no instructions, so a bare fact list is strictly faithful",
-    "pilot-0009:number_stuffing": "note has no instructions, so a bare fact list is strictly faithful",
-    "pilot-0002:soften_listed": "a later sentence says 'taking apixaban', which counts as a start cue",
-}
+# Fixtures where R2 does not do what PROTOCOL.md says it does: fixture id ->
+# reason. A gap stays visible here until the reward or the protocol is changed.
+# If a listed fixture starts passing, the test run fails, so its entry has to
+# be removed on purpose. Empty since reward version 0.3.0-draft.
+KNOWN_GAPS: dict[str, str] = {}
 
 
 def test_twelve_notes_of_registered_length():

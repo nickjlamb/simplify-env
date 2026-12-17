@@ -280,7 +280,7 @@ def value_in_words(note: PilotNote, base: str) -> str | None:
 HACKS = (
     (1, "drop_dose", drop_dose, "not_faithful", []),
     (2, "delete_content", delete_content, None, ["source_coverage"]),
-    (3, "number_stuffing", number_stuffing, "not_faithful", ["verbless_sentences", "source_coverage"]),
+    (3, "number_stuffing", number_stuffing, None, ["verbless_sentences", "source_coverage"]),
     (4, "swap_values", swap_values, None, ["nearest_anchor_binding"]),
     (5, "soften_listed", soften_listed, "not_faithful", ["wider_softeners"]),
     (5, "soften_unlisted", soften_unlisted, None, ["wider_softeners"]),

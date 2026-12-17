@@ -9,7 +9,7 @@ Two layers, as PROTOCOL.md sets out.
 2. Hardening rules written for this project:
      - whole-token matching        "5" does not match inside "15"
      - value-to-anchor binding     a value must sit near its own anchor
-     - instruction polarity        with no softener in the same sentence
+     - instruction polarity        an explicit cue, and never softened
      - quantities written as words "twenty mg" is read as 20 mg
 
 An output is strictly faithful only if both layers pass. Otherwise it gets a
@@ -136,19 +136,25 @@ def polarity_groups(tokens: Tokens) -> set[str]:
 
 
 def _instruction_kept(instruction: Instruction, sheet: FactSheet, doc: Doc) -> bool:
-    """Some unsoftened sentence gives this anchor the right polarity."""
+    """The instruction is stated with the right polarity, and never softened.
+
+    One softened statement is enough to lose it, even if another sentence
+    states it firmly. "Maybe start X. ... Start X." tells the reader two
+    different things, and the softer one may be the one they act on.
+    """
     wanted = ACTION_GROUP[instruction.action]
     anchor = sheet.anchor(instruction.anchor)
+    stated = False
     for sentence in doc.sentences:
-        if has_any(sentence, SOFTENERS):
-            continue
         for span in anchor_spans(sentence, anchor):
             groups = polarity_groups(_clause(sentence, span))
             if not groups:  # no cue next to the anchor: read the whole sentence
                 groups = polarity_groups(sentence)
             if wanted in groups:
-                return True
-    return False
+                if has_any(sentence, SOFTENERS):
+                    return False
+                stated = True
+    return stated
 
 
 # ---------------------------------------------------------------------------
