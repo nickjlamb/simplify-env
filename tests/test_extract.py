@@ -58,3 +58,13 @@ def test_quantities_written_as_words():
 
 def test_number_without_a_unit_is_not_a_quantity():
     assert quantities("on 3 March, one of the 162 people") == []
+
+
+def test_compound_number_forms():
+    assert [(m.value, m.unit) for m in quantities("bloods fortnightly, then two-monthly")] == [("2", "week"), ("2", "month")]
+    assert [(m.value, m.unit) for m in quantities("a single drop")] == [("1", "drop")]
+    assert [(m.value, m.unit) for m in quantities("twelve to eighteen months")] == [("12", "month"), ("18", "month")]
+
+
+def test_one_weekly_is_not_an_interval():
+    assert quantities("take one weekly") == []

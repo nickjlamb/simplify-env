@@ -22,7 +22,7 @@ def sheet_of(fixture):
 
 
 def test_each_rule_has_a_pass_and_a_guard():
-    for rule in ("small_words", "take_cues", "number_in_words"):
+    for rule in ("small_words", "take_cues", "number_in_words", "compound_numbers", "american_spelling"):
         expects = {f["expect"] for f in FIXTURES if f["rule"] == rule}
         assert expects == {"faithful", "not_faithful"}, rule
 

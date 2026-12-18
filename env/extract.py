@@ -17,7 +17,15 @@ import re
 from dataclasses import dataclass
 
 from env.factsheet import Anchor, FactSheet
-from env.lists import NUMBER_ONES, NUMBER_TENS, SMALL_WORDS, UNIT_LEXICON
+from env.lists import (
+    FORTNIGHT_WORDS,
+    INTERVAL_WORDS,
+    NUMBER_ONES,
+    NUMBER_TENS,
+    SINGLE_WORD,
+    SMALL_WORDS,
+    UNIT_LEXICON,
+)
 from env.readability import split_sentences
 
 # A token is a number ("5", "2.5"), a word ("don't"), or one of % , ;
@@ -74,22 +82,28 @@ def parse(text: str) -> Doc:
 # --- anchors ---------------------------------------------------------------
 
 
-def _level_small_words(tokens: Tokens) -> Tokens:
-    """Replace every small word ("the", "your", "a" ...) by "the"."""
-    return tuple("the" if t in SMALL_WORDS else t for t in tokens)
+def _level(tokens: Tokens) -> Tokens:
+    """Make tokens compare equal when they differ only in ways we accept.
+
+    Every small word ("the", "your", "a" ...) becomes "the". The British
+    spellings "ae" and "oe" become "e", so "haemoglobin" equals "hemoglobin"
+    and "oedema" equals "edema". Both sides of a comparison are levelled.
+    """
+    return tuple("the" if t in SMALL_WORDS else t.replace("ae", "e").replace("oe", "e") for t in tokens)
 
 
 def anchor_spans(tokens: Tokens, anchor: Anchor) -> list[tuple[int, int]]:
     """(start, end) of every mention of the anchor's term or a synonym.
 
     Small words are interchangeable: "blood in the urine" is found in "blood
-    in your urine". Every other word must match exactly. Swapping one token
-    for another keeps the positions the same.
+    in your urine". British and American "ae"/"oe" spellings are equal. Every
+    other word must match exactly. Swapping one token for another keeps the
+    positions the same.
     """
-    levelled = _level_small_words(tokens)
+    levelled = _level(tokens)
     spans = []
     for form in (anchor.term, *anchor.synonyms):
-        phrase = _level_small_words(tokenise(form))
+        phrase = _level(tokenise(form))
         spans += [(i, i + len(phrase)) for i in find_phrase(levelled, phrase)]
     return sorted(set(spans))
 
@@ -140,6 +154,8 @@ def _number_at(tokens: Tokens, i: int) -> tuple[str, int, bool] | None:
             used = 2
     elif token in NUMBER_ONES:
         value = NUMBER_ONES[token]
+    elif token == SINGLE_WORD:  # "a single drop" is 1 drop
+        value = 1
     else:
         return None
     if i + used < len(tokens) and tokens[i + used] == "hundred":  # "two hundred"
@@ -148,23 +164,52 @@ def _number_at(tokens: Tokens, i: int) -> tuple[str, int, bool] | None:
     return str(value), used, True
 
 
+def _unit_at(tokens: Tokens, i: int, table: dict[Tokens, str], longest: int) -> tuple[Tokens, str] | None:
+    """The known unit that starts at position i: (as written, canonical)."""
+    for size in range(longest, 0, -1):  # try the longest unit first
+        form = tokens[i : i + size]
+        if len(form) == size and form in table:
+            return form, table[form]
+    return None
+
+
 def find_quantities(tokens: Tokens, table: dict[Tokens, str]) -> list[QuantityMention]:
-    """Every number that is directly followed by a known unit."""
+    """Every number with a known unit.
+
+    Usually the unit comes straight after the number ("5 mg"). Three other
+    shapes are read as well:
+      - "fortnight" and "fortnightly" count as 2 weeks
+      - "two-monthly" or "6 weekly" count as 2 months and 6 weeks (not for
+        the number 1: "take one weekly" is about one tablet, not one week)
+      - the first number of a range takes the unit of the second, so
+        "twelve to eighteen months" gives 12 months and 18 months
+    """
     longest = max((len(form) for form in table), default=0)
     found = []
     i = 0
     while i < len(tokens):
+        if tokens[i] in FORTNIGHT_WORDS:
+            found.append(QuantityMention("2", (tokens[i],), "week", i, True))
+            i += 1
+            continue
         number = _number_at(tokens, i)
         if number is None:
             i += 1
             continue
         value, used, in_words = number
         after = i + used
-        for size in range(longest, 0, -1):  # try the longest unit first
-            form = tokens[after : after + size]
-            if len(form) == size and form in table:
-                found.append(QuantityMention(value, form, table[form], i, in_words))
-                used += size
-                break
+        following = tokens[after] if after < len(tokens) else ""
+        unit = _unit_at(tokens, after, table, longest)
+        if unit is not None:
+            used += len(unit[0])
+        elif following in INTERVAL_WORDS and value != "1":
+            unit = ((following,), INTERVAL_WORDS[following])
+            used += 1
+        elif following == "to" and after + 1 < len(tokens):
+            second = _number_at(tokens, after + 1)
+            if second is not None:  # the second number is read on its own next
+                unit = _unit_at(tokens, after + 1 + second[1], table, longest)
+        if unit is not None:
+            found.append(QuantityMention(value, unit[0], unit[1], i, in_words))
         i += used
     return found

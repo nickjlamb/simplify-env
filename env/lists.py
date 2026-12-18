@@ -99,6 +99,11 @@ NUMBER_TENS = {
     "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
     "seventy": 70, "eighty": 80, "ninety": 90,
 }
+# Numbers hidden inside other words. "Two-monthly" is every 2 months, a
+# "fortnight" is 2 weeks and "a single drop" is 1 drop.
+INTERVAL_WORDS = {"hourly": "hour", "weekly": "week", "monthly": "month", "yearly": "year"}
+FORTNIGHT_WORDS = frozenset(("fortnight", "fortnightly"))
+SINGLE_WORD = "single"
 
 # --- Tier 0: validity ------------------------------------------------------
 # Very common English words. A text with too few of them is not English prose.

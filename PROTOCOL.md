@@ -170,8 +170,8 @@ Tier 2 floor.
   directly followed by an accepted unit form, with a mention of its anchor
   within the word window in either direction. A dose written in words is not
   kept.
-- **Fabricated quantity.** A number, in digits or in words, directly followed
-  by a unit, where that pair of value and unit is neither on the fact sheet
+- **Fabricated quantity.** A number, in digits or in words, with a unit,
+  where that pair of value and unit is neither on the fact sheet
   nor anywhere in the source note. Units are those on the fact sheet plus a
   committed unit lexicon. Any number OpenGATE reports as untraceable also
   counts, with one exception: a number the source note writes in words with a
@@ -199,7 +199,9 @@ Tier 2 floor.
   exact form listed. Plurals and other inflections do not match unless listed.
   Small words (the, a, an, your, my, his, her, their, our) are
   interchangeable inside a term or synonym, so "blood in the urine" is found
-  in "blood in your urine".
+  in "blood in your urine". The British spellings "ae" and "oe" equal the
+  American "e", so "haemoglobin" is found in "hemoglobin" and "oedema" in
+  "edema".
 - **Where R2 sets the published check aside.** R2 drops two complaints of
   the OpenGATE check: the untraceable number described above, and a missing
   anchor when the hardening rules find that anchor. R1 uses the published
@@ -212,9 +214,23 @@ Tier 2 floor.
   sheets, which is handled in the generator (`data/DATASHEET.md`). On the
   528 baseline outputs these rule changes moved 20 from unfaithful to
   faithful and none the other way. Fixtures: `qa/fixtures/false_failures.jsonl`.
+- **Changed on 18 December 2026, reward 0.6.0-draft.** The "ae"/"oe"
+  spelling rule and the four compound number forms below were added after a
+  second development check of false failures: 16 outputs of the untrained
+  model that Tier 1 had failed under reward 0.5.0-draft (seeded draw, current
+  development set, labels in `audit/labels/`). Of the 16, 9 were judged
+  faithful, 6 were real failures and 1 was undecided. On the 528 baseline
+  outputs these two changes moved 24 from unfaithful to faithful and none the
+  other way. Most of the remaining false failures are facts kept in plain
+  words that are not a listed synonym; these are left as known strictness.
 - **Numbers in words** are read in simple forms only: one to ninety-nine
   ("twenty five") and such a number followed by "hundred" ("two hundred").
-  Longer forms, fractions and "half" are not read.
+  Four compound forms are also read: "fortnight" and "fortnightly" as 2
+  weeks; a number other than 1 followed by hourly, weekly, monthly or yearly
+  ("two-monthly" as 2 months); "single" before a unit as 1 ("a single
+  drop"); and the first number of a range, which takes the unit of the second
+  ("twelve to eighteen months" as 12 months and 18 months). Longer forms,
+  fractions and "half" are not read.
 
 ### Tier 2 in detail
 
@@ -278,7 +294,7 @@ sentence; a quantity given as a fraction or as "half"; advice outside the six
 actions (diet, lifestyle, symptoms to report, a limit on use); a finding the
 note says is absent, stated in the output as present; a passing use of an
 added go phrase that is not an instruction ("the tablets will take a week to
-work").
+work"); a count read as an interval ("take two weekly" is read as 2 weeks).
 
 **Known strictness of R2.** Some faithful outputs fail Tier 1: an instruction
 whose anchor is only referred to by a pronoun ("take it daily"), including

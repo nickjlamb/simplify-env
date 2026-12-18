@@ -10,7 +10,8 @@ Two layers, as PROTOCOL.md sets out.
      - whole-token matching        "5" does not match inside "15"
      - value-to-anchor binding     a value must sit near its own anchor
      - instruction polarity        an explicit cue, and never softened
-     - quantities written as words "twenty mg" is read as 20 mg
+     - quantities written as words "twenty mg" is read as 20 mg, and
+                                   "fortnightly" as 2 weeks
 
    Two complaints of the published check are set aside, in R2 only (R1 takes
    the published check as it is):
@@ -18,9 +19,10 @@ Two layers, as PROTOCOL.md sets out.
        ("forty-eight hours") and the output in digits ("48 hours"), when
        layer 2 finds the same number with a unit in words in the note
      - an anchor it calls missing when layer 2 finds that anchor. Layer 2
-       matches whole words and treats small words as interchangeable ("blood
-       in your urine" for "blood in the urine"); the published check looks
-       for the exact string.
+       matches whole words, treats small words as interchangeable ("blood
+       in your urine" for "blood in the urine") and "ae"/"oe" spellings as
+       equal to "e" ("hemoglobin"); the published check looks for the exact
+       string.
 
 An output is strictly faithful only if both layers pass. Otherwise it gets a
 graded fidelity score between 0 and 1.
