@@ -1,21 +1,21 @@
 {
  "split": "dev",
  "wanted": 90,
- "accepted": 88,
- "rejected": 2,
+ "accepted": 87,
+ "rejected": 3,
  "rejected_for": {
-  "too_easy": 1,
-  "too_hard": 1
+  "too_easy": 2,
+  "fact_not_stated": 1
  },
  "seed": 0,
  "generator": "claude-opus-5-5",
  "models_that_answered": {
   "claude-opus-5-5": 99
  },
- "prompt_version": "0.2.0-draft",
+ "prompt_version": "0.3.0-draft",
  "effort": "medium",
  "calls": 99,
- "input_tokens": 195385,
- "output_tokens": 226771,
- "estimated_cost_usd": 5.32
+ "input_tokens": 233287,
+ "output_tokens": 236261,
+ "estimated_cost_usd": 5.66
 }

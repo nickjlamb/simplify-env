@@ -45,13 +45,23 @@ DOWN_CUES = (
 )
 # Explicit words only. Bare "take", "taking", "use" and "keep" are left out on
 # purpose: "once you are taking X" would otherwise count as an instruction to
-# start X. The last five are clinical wording, so that a note which says a
-# medicine "has been commenced" does not fail on its own text.
+# start X. "commence" and "initiate" are clinical wording, so that a note which
+# says a medicine "has been commenced" does not fail on its own text.
 GO_CUES = (
     "start", "started", "starting", "begin", "beginning", "continue",
     "continued", "continuing", "keep taking", "keep using", "carry on",
     "stay on", "commence", "commenced", "commencing", "initiate", "initiated",
+    # Added in 0.5.0-draft after the development audit: plain ways of telling
+    # a patient to take something. Each has a word before "take" that makes it
+    # an instruction, so bare "take" and "taking" are still left out.
+    "will take", "will now take", "will also take", "agreed to take",
+    "should take", "need to take", "keep following",
 )
+
+# --- Tier 1: small words ---------------------------------------------------
+# Inside an anchor term or synonym these count as the same word, so the
+# synonym "blood in the urine" is found in "blood in your urine".
+SMALL_WORDS = frozenset(("the", "a", "an", "your", "my", "his", "her", "their", "our"))
 
 # --- Tier 1: unit lexicon --------------------------------------------------
 # Canonical unit -> other spellings. Used to spot a number with a unit even

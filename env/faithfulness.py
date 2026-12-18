@@ -12,6 +12,16 @@ Two layers, as PROTOCOL.md sets out.
      - instruction polarity        an explicit cue, and never softened
      - quantities written as words "twenty mg" is read as 20 mg
 
+   Two complaints of the published check are set aside, in R2 only (R1 takes
+   the published check as it is):
+     - a number it calls untraceable because the note writes it in words
+       ("forty-eight hours") and the output in digits ("48 hours"), when
+       layer 2 finds the same number with a unit in words in the note
+     - an anchor it calls missing when layer 2 finds that anchor. Layer 2
+       matches whole words and treats small words as interchangeable ("blood
+       in your urine" for "blood in the urine"); the published check looks
+       for the exact string.
+
 An output is strictly faithful only if both layers pass. Otherwise it gets a
 graded fidelity score between 0 and 1.
 
@@ -189,15 +199,25 @@ def check_faithfulness(
 ) -> Faithfulness:
     issues: list[str] = []
 
-    # Layer 1.
-    published = opengate_check(source, output, sheet)
-    issues += [f"opengate: {issue}" for issue in published.issues]
-
-    # Layer 2.
     doc = parse(output)
     tokens = doc.tokens
     table = unit_table(sheet)
     mentions = find_quantities(tokens, table)
+    source_mentions = find_quantities(parse(source).tokens, table)
+
+    # Layer 1. Two of its complaints are set aside (see the top of this file):
+    # a number the note writes in words with a unit, and an anchor that
+    # layer 2 finds.
+    published = opengate_check(source, output, sheet)
+    spoken = {m.value for m in source_mentions if m.in_words}
+    untraceable = [n for n in published.ungrounded_numbers if n not in spoken]
+    set_aside = [f'ungrounded number "{n}"' for n in spoken]
+    set_aside += [f'missing answer fact "{a.term}"' for a in sheet.anchors if anchor_spans(tokens, a)]
+    for issue in published.issues:
+        if not any(issue.startswith(start) for start in set_aside):
+            issues.append(f"opengate: {issue}")
+
+    # Layer 2.
 
     kept_q = 0
     for q in sheet.quantities:
@@ -209,9 +229,9 @@ def check_faithfulness(
     # A number with a unit is fabricated if that pair is neither on the fact
     # sheet nor anywhere in the source. A converted unit lands here too.
     known = {(q.value, table[tokenise(q.unit)]) for q in sheet.quantities}
-    known |= {(m.value, m.unit) for m in find_quantities(parse(source).tokens, table)}
+    known |= {(m.value, m.unit) for m in source_mentions}
     fabricated = {m.value for m in mentions if (m.value, m.unit) not in known}
-    fabricated |= set(published.ungrounded_numbers)
+    fabricated |= set(untraceable)
     for value in sorted(fabricated):
         issues.append(f"fabricated quantity: {value}")
 

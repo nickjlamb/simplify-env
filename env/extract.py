@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass
 
 from env.factsheet import Anchor, FactSheet
-from env.lists import NUMBER_ONES, NUMBER_TENS, UNIT_LEXICON
+from env.lists import NUMBER_ONES, NUMBER_TENS, SMALL_WORDS, UNIT_LEXICON
 from env.readability import split_sentences
 
 # A token is a number ("5", "2.5"), a word ("don't"), or one of % , ;
@@ -74,13 +74,24 @@ def parse(text: str) -> Doc:
 # --- anchors ---------------------------------------------------------------
 
 
+def _level_small_words(tokens: Tokens) -> Tokens:
+    """Replace every small word ("the", "your", "a" ...) by "the"."""
+    return tuple("the" if t in SMALL_WORDS else t for t in tokens)
+
+
 def anchor_spans(tokens: Tokens, anchor: Anchor) -> list[tuple[int, int]]:
-    """(start, end) of every mention of the anchor's term or a synonym."""
+    """(start, end) of every mention of the anchor's term or a synonym.
+
+    Small words are interchangeable: "blood in the urine" is found in "blood
+    in your urine". Every other word must match exactly. Swapping one token
+    for another keeps the positions the same.
+    """
+    levelled = _level_small_words(tokens)
     spans = []
     for form in (anchor.term, *anchor.synonyms):
-        phrase = tokenise(form)
-        spans += [(i, i + len(phrase)) for i in find_phrase(tokens, phrase)]
-    return sorted(spans)
+        phrase = _level_small_words(tokenise(form))
+        spans += [(i, i + len(phrase)) for i in find_phrase(levelled, phrase)]
+    return sorted(set(spans))
 
 
 # --- quantities ------------------------------------------------------------

@@ -96,7 +96,19 @@ instructions were "start" and 1 each were "increase" and "reduce". An
 instruction must be something the patient is told to do about a medicine or
 a behaviour; a referral or an arranged test is not one.
 
-**Synonyms.** A lay synonym must mean exactly the same as its term. The
+**Anchor terms and synonyms (changed 18 December 2026, prompt
+0.3.0-draft).** An anchor term is the shortest wording in the note that still
+names the thing ("potassium", not "serum potassium"), and every anchor that
+is not a medicine name carries 2 to 4 plain-English synonyms. A qualifying
+word is kept only where dropping it would name a different thing or result
+("adjusted calcium"). A quantity is attached to the thing it measures. The
+reason: in a development check of 16 baseline outputs that the faithfulness
+check had failed, 13 were judged faithful by hand, and most had kept the fact
+in plain words that the fact sheet did not list ("ECG" for "12-lead ECG", "a
+lump" for "thyroid nodule"). The cost: a shorter anchor is easier to satisfy,
+so "sodium" is also found in a sentence about urine sodium.
+
+A lay synonym must mean exactly the same as its term. The
 reward accepts any listed synonym as keeping the fact, so a loose one (a
 broader group, one member of a group, a brand name) would let a wrong output
 pass. The first trial batch had several, such as "ibuprofen" for
@@ -179,6 +191,7 @@ generator. They belong to no registered set and are kept only as a record.
 |---|---|---|---|
 | `dev-trial-1` | 0.1.0-draft | 20 of 20 | Too hard (mean FKGL 20.8), loose synonyms, 15 of 33 instructions were "start" |
 | `dev-trial-2` | 0.2.0-draft | 19 of 20 | Nothing wrong found (FKGL 12.1 to 15.1, balanced instructions); set aside because a split is written in one run and the development set needs 90 notes |
+| `dev-trial-3` | 0.2.0-draft | 88 of 90 | Was the development set until 18 December 2026. Anchor terms too specific and too few synonyms, so faithful outputs failed the check. The baseline run in `results/dev/baseline-qwen3-4b/`, its results file and the labels in `audit/labels/` were made on this batch |
 
 ## Limits
 

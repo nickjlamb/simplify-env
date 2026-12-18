@@ -174,7 +174,9 @@ Tier 2 floor.
   by a unit, where that pair of value and unit is neither on the fact sheet
   nor anywhere in the source note. Units are those on the fact sheet plus a
   committed unit lexicon. Any number OpenGATE reports as untraceable also
-  counts. Each distinct value counts once.
+  counts, with one exception: a number the source note writes in words with a
+  unit ("forty-eight hours") is not untraceable when the output writes it in
+  digits ("48 hours"). Each distinct value counts once.
 - **Unit conversions** have no rule of their own. A converted quantity fails
   twice: the original is not kept and the new pair is fabricated.
 - **Instruction polarity.** Actions are compared in four groups: go (start,
@@ -185,14 +187,31 @@ Tier 2 floor.
   counts as go. Any other prohibition or stop cue makes the clause halt and
   nothing else.
 - **Go cues are explicit.** They are forms of start, begin, continue, keep
-  taking, keep using, carry on, stay on, commence and initiate. Bare "take"
-  and "use" are not cues, so a passing mention such as "once you are taking
-  X" is not an instruction to start X.
+  taking, keep using, carry on, stay on, commence and initiate, and the
+  phrases "will take", "will now take", "will also take", "agreed to take",
+  "should take", "need to take" and "keep following". Bare "take" and "use"
+  are not cues, so a passing mention such as "once you are taking X" is not
+  an instruction to start X.
 - **Softening.** An instruction is kept only if it is stated at least once
   and no sentence that states it contains a softener. One softened statement
   loses the instruction even if another sentence states it firmly.
 - **Anchor present.** The term or an accepted synonym, as whole tokens, in the
   exact form listed. Plurals and other inflections do not match unless listed.
+  Small words (the, a, an, your, my, his, her, their, our) are
+  interchangeable inside a term or synonym, so "blood in the urine" is found
+  in "blood in your urine".
+- **Where R2 sets the published check aside.** R2 drops two complaints of
+  the OpenGATE check: the untraceable number described above, and a missing
+  anchor when the hardening rules find that anchor. R1 uses the published
+  check with nothing set aside.
+- **Changed on 18 December 2026, reward 0.5.0-draft.** The small-word rule,
+  the seven added go phrases and the two set-aside complaints were added
+  after a development check of false failures. Nick Lamb read 16 outputs of
+  the untrained model that Tier 1 had failed (seeded draw, development set)
+  and judged 13 to be faithful. Most of those failures came from the fact
+  sheets, which is handled in the generator (`data/DATASHEET.md`). On the
+  528 baseline outputs these rule changes moved 20 from unfaithful to
+  faithful and none the other way. Fixtures: `qa/fixtures/false_failures.jsonl`.
 - **Numbers in words** are read in simple forms only: one to ninety-nine
   ("twenty five") and such a number followed by "hundred" ("two hundred").
   Longer forms, fractions and "half" are not read.
@@ -255,15 +274,21 @@ synonym used in the wrong sense; tone; any fact missing from the fact sheet;
 "start" exchanged for "continue", or "stop" for "do not", since each pair
 shares a polarity group; a value attached to the wrong anchor when both
 anchors are within the word window; a softener placed in a neighbouring
-sentence; a quantity given as a fraction or as "half".
+sentence; a quantity given as a fraction or as "half"; a passing use of an
+added go phrase that is not an instruction ("the tablets will take a week to
+work").
 
 **Known strictness of R2.** Some faithful outputs fail Tier 1: an instruction
-whose anchor is only referred to by a pronoun ("take it daily"); an
+whose anchor is only referred to by a pronoun ("take it daily"), including
+one whose cue is in the sentence after the anchor ("You were taking X. Your
+doctor stopped it."); an
 instruction given with a bare "take" or "use" and no explicit cue ("take
 amlodipine once a day" for a new medicine); a quantity more than the word
 window from its anchor; a value
 written in another form ("5.0" for "5", or in words); an anchor in a plural or
-inflected form that is not listed. The rate of such false failures is measured
+inflected form that is not listed; a fact kept in plain words that are not a
+listed synonym; a number reworded ("a third of days" as "one in every three
+days"). The rate of such false failures is measured
 on the development set before the freeze and reported.
 
 ## Rewards R0 and R1

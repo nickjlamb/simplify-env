@@ -39,7 +39,7 @@ DATA = ROOT / "data"
 # [FREEZE] The generator. One model, so every note has a known author.
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
-PROMPT_VERSION = "0.2.0-draft"
+PROMPT_VERSION = "0.3.0-draft"
 MAX_ATTEMPTS = 3
 MAX_INSTRUCTION_FREE = 0.25  # share of notes with no instructions
 
@@ -203,8 +203,10 @@ THE NOTE ("text")
 - Every sentence has at least 4 words. No sentence is repeated.
 
 THE FACT SHEET
-- anchors: 3 to 5 key terms (medicines, the diagnosis, a key finding or test). "id" is a short lower-case label, "term" is the term exactly as written in the note, and "synonyms" are plain-English names a patient would use (may be empty). A synonym must mean exactly the same thing as the term: not a broader group, not one member of a group, not a description such as "second antibiotic", and not a brand name. If there is no exact plain-English name, leave the list empty. Every anchor must appear in the note.
-- quantities: 1 to 3. Each is one number in digits ("value"), one unit ("unit"), other spellings of that unit ("unit_aliases") and the id of the anchor it belongs to. In the note the number and unit sit within 10 words of that anchor's term. No ranges.
+- anchors: 3 to 5 key terms (medicines, the diagnosis, a key finding or test). "id" is a short lower-case label. Every anchor must appear in the note.
+- "term" is the SHORTEST wording, exactly as written in the note, that still names the thing. Leave out words that only say how or where a standard test was done or what subtype a condition is: "potassium" not "serum potassium", "ECG" not "12-lead ECG", "echocardiogram" not "transthoracic echocardiogram", "appendicectomy" not "laparoscopic appendicectomy", "Crohn's disease" not "ileocolonic Crohn's disease". Keep a word only if dropping it would name a different thing or a different result: "adjusted calcium", "urine sodium", "non-HDL cholesterol", "vitamin D".
+- "synonyms" are the plain-English wordings a patient leaflet would use for the term. For a medicine name the list is empty. For every other anchor give 2 to 4, including the everyday name ("heart tracing" for ECG, "low sodium" for hyponatraemia, "pain medicines" for analgesics) and any common abbreviation or spelled-out form. Each must mean exactly the same thing as the term: not a broader group, not one member of a group, not a description such as "second antibiotic", and not a brand name. Do not list wordings that differ only in a small word such as "the" or "your".
+- quantities: 1 to 3. Each is one number in digits ("value"), one unit ("unit"), other spellings of that unit ("unit_aliases") and the id of the anchor it belongs to. The anchor is the thing the number measures: the medicine for a dose, the test for a result, the finding for a size. Never attach a number to an anchor that merely stands near it; if the thing it measures is not an anchor, make it one. In the note the number and unit sit within 10 words of that anchor's term. No ranges.
 - Units must come from: {units}.
 - instructions: {instruction_rule}
 
