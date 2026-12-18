@@ -126,6 +126,20 @@ advice the six actions cannot express, 9 were a diagnosis, main finding or
 medicine, and 5 were dose frequency or duration. Labels:
 `audit/labels/factsheets-dev-trial-4-seed0.jsonl`.
 
+The same check was repeated on 10 fact sheets of the development set made
+with prompt 0.4.0-draft, again read by Nick Lamb and separately by the
+assistant. Nick Lamb judged all 72 listed facts right (42 anchors, 18
+quantities, 12 instructions); the assistant questioned one synonym ("digoxin
+overdose" for digoxin toxicity). He counted 32 facts left out: 15 follow-up
+or arranged tests, 6 dose frequency or duration, 5 advice the six actions
+cannot express, and 6 a diagnosis, main finding or medicine. Of those 6,
+three are gaps (a hip fracture and constipation in one note, type 1 diabetes
+in another), two are reassuring outcomes that the rules keep off the sheet,
+and one is a qualifier dropped on purpose. The prompt was not changed again.
+This is a development check on 10 notes by a non-clinician, not the
+fact-sheet audit of 50 notes described under "Review by a person". Labels:
+`audit/labels/factsheets-dev-seed0.jsonl`.
+
 A lay synonym must mean exactly the same as its term. The
 reward accepts any listed synonym as keeping the fact, so a loose one (a
 broader group, one member of a group, a brand name) would let a wrong output
