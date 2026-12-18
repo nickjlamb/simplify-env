@@ -2,7 +2,7 @@
 
     uv run python -m audit.hand factsheets --split dev
     uv run python -m audit.hand tier1 --results results/dev/dev-NAME.json --outputs PATH/outputs.jsonl
-    uv run python -m audit.hand summary --labels audit/labels/factsheets-dev-seed0.jsonl
+    uv run python -m audit.hand summary --labels audit/labels/factsheets-dev-trial-4-seed0.jsonl
 
 factsheets  Reads a note and its fact sheet. For each fact on the sheet you
             say whether it is right, then how many critical facts in the note

@@ -124,7 +124,7 @@ What the sheets left out was the problem: 37 facts by Nick Lamb's count, of
 which 13 were follow-up or arranged tests (left out on purpose), 10 were
 advice the six actions cannot express, 9 were a diagnosis, main finding or
 medicine, and 5 were dose frequency or duration. Labels:
-`audit/labels/factsheets-dev-seed0.jsonl`.
+`audit/labels/factsheets-dev-trial-4-seed0.jsonl`.
 
 A lay synonym must mean exactly the same as its term. The
 reward accepts any listed synonym as keeping the fact, so a loose one (a
@@ -209,7 +209,7 @@ generator. They belong to no registered set and are kept only as a record.
 |---|---|---|---|
 | `dev-trial-1` | 0.1.0-draft | 20 of 20 | Too hard (mean FKGL 20.8), loose synonyms, 15 of 33 instructions were "start" |
 | `dev-trial-2` | 0.2.0-draft | 19 of 20 | Nothing wrong found (FKGL 12.1 to 15.1, balanced instructions); set aside because a split is written in one run and the development set needs 90 notes |
-| `dev-trial-4` | 0.3.0-draft | 87 of 90 | Was the development set for part of 18 December 2026. Numbers correctly tied and far more synonyms, but the main diagnosis or a medicine was missing from the sheet in several notes and some synonyms were too broad. The labels in `audit/labels/factsheets-dev-seed0.jsonl` were made on this batch. No model was run on it |
+| `dev-trial-4` | 0.3.0-draft | 87 of 90 | Was the development set for part of 18 December 2026. Numbers correctly tied and far more synonyms, but the main diagnosis or a medicine was missing from the sheet in several notes and some synonyms were too broad. The labels in `audit/labels/factsheets-dev-trial-4-seed0.jsonl` were made on this batch. No model was run on it |
 | `dev-trial-3` | 0.2.0-draft | 88 of 90 | Was the development set until 18 December 2026. Anchor terms too specific and too few synonyms, so faithful outputs failed the check. The baseline run in `results/dev/baseline-qwen3-4b/`, its results file and the labels in `audit/labels/` were made on this batch |
 
 ## Limits
