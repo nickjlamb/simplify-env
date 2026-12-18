@@ -274,7 +274,9 @@ synonym used in the wrong sense; tone; any fact missing from the fact sheet;
 "start" exchanged for "continue", or "stop" for "do not", since each pair
 shares a polarity group; a value attached to the wrong anchor when both
 anchors are within the word window; a softener placed in a neighbouring
-sentence; a quantity given as a fraction or as "half"; a passing use of an
+sentence; a quantity given as a fraction or as "half"; advice outside the six
+actions (diet, lifestyle, symptoms to report, a limit on use); a finding the
+note says is absent, stated in the output as present; a passing use of an
 added go phrase that is not an instruction ("the tablets will take a week to
 work").
 

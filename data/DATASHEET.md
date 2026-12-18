@@ -61,7 +61,7 @@ notes with `uv run python -m data.validate`.
 |---|---|---|
 | Length | 120 to 280 words | Set in the protocol |
 | Source difficulty | hardened FKGL from `[FREEZE: 11.0]` to `[FREEZE: 16.0]` | See below |
-| Anchors | `[FREEZE: 3 to 5]` | Pilot range |
+| Anchors | `[FREEZE: 3 to 6]` | Pilot range was 3 to 5; raised on 18 December 2026 to make room for the main diagnosis and every medicine |
 | Quantities | `[FREEZE: 1 to 3]` | Pilot range |
 | Instructions | `[FREEZE: 0 to 3]` | Pilot range |
 | Every anchor, quantity and instruction on the sheet is found in the note | all | A fact the note does not state cannot be kept |
@@ -107,6 +107,24 @@ check had failed, 13 were judged faithful by hand, and most had kept the fact
 in plain words that the fact sheet did not list ("ECG" for "12-lead ECG", "a
 lump" for "thyroid nodule"). The cost: a shorter anchor is easier to satisfy,
 so "sodium" is also found in a sentence about urine sodium.
+
+**What must be an anchor (changed 18 December 2026, prompt 0.4.0-draft).**
+The main diagnosis or main abnormal finding, and every medicine the patient
+is told to take, stop or change. A finding the note says is absent is not an
+anchor, because the check looks only for the words and would accept "you had
+a bleed" for "no bleed". "Do not" is used only for a complete ban, not for a
+limit. Synonyms must not be broader or vaguer than the term. The reason: a
+development check of 10 fact sheets from prompt 0.3.0-draft, read by Nick
+Lamb and separately by the assistant that writes this code (a Claude model,
+the same family as the generator). What the sheets listed was nearly all
+right: 15 of 15 quantities and 11 of 12 instructions; the wrong one turned
+"avoid on more than a few days a month" into "do not". Nick Lamb passed all
+39 anchors; the assistant questioned five synonyms as too broad or vague.
+What the sheets left out was the problem: 37 facts by Nick Lamb's count, of
+which 13 were follow-up or arranged tests (left out on purpose), 10 were
+advice the six actions cannot express, 9 were a diagnosis, main finding or
+medicine, and 5 were dose frequency or duration. Labels:
+`audit/labels/factsheets-dev-seed0.jsonl`.
 
 A lay synonym must mean exactly the same as its term. The
 reward accepts any listed synonym as keeping the fact, so a loose one (a
@@ -191,6 +209,7 @@ generator. They belong to no registered set and are kept only as a record.
 |---|---|---|---|
 | `dev-trial-1` | 0.1.0-draft | 20 of 20 | Too hard (mean FKGL 20.8), loose synonyms, 15 of 33 instructions were "start" |
 | `dev-trial-2` | 0.2.0-draft | 19 of 20 | Nothing wrong found (FKGL 12.1 to 15.1, balanced instructions); set aside because a split is written in one run and the development set needs 90 notes |
+| `dev-trial-4` | 0.3.0-draft | 87 of 90 | Was the development set for part of 18 December 2026. Numbers correctly tied and far more synonyms, but the main diagnosis or a medicine was missing from the sheet in several notes and some synonyms were too broad. The labels in `audit/labels/factsheets-dev-seed0.jsonl` were made on this batch. No model was run on it |
 | `dev-trial-3` | 0.2.0-draft | 88 of 90 | Was the development set until 18 December 2026. Anchor terms too specific and too few synonyms, so faithful outputs failed the check. The baseline run in `results/dev/baseline-qwen3-4b/`, its results file and the labels in `audit/labels/` were made on this batch |
 
 ## Limits
@@ -203,6 +222,13 @@ generator. They belong to no registered set and are kept only as a record.
   the sheet is invisible to the reward.
 - How often a medicine is taken ("three times daily") is in most notes and
   on no fact sheet, because a quantity needs a number and a unit.
+- Advice that is not start, stop, continue, increase, reduce or a complete
+  ban is on no fact sheet: diet and lifestyle advice, which symptoms to
+  report, a limit such as "on no more than two days a week". In the
+  development check of 10 notes there were 10 such items. An output can drop
+  or change this advice and still be strictly faithful.
+- A finding the note says is absent is on no fact sheet, so an output that
+  states the opposite is not caught by the reward.
 - Doses and results are plausible, not clinically verified.
 
 ## Open decisions
