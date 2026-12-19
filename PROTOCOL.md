@@ -322,6 +322,17 @@ anchor terms masked before scoring; sentences under `[FREEZE: 4]` words excluded
 - A masked term counts towards sentence length but is left out of syllables
   per word. Repeating a required term therefore cannot make the words look
   easier.
+- Anchor terms are masked longest first, and terms of equal length in
+  alphabetical order. **Changed on 19 December 2026, reward 0.9.1-draft.**
+  Until then equal-length terms had no fixed order, and Python picked one
+  afresh on each run. Where two such terms overlap ("blood urea" and "urea
+  level" in "blood urea level") the mask differed, and so did the grade. The
+  fault was found when the pilot training run was re-scored: 2 of its 400
+  scores differed between Colab and a second machine. Over three runs of
+  2,512 stored development outputs, 15 scores varied, by at most 0.006, and
+  no verdict or in-band flag changed. Scores recorded before this version
+  may differ from a re-score by that much. A test now masks one sentence
+  under eight hash seeds.
 - A line break alone does not end a sentence. A full stop after a listed
   abbreviation does not end a sentence.
 - The syllable counter is a fixed set of spelling rules with an exception

@@ -176,7 +176,10 @@ _TOKEN = re.compile(MASK + r"|[A-Za-z]+(?:['’-][A-Za-z]+)*")
 
 def _mask_terms(text: str, terms: list[str]) -> str:
     # Longest first, so "high blood pressure" is masked before "pressure".
-    for term in sorted(set(terms), key=len, reverse=True):
+    # Terms of equal length go in alphabetical order. Without that rule their
+    # order would change from one run of Python to the next, and where two
+    # of them overlap ("blood urea", "urea level") so would the score.
+    for term in sorted(set(terms), key=lambda term: (-len(term), term)):
         pattern = r"(?<!\w)" + re.escape(term) + r"(?!\w)"  # whole tokens only
         text = re.sub(pattern, f" {MASK} ", text, flags=re.IGNORECASE)
     return text

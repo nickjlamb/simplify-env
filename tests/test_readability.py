@@ -141,3 +141,25 @@ def test_repeating_an_anchor_does_not_change_word_difficulty():
 def test_hardened_with_nothing_to_score_is_none():
     assert hardened_fkgl("Okay. Take care.", SHEET) is None
     assert hardened_fkgl("5 mg amlodipine 2.5 ml ibuprofen.", SHEET) is None
+
+
+# --- The same text must always get the same mask ---------------------------
+# "blood urea" and "urea level" are equally long and overlap in "blood urea
+# level". Python orders a set differently from one run to the next, so the
+# order of masking, and with it the reading grade, used to vary between runs.
+
+OVERLAP = "import sys; from env.readability import _mask_terms, MASK; " \
+          "sys.stdout.write(_mask_terms('Your blood urea level was high.', ['urea level', 'blood urea']).replace(MASK, '#'))"
+
+
+def test_equal_length_terms_are_masked_in_a_fixed_order():
+    import os
+    import subprocess
+    import sys
+
+    seen = set()
+    for seed in range(8):
+        env = {**os.environ, "PYTHONHASHSEED": str(seed), "PYTHONPATH": "."}
+        seen.add(subprocess.run([sys.executable, "-c", OVERLAP], env=env, capture_output=True, text=True, check=True).stdout)
+    # Ties go in alphabetical order: "blood urea" is masked, "level" is left.
+    assert seen == {"Your  #  level was high."}
