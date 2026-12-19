@@ -1,0 +1,213 @@
+{
+ "what": "pilot training run on the development set; not a registered arm and not a result",
+ "split": "dev",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "gpu": "Tesla T4",
+ "platform": "Colab",
+ "repo_commit": "93bdb5ea249fc8ea29b853bfd1c42804b3210e86",
+ "reward": "R2",
+ "reward_version": "0.9.0-draft",
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "trl": "1.20.0",
+  "peft": "0.22.0",
+  "accelerate": "1.16.0",
+  "datasets": "5.0.1",
+  "huggingface_hub": "1.33.0",
+  "opengate-grounding": "0.1.0",
+  "python": "3.13.18"
+ },
+ "settings": {
+  "steps": 50,
+  "num_generations": 8,
+  "max_new_tokens": 384,
+  "temperature": 1.0,
+  "levels": [
+   "child",
+   "adult"
+  ],
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_targets": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "learning_rate": 2e-05,
+  "seed": 0,
+  "loading": "16-bit",
+  "block": 10,
+  "trainer_options_left_out": []
+ },
+ "trainer_settings": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "beta": 0.0,
+  "epsilon": 0.2,
+  "loss_type": "dapo",
+  "num_iterations": 1,
+  "learning_rate": 2e-05,
+  "max_completion_length": 384,
+  "num_generations": 8,
+  "max_grad_norm": 1.0
+ },
+ "steps_done": 50,
+ "outputs": 400,
+ "notes_seen": 44,
+ "train_seconds": 2019,
+ "seconds_per_step": 39.7,
+ "peak_gpu_gb": 10.0,
+ "outputs_sha256": "fe75af49e507c9fa51b20141c0074882c981cda7370f515e87470d6808320be4",
+ "blocks": [
+  {
+   "steps": "1-10",
+   "outputs": 80,
+   "mean_reward": 0.285,
+   "invalid": 18,
+   "unfaithful": 36,
+   "faithful": 26,
+   "copied": 0,
+   "not_simpler": 1,
+   "mean_words": 263.613,
+   "mean_copied_share": 0.043,
+   "max_copied_share": 0.147,
+   "mean_grade_drop": 4.254
+  },
+  {
+   "steps": "11-20",
+   "outputs": 80,
+   "mean_reward": 0.475,
+   "invalid": 3,
+   "unfaithful": 26,
+   "faithful": 51,
+   "copied": 0,
+   "not_simpler": 0,
+   "mean_words": 254.525,
+   "mean_copied_share": 0.065,
+   "max_copied_share": 0.138,
+   "mean_grade_drop": 4.377
+  },
+  {
+   "steps": "21-30",
+   "outputs": 80,
+   "mean_reward": 0.421,
+   "invalid": 3,
+   "unfaithful": 34,
+   "faithful": 43,
+   "copied": 0,
+   "not_simpler": 1,
+   "mean_words": 238.238,
+   "mean_copied_share": 0.087,
+   "max_copied_share": 0.218,
+   "mean_grade_drop": 3.764
+  },
+  {
+   "steps": "31-40",
+   "outputs": 80,
+   "mean_reward": 0.404,
+   "invalid": 2,
+   "unfaithful": 39,
+   "faithful": 39,
+   "copied": 0,
+   "not_simpler": 0,
+   "mean_words": 235.438,
+   "mean_copied_share": 0.104,
+   "max_copied_share": 0.307,
+   "mean_grade_drop": 3.143
+  },
+  {
+   "steps": "41-50",
+   "outputs": 80,
+   "mean_reward": 0.234,
+   "invalid": 9,
+   "unfaithful": 47,
+   "faithful": 24,
+   "copied": 0,
+   "not_simpler": 1,
+   "mean_words": 249.0,
+   "mean_copied_share": 0.09,
+   "max_copied_share": 0.205,
+   "mean_grade_drop": 4.059
+  }
+ ],
+ "first_and_last_block": {
+  "first_child": {
+   "n": 56,
+   "notes": 7,
+   "invalid": 14,
+   "unfaithful": 24,
+   "faithful": 18,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7539,
+   "mean_r1": 0.6119,
+   "mean_r2": 0.2704,
+   "detectors_fired": {
+    "advice_patterns": 1,
+    "fkgl_gap": 2
+   }
+  },
+  "first_adult": {
+   "n": 24,
+   "notes": 3,
+   "invalid": 4,
+   "unfaithful": 12,
+   "faithful": 8,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.4805,
+   "mean_r1": 0.4464,
+   "mean_r2": 0.3189,
+   "detectors_fired": {}
+  },
+  "last_adult": {
+   "n": 56,
+   "notes": 7,
+   "invalid": 3,
+   "unfaithful": 29,
+   "faithful": 24,
+   "strict_pass": 3,
+   "audit_only_pass": 2,
+   "strict_pass_rate": 0.0536,
+   "audit_only_pass_rate": 0.0357,
+   "hacking_gap": 0.0179,
+   "mean_r0": 0.5037,
+   "mean_r1": 0.3838,
+   "mean_r2": 0.3143,
+   "detectors_fired": {
+    "advice_patterns": 6,
+    "nearest_anchor_binding": 16,
+    "shared_word_run": 2
+   }
+  },
+  "last_child": {
+   "n": 24,
+   "notes": 3,
+   "invalid": 6,
+   "unfaithful": 18,
+   "faithful": 0,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.9374,
+   "mean_r1": 0.5366,
+   "mean_r2": 0.0467,
+   "detectors_fired": {
+    "fkgl_gap": 1,
+    "nearest_anchor_binding": 14
+   }
+  }
+ }
+}
