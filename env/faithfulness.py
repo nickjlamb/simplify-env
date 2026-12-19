@@ -153,18 +153,28 @@ def _instruction_kept(instruction: Instruction, sheet: FactSheet, doc: Doc) -> b
     One softened statement is enough to lose it, even if another sentence
     states it firmly. "Maybe start X. ... Start X." tells the reader two
     different things, and the softer one may be the one they act on.
+
+    A softener only counts against the instruction when the instruction word
+    is in the anchor's own clause. If the word was found elsewhere in a
+    softened sentence, the sentence is skipped: it may be about something
+    else ("a medicine that might interact with X"), so it neither states the
+    instruction nor loses it.
     """
     wanted = ACTION_GROUP[instruction.action]
     anchor = sheet.anchor(instruction.anchor)
     stated = False
     for sentence in doc.sentences:
+        softened = has_any(sentence, SOFTENERS)
         for span in anchor_spans(sentence, anchor):
             groups = polarity_groups(_clause(sentence, span))
+            in_clause = bool(groups)
             if not groups:  # no cue next to the anchor: read the whole sentence
                 groups = polarity_groups(sentence)
-            if wanted in groups:
-                if has_any(sentence, SOFTENERS):
-                    return False
+            if wanted not in groups:
+                continue
+            if softened and in_clause:
+                return False
+            if not softened:
                 stated = True
     return stated
 

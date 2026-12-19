@@ -56,6 +56,12 @@ GO_CUES = (
     # an instruction, so bare "take" and "taking" are still left out.
     "will take", "will now take", "will also take", "agreed to take",
     "should take", "need to take", "keep following",
+    # Added in 0.9.0-draft after the second development audit. "Now" marks a
+    # change, so "now take" counts although "you are taking X" does not.
+    # "Stay the same" was left out: it describes a result as easily as a dose.
+    "still take", "must take", "need to follow", "keep getting",
+    "being treated with", "will be getting", "have been given",
+    "now take", "now taking",
 )
 
 # --- Tier 1: small words ---------------------------------------------------

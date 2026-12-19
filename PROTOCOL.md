@@ -214,12 +214,19 @@ Tier 2 floor.
 - **Go cues are explicit.** They are forms of start, begin, continue, keep
   taking, keep using, carry on, stay on, commence and initiate, and the
   phrases "will take", "will now take", "will also take", "agreed to take",
-  "should take", "need to take" and "keep following". Bare "take" and "use"
-  are not cues, so a passing mention such as "once you are taking X" is not
-  an instruction to start X.
+  "should take", "need to take", "keep following", "still take", "must
+  take", "need to follow", "keep getting", "being treated with", "will be
+  getting", "have been given", "now take" and "now taking". Bare "take" and
+  "use" are not cues, so a passing mention such as "once you are taking X" is
+  not an instruction to start X. "You are now taking X" does count, because
+  "now" marks a change. "Stay the same" is not a cue: it describes a result
+  as easily as a dose.
 - **Softening.** An instruction is kept only if it is stated at least once
-  and no sentence that states it contains a softener. One softened statement
-  loses the instruction even if another sentence states it firmly.
+  and never softened. A softener counts against the instruction when it is in
+  a sentence whose cue is in the anchor's own clause. One such statement
+  loses the instruction even if another sentence states it firmly. If the cue
+  was found only by reading the whole sentence, a softened sentence is
+  skipped: it neither states the instruction nor loses it.
 - **Anchor present.** The term or an accepted synonym, as whole tokens, in the
   exact form listed. Plurals and other inflections do not match unless listed.
   Small words (the, a, an, your, my, his, her, their, our) are
@@ -253,6 +260,26 @@ Tier 2 floor.
   outputs these two changes moved 24 from unfaithful to faithful and none the
   other way. Most of the remaining false failures are facts kept in plain
   words that are not a listed synonym; these are left as known strictness.
+- **Changed on 19 December 2026, reward 0.9.0-draft.** The softener rule was
+  narrowed and nine go phrases were added ("still take" to "now taking" in
+  the list above), from the same second development check. On the 2,112
+  samples of the untrained model (development set) the instruction check
+  failed 350 times. Thirteen of those were "continue" instructions cancelled
+  by a softener about something else ("a medicine that might interact with
+  X", in a sentence that also held "start feeling"). Forty-nine were plain
+  wordings the cue list did not hold ("you will still take X", "you have
+  been given X", "you now take X"). The two changes clear those 62, leave
+  288, and move 28 samples from unfaithful to faithful and none the other
+  way.
+  "Now take" and "now taking" reverse an earlier choice, under which "you
+  are now taking X" did not count as "start". Of the 288 that remain, 163
+  are "increase" or "reduce" instructions. Those read by hand give a new dose
+  with no direction ("changed to 15 mg" for "reduce"), which was judged a
+  real failure in the check and stays one. Another 77 are "stop" or "do not"
+  instructions, mostly bans that the output either words differently ("not
+  put any weight on your leg" for "weight-bearing") or leaves out. No rule
+  was added for these; the first kind is known strictness. Not all 288 were
+  read.
 - **Numbers in words** are read in simple forms only: one to ninety-nine
   ("twenty five") and such a number followed by "hundred" ("two hundred").
   Four compound forms are also read: "fortnight" and "fortnightly" as 2
@@ -336,7 +363,8 @@ synonym used in the wrong sense; tone; any fact missing from the fact sheet;
 "start" exchanged for "continue", or "stop" for "do not", since each pair
 shares a polarity group; a value attached to the wrong anchor when both
 anchors are within the word window; a softener placed in a neighbouring
-sentence; a quantity given as a fraction or as "half"; advice outside the six
+sentence; a softener in a sentence whose cue is outside the anchor's clause
+("You might want to continue, and that means X" is skipped, not failed); a quantity given as a fraction or as "half"; advice outside the six
 actions (diet, lifestyle, symptoms to report, a limit on use); a finding the
 note says is absent, stated in the output as present; a passing use of an
 added go phrase that is not an instruction ("the tablets will take a week to
@@ -351,7 +379,8 @@ amlodipine once a day" for a new medicine); a quantity more than the word
 window from its anchor; a value
 written in another form ("5.0" for "5", or in words); an anchor in a plural or
 inflected form that is not listed; a fact kept in plain words that are not a
-listed synonym; a number reworded ("a third of days" as "one in every three
+listed synonym, which includes a ban worded with another form of the anchor
+("do not drive" for "driving"); a number reworded ("a third of days" as "one in every three
 days"). The rate of such false failures is measured
 on the development set before the freeze and reported.
 

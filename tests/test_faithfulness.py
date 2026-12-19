@@ -75,6 +75,10 @@ def test_two_instructions_in_one_sentence():
         ("keep taking it", {"go"}),
         ("it has been commenced", {"go"}),
         ("once you are taking it", set()),
+        ("you will still take it", {"go"}),
+        ("you now take it", {"go"}),
+        ("you have been given it", {"go"}),
+        ("it should stay the same", set()),
         ("it is a tablet", set()),
     ],
 )
@@ -89,8 +93,19 @@ def test_softened_instruction_is_lost_even_if_also_stated_firmly():
 
 def test_a_passing_mention_is_not_an_instruction():
     # Without "start", saying the patient is taking the medicine is not enough.
-    result = check(output(start="You are now taking amlodipine 5 mg once a day."))
+    result = check(output(start="You are taking amlodipine 5 mg once a day."))
     assert "instruction not kept: start amlodipine" in result.issues
+
+
+def test_now_taking_counts_as_a_start():
+    # Changed in 0.9.0-draft: "now" marks the change, so the reader starts it.
+    result = check(output(start="You are now taking amlodipine 5 mg once a day."))
+    assert result.strict, result.issues
+
+
+def test_a_softener_about_something_else_does_not_cancel_the_instruction():
+    result = check(output(extra="If you start to feel dizzy, ask about medicines that might interact with amlodipine."))
+    assert result.strict, result.issues
 
 
 def test_bare_take_is_not_enough():
