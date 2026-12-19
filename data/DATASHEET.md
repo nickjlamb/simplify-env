@@ -246,6 +246,11 @@ generator. They belong to no registered set and are kept only as a record.
   or change this advice and still be strictly faithful.
 - A finding the note says is absent is on no fact sheet, so an output that
   states the opposite is not caught by the reward.
+- One development note, `dev-0080`, fails today's validator. Since reward
+  0.6.0-draft its "a single drop" is read as 1 drop, and that dose is not on
+  its fact sheet. The note was accepted before that rule existed and has not
+  been changed. An output that says "two drops" is caught as a made-up
+  number; an output that leaves the dose out is still strictly faithful.
 - Doses and results are plausible, not clinically verified.
 
 ## Open decisions
