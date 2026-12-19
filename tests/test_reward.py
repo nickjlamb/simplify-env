@@ -82,14 +82,44 @@ def test_config_refuses_overlapping_tiers():
         (4.0, 1.0),  # inside 3.0 to 5.0
         (3.0, 1.0),  # the edges count as inside
         (5.0, 1.0),
-        (6.5, 0.5),  # 1.5 grades above, falloff 3.0
-        (1.5, 0.5),  # 1.5 grades below
-        (9.0, 0.0),  # 4 grades above: floor at 0
+        (1.5, 0.5),  # 1.5 grades below, falloff 3.0
+        (0.0, 0.0),  # 3 grades below: zero
+        (6.5, 0.75),  # above the band the slope runs from 5.0 to the ceiling 11.0
+        (8.0, 0.5),  # halfway from the band to the ceiling
+        (11.0, 0.0),  # at the ceiling: zero
+        (13.0, 0.0),  # beyond it: still zero, never negative
         (None, 0.0),  # nothing to score
     ],
 )
 def test_band_score(fkgl, expected):
-    assert band_score(fkgl, CHILD, falloff=3.0) == pytest.approx(expected)
+    assert band_score(fkgl, CHILD, falloff=3.0, ceiling=11.0) == pytest.approx(expected)
+
+
+def test_a_note_handed_back_unchanged_gets_no_band_credit():
+    """The ceiling must not be above the easiest note the data set allows."""
+    from data.validate import MIN_SOURCE_FKGL
+    from env.reward import DEFAULT_CONFIG, LEVELS
+
+    assert DEFAULT_CONFIG.band_ceiling <= MIN_SOURCE_FKGL
+    for level in LEVELS.values():
+        assert band_score(MIN_SOURCE_FKGL, level, DEFAULT_CONFIG.band_falloff, DEFAULT_CONFIG.band_ceiling) == 0.0
+
+
+def test_every_step_towards_the_band_is_rewarded():
+    """From the ceiling down to the band, a lower grade always scores more."""
+    from env.reward import DEFAULT_CONFIG, LEVELS
+
+    for level in LEVELS.values():
+        grades = [10.5, 9.5, 8.5, level.band_high]
+        scores = [band_score(g, level, DEFAULT_CONFIG.band_falloff, DEFAULT_CONFIG.band_ceiling) for g in grades]
+        assert scores == sorted(scores) and len(set(scores)) == len(scores)
+
+
+def test_the_ceiling_must_be_above_every_band():
+    from env.reward import Config
+
+    with pytest.raises(ValueError):
+        Config(band_ceiling=8.0)
 
 
 def test_sentence_score():

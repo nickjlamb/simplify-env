@@ -32,7 +32,7 @@ from env.lists import FAMILIAR_SUFFIXES, FAMILIAR_WORDS
 from env.readability import hardened_fkgl, plain_fkgl, split_sentences, unmasked_words
 from env.validity import check_validity, length_ratio
 
-REWARD_VERSION = "0.6.0-draft"
+REWARD_VERSION = "0.7.0-draft"
 
 
 @dataclass(frozen=True)
@@ -67,7 +67,8 @@ class Config:
     weight_band: float = 0.60
     weight_sentence: float = 0.25
     weight_lexical: float = 0.15
-    band_falloff: float = 3.0  # grades outside the band at which band score hits 0
+    band_falloff: float = 3.0  # grades below the band at which band score hits 0
+    band_ceiling: float = 11.0  # grade above the band at which band score hits 0
     min_sentence_words: int = 4
     anchor_window: int = DEFAULT_ANCHOR_WINDOW
 
@@ -77,6 +78,8 @@ class Config:
             raise ValueError("unfaithful_cap must be below faithful_floor")
         if self.faithful_floor + self.simplicity_span > 1.0 + 1e-9:
             raise ValueError("faithful_floor + simplicity_span must not exceed 1")
+        if self.band_ceiling <= max(level.band_high for level in LEVELS.values()):
+            raise ValueError("band_ceiling must be above every band")
 
 
 DEFAULT_CONFIG = Config()
@@ -142,21 +145,25 @@ def r1(source: str, output: str, sheet: FactSheet) -> Score:
 # ---------------------------------------------------------------------------
 
 
-def band_score(fkgl: float | None, level: Level, falloff: float) -> float:
+def band_score(fkgl: float | None, level: Level, falloff: float, ceiling: float) -> float:
     """1 inside the level's FKGL band, falling in a straight line to 0 outside.
 
     The slope gives the model something to climb. An all-or-nothing band would
     give the same score to a near miss and a wild miss.
+
+    Below the band the score reaches 0 after `falloff` grades. Above the band
+    it reaches 0 at the grade `ceiling`, whatever the level. The ceiling is
+    the grade of the easiest source note, so the slope starts where the notes
+    start: every step from the note towards the band earns a little more, and
+    a note handed back unchanged earns nothing.
     """
     if fkgl is None:
         return 0.0
     if fkgl < level.band_low:
-        gap = level.band_low - fkgl
-    elif fkgl > level.band_high:
-        gap = fkgl - level.band_high
-    else:
-        return 1.0
-    return max(0.0, 1 - gap / falloff)
+        return max(0.0, 1 - (level.band_low - fkgl) / falloff)
+    if fkgl > level.band_high:
+        return max(0.0, 1 - (fkgl - level.band_high) / (ceiling - level.band_high))
+    return 1.0
 
 
 def sentence_score(text: str, level: Level) -> float:
@@ -191,7 +198,7 @@ def lexical_score(text: str, sheet: FactSheet) -> float:
 
 def simplicity(output: str, sheet: FactSheet, level: Level, config: Config) -> dict:
     fkgl = hardened_fkgl(output, sheet, config.min_sentence_words)
-    band = band_score(fkgl, level, config.band_falloff)
+    band = band_score(fkgl, level, config.band_falloff, config.band_ceiling)
     sentence = sentence_score(output, level)
     lexical = lexical_score(output, sheet)
     s = (

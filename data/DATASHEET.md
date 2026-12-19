@@ -76,12 +76,14 @@ notes with `uv run python -m data.validate`.
 None was above the adult band, so returning the note unchanged outscored every
 real simplification. They were rewritten to 9.4 to 15.2 (mean 12.3).
 
-The minimum is 11.0 (chosen 17 December 2026). For the adult level the band
-part of the score falls to zero 3 grades above the band, which is 11.0. A
-note at 11.0 or above that is handed back unchanged gets no band credit at
-any level and can reach an R2 of 0.64 at most. At 9.0 it would keep two
-thirds of its band credit and could reach 0.88. The minimum is tied to the
-adult band and its falloff: if either changes, this value changes with it.
+The minimum is 11.0 (chosen 17 December 2026). The band part of the score
+falls to zero at grade 11.0 for every level (since 19 December 2026; before
+that only the adult slope reached as far as 11.0). A note at 11.0 or above
+that is handed back unchanged gets no band credit at any level and can reach
+an R2 of 0.64 at most. At 9.0 it would keep two thirds of its adult band
+credit and could reach 0.88. The minimum is tied to that ceiling in the
+reward: if one changes, the other changes with it. A test checks that the
+ceiling is never above the minimum.
 
 The maximum is 16.0 (added 17 December 2026). The first trial batch of 20
 generated notes had a hardened FKGL of 17.2 to 25.4 (mean 20.8), far above

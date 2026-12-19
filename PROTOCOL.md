@@ -240,9 +240,25 @@ Tier 2 floor.
 ### Tier 2 in detail
 
 - **Band.** 1 when the hardened FKGL is inside the level's band, edges
-  included. Outside, it falls in a straight line to 0 at `[FREEZE: 3.0]`
-  grades from the nearest edge. 0 when there is nothing to score. The primary
-  outcome uses the band as yes or no; the slope exists only in the reward.
+  included. Below the band it falls in a straight line to 0 at
+  `[FREEZE: 3.0]` grades from the edge. Above the band it falls in a straight
+  line to 0 at grade `[FREEZE: 11.0]`, for every level. 0 when there is
+  nothing to score. The primary outcome uses the band as yes or no; the slope
+  exists only in the reward.
+- **Changed on 19 December 2026, reward 0.7.0-draft.** Until then the slope
+  above the band also ended 3.0 grades from the edge. On the 2,112 samples of
+  the untrained model (development set), 94% of child samples and 61% of
+  teenager samples were more than 3 grades above their band and so earned no
+  band credit, whether they were 4 grades away or 8. No child or teenager
+  sample was in its band. The slope now ends at grade 11.0, the minimum
+  grade of a source note, so 98% of child and 92% of teenager samples earn
+  some band credit and a lower grade always earns more. The adult slope is
+  unchanged (8.0 plus 3.0 is 11.0). An unchanged note still earns no band
+  credit. The ceiling is tied to the minimum note grade in
+  `data/DATASHEET.md`: if one moves, the other moves with it. The bands were
+  kept: a hand-written child-level rewrite of one development note was
+  faithful with a hardened FKGL of 1.9, which shows the child band can be
+  reached on a full-length note, though not how often.
 - **Sentence.** Share of sentences at or under the level's word limit.
 - **Lexical.** Share of unmasked words on the familiar-word list, as written
   or with one common ending removed.
