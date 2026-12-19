@@ -219,7 +219,12 @@ Tier 2 floor.
   second development check of false failures: 16 outputs of the untrained
   model that Tier 1 had failed under reward 0.5.0-draft (seeded draw, current
   development set, labels in `audit/labels/`). Of the 16, 9 were judged
-  faithful, 6 were real failures and 1 was undecided. On the 528 baseline
+  faithful, 6 were real failures and 1 was undecided. Nick Lamb judged the
+  outputs. He then used Gemini Neon, a Google model from a different family
+  to the note generator, to check his judgements and to write the notes in
+  the labels file. No answer was changed after that check. A
+  separate reading by the coding assistant, a Claude model from the same
+  family as the generator, agreed on 43 of the 45 checks. On the 528 baseline
   outputs these two changes moved 24 from unfaithful to faithful and none the
   other way. Most of the remaining false failures are facts kept in plain
   words that are not a listed synonym; these are left as known strictness.
