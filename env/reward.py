@@ -32,7 +32,7 @@ from env.lists import FAMILIAR_SUFFIXES, FAMILIAR_WORDS
 from env.readability import hardened_fkgl, plain_fkgl, split_sentences, unmasked_words
 from env.validity import check_validity, length_ratio
 
-REWARD_VERSION = "0.7.0-draft"
+REWARD_VERSION = "0.8.0-draft"
 
 
 @dataclass(frozen=True)
@@ -69,6 +69,7 @@ class Config:
     weight_lexical: float = 0.15
     band_falloff: float = 3.0  # grades below the band at which band score hits 0
     band_ceiling: float = 11.0  # grade above the band at which band score hits 0
+    min_grade_drop: float = 1.0  # grades an output must read below its note
     min_sentence_words: int = 4
     anchor_window: int = DEFAULT_ANCHOR_WINDOW
 
@@ -232,9 +233,16 @@ def r2(
     """The main reward. `level` is "child", "teenager" or "adult"."""
     target = LEVELS[level]
 
-    validity = check_validity(output, source, instructions)
-    if not validity.valid:
-        return Score("R2", 0.0, "invalid", issues=validity.reasons)
+    # Tier 0. The last check needs the fact sheet, so it sits here and not in
+    # env/validity.py: an output that does not read at least `min_grade_drop`
+    # grades easier than the note has not simplified it.
+    reasons = list(check_validity(output, source, instructions).reasons)
+    before = hardened_fkgl(source, sheet, config.min_sentence_words)
+    after = hardened_fkgl(output, sheet, config.min_sentence_words)
+    if before is not None and after is not None and before - after < config.min_grade_drop:
+        reasons.append("not_simpler")
+    if reasons:
+        return Score("R2", 0.0, "invalid", issues=tuple(reasons))
 
     faith = check_faithfulness(source, output, sheet, config.anchor_window)
     components = {

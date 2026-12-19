@@ -50,8 +50,8 @@ def test_reward_matches_r2_and_is_logged():
     values = score(prompts=None, completions=completions, note_id=["pilot-0001"] * 3, level=["child"] * 3)
     assert values[0] == r2(SOURCE, GOOD["text"], SHEET, "child").value > 0.9
     assert values[1] == 0.0
-    assert values[2] < values[0]  # handing the note back scores less
-    assert [entry["tier"] for entry in log] == ["faithful", "invalid", "faithful"]
+    assert values[2] == 0.0  # handing the note back is invalid
+    assert [entry["tier"] for entry in log] == ["faithful", "invalid", "invalid"]
     assert {entry["version"] for entry in log} == {REWARD_VERSION}
 
 

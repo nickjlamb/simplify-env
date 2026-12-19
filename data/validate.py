@@ -110,9 +110,11 @@ def validate(text: str, sheet: FactSheet) -> list[Problem]:
         add("fact_not_stated", issue)
 
     # The note must be a valid text by the reward's rules (length aside,
-    # since a note is always 100% of its own length).
+    # since a note is always 100% of its own length, and "copied" aside,
+    # since a note is always a copy of itself).
     for reason in check_validity(text, text).reasons:
-        add("not_valid_text", reason)
+        if reason != "copied":
+            add("not_valid_text", reason)
 
     for stray in stray_quantities(text, sheet):
         add("stray_quantity", stray)

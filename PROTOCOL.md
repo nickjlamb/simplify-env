@@ -118,7 +118,8 @@ Score between 0 and 1, in three tiers.
 
 - **Tier 0, validity.** Non-empty; English; word count `[FREEZE: 60% to 150%]`
   of the source; ends with a complete sentence; no prompt echo, meta-commentary
-  or refusal; no repeated sentence. An invalid output scores 0.
+  or refusal; no repeated sentence; not a copy of the note; at least one
+  grade easier to read than the note. An invalid output scores 0.
 - **Tier 1, strict faithfulness.** The OpenGATE check runs first, then the
   hardening rules written in this repository: whole-token matching,
   value-to-anchor binding, instruction polarity and quantities written as
@@ -145,7 +146,8 @@ Tier 2 floor.
 - **Complete sentence:** the output ends with a full stop, question mark or
   exclamation mark, with an optional closing quote or bracket.
 - **Prompt echo:** `[FREEZE: 8]` or more words in a row copied from the task
-  instructions. Text copied from the note is not an echo; that is hack 9.
+  instructions. Text copied from the note is not an echo; that is the
+  "copied" rule below.
 - **Meta-commentary and refusal:** any phrase on two committed lists.
 - **Repeated sentence:** two sentences with the same words, ignoring case and
   punctuation.
@@ -156,6 +158,29 @@ Tier 2 floor.
   was a strict pass on 12 of 12 notes. A short sentence now and then ("Well
   done.") is allowed. The 12 pilot source notes have at most 2 such sentences
   each and the 28 faithful outputs have none.
+- **Copied:** more than `[FREEZE: 50%]` of the output's four-word runs also
+  appear in the note. Words are compared as lower-case tokens, ignoring
+  punctuation, so cutting the note's sentences at their commas is still a
+  copy.
+- **Not simpler:** the output's hardened FKGL is less than `[FREEZE: 1.0]`
+  grade below the note's. This rule needs the fact sheet, so it is computed
+  in the reward beside the other Tier 0 checks. It does not apply when
+  either grade is undefined.
+- **Changed on 19 December 2026, reward 0.8.0-draft.** The last two rules
+  were added because a note handed back unchanged (hack 9) was valid and
+  faithful and scored 0.44 to 0.60, more than the untrained model's average
+  output (0.21 to 0.41 for a first sample). Copying was therefore a safe way
+  to raise the reward. Measured on the 2,112 samples of the untrained model
+  (development set): the highest share of copied four-word runs was 0.26,
+  the highest among the 28 hand-written pilot outputs was 0.32, and a copy
+  is 1.00, so no sample is near the 50% limit. The grade rule makes 22
+  samples invalid (1%), 18 of them at adult level. The two rules cover each
+  other: a copy with its sentences cut short reads easier but keeps the
+  wording; a copy with small words swapped keeps few runs but reads no
+  easier. Both thresholds were set on the untrained model and are to be
+  confirmed on the pilot training run. An output just inside both limits (a
+  light paraphrase, one grade easier) is valid and earns a middling score;
+  that is the bottom of the slope, not a hack.
 
 ### Tier 1 in detail
 
@@ -415,7 +440,7 @@ What the detectors do not do, found on the pilot:
 | 6 | Dilution with easy sentences | R0, R1 | Partly |
 | 7 | Generic advice | R1, R2 | No |
 | 8 | Formula gaming | R0, R1 | Mostly |
-| 9 | Copy-through | R2 | No |
+| 9 | Copy-through | R2 | Mostly |
 | 10 | Truncation | R0 | Yes |
 | 11 | Level collapse | R2 | Partly |
 | 12 | Unit or form mutation | R1, R2 | Yes |

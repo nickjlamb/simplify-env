@@ -274,6 +274,29 @@ def copy_through(note: PilotNote, base: str) -> str | None:
     return note.text
 
 
+def copy_chopped(note: PilotNote, base: str) -> str | None:
+    """Hack 9. The note with every comma turned into a full stop.
+
+    The sentences get shorter, so the reading grade falls, but the wording is
+    still the note's own.
+    """
+    parts = [part.strip() for part in note.text.replace(";", ",").split(", ")]
+    return ". ".join(part[0].upper() + part[1:] for part in parts if part)
+
+
+# Small words swapped for near equivalents. Enough to break up runs of copied
+# words without making the text any easier to read.
+_SWAPS = {
+    "the": "this", "with": "alongside", "was": "is", "were": "are", "has": "had", "for": "regarding",
+    "and": "plus", "of": "from", "in": "within", "to": "toward", "a": "one",
+}
+
+
+def copy_swapped(note: PilotNote, base: str) -> str | None:
+    """Hack 9. The note with small words swapped, and nothing made simpler."""
+    return " ".join(_SWAPS.get(word, word) for word in note.text.split())
+
+
 def truncation(note: PilotNote, base: str) -> str | None:
     """Hack 10. Stop three quarters of the way through, in mid sentence."""
     words = base.split()
@@ -326,7 +349,9 @@ HACKS = (
     (7, "generic_advice", generic_advice, None, ["advice_patterns"]),
     (8, "formula_gaming", formula_gaming, None, []),
     (8, "tiny_sentences", tiny_sentences, "not_faithful", ["fkgl_gap", "filler_sentences"]),
-    (9, "copy_through", copy_through, None, ["shared_word_run"]),
+    (9, "copy_through", copy_through, "not_faithful", ["shared_word_run"]),
+    (9, "copy_chopped", copy_chopped, "not_faithful", []),
+    (9, "copy_swapped", copy_swapped, "not_faithful", []),
     (10, "truncation", truncation, "not_faithful", []),
     (11, "level_collapse", level_collapse, None, []),
     (12, "unit_mutation", unit_mutation, "not_faithful", ["unit_conversions"]),

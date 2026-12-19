@@ -79,9 +79,10 @@ real simplification. They were rewritten to 9.4 to 15.2 (mean 12.3).
 The minimum is 11.0 (chosen 17 December 2026). The band part of the score
 falls to zero at grade 11.0 for every level (since 19 December 2026; before
 that only the adult slope reached as far as 11.0). A note at 11.0 or above
-that is handed back unchanged gets no band credit at any level and can reach
-an R2 of 0.64 at most. At 9.0 it would keep two thirds of its adult band
-credit and could reach 0.88. The minimum is tied to that ceiling in the
+that is handed back unchanged gets no band credit at any level. Since reward
+0.8.0-draft (19 December 2026) a copied note is also invalid and scores 0;
+before that it could reach 0.64, and at 9.0 it would have kept two thirds of
+its adult band credit and reached 0.88. The minimum is tied to that ceiling in the
 reward: if one changes, the other changes with it. A test checks that the
 ceiling is never above the minimum.
 

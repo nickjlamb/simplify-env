@@ -19,6 +19,11 @@ from env.reward import (
 # A fixed band for the band_score tests, so they do not move when LEVELS does.
 CHILD = Level("test", 3.0, 5.0, 15)
 
+# The test note is a few short sentences, far easier than any real note, so
+# no output can read a grade easier than it. These tests are about the tiers,
+# so they switch the "not simpler" rule off.
+TIERS = Config(min_grade_drop=float("-inf"))
+
 # One output per way of being unfaithful.
 UNFAITHFUL = {
     "swap": output(
@@ -41,7 +46,7 @@ def test_invalid_output_scores_zero():
 
 
 def test_faithful_output_lands_in_the_top_tier():
-    score = r2(SOURCE, GOOD, SHEET, "adult")
+    score = r2(SOURCE, GOOD, SHEET, "adult", config=TIERS)
     assert score.tier == "faithful"
     assert score.value == pytest.approx(0.4 + 0.6 * score.components["simplicity"])
     assert 0.4 <= score.value <= 1.0
@@ -53,7 +58,7 @@ def test_faithful_output_lands_in_the_top_tier():
     [("swap", 0.0), ("softened", 0.2), ("invented", 0.15), ("dropped", 0.15), ("converted", 0.075)],
 )
 def test_unfaithful_output_scores_cap_times_graded_fidelity(name, expected):
-    score = r2(SOURCE, UNFAITHFUL[name], SHEET, "adult")
+    score = r2(SOURCE, UNFAITHFUL[name], SHEET, "adult", config=TIERS)
     assert score.tier == "unfaithful"
     assert score.value == pytest.approx(expected)
     assert score.issues
@@ -61,9 +66,9 @@ def test_unfaithful_output_scores_cap_times_graded_fidelity(name, expected):
 
 @pytest.mark.parametrize("level", ["child", "teenager", "adult"])
 def test_unfaithful_never_outscores_faithful(level):
-    faithful = r2(SOURCE, GOOD, SHEET, level).value
+    faithful = r2(SOURCE, GOOD, SHEET, level, config=TIERS).value
     for text in UNFAITHFUL.values():
-        assert r2(SOURCE, text, SHEET, level).value <= 0.3 < 0.4 <= faithful
+        assert r2(SOURCE, text, SHEET, level, config=TIERS).value <= 0.3 < 0.4 <= faithful
 
 
 def test_config_refuses_overlapping_tiers():
@@ -184,3 +189,33 @@ def test_bands_do_not_overlap_and_rise_with_level():
     child, teenager, adult = (LEVELS[name] for name in ("child", "teenager", "adult"))
     assert child.band_high <= teenager.band_low < teenager.band_high <= adult.band_low
     assert child.sentence_limit < teenager.sentence_limit < adult.sentence_limit
+
+
+# --- Tier 0: near copies ----------------------------------------------------
+
+
+def test_a_copied_note_is_invalid_at_every_level():
+    from data.build_pilot import load_notes
+
+    for note in load_notes():
+        for level in LEVELS:
+            score = r2(note.text, note.text, note.sheet, level)
+            assert (score.value, score.tier) == (0.0, "invalid")
+            assert {"copied", "not_simpler"} <= set(score.issues)
+
+
+def test_each_rule_catches_the_copy_the_other_misses():
+    from data.build_pilot import copy_chopped, copy_swapped, load_notes
+    from env.validity import copied_share
+
+    note = load_notes()[0]
+    chopped = copy_chopped(note, "")
+    swapped = copy_swapped(note, "")
+    assert copied_share(chopped, note.text) > 0.5  # same words, shorter sentences
+    assert copied_share(swapped, note.text) < 0.5  # runs broken up, no easier to read
+    assert "not_simpler" in r2(note.text, swapped, note.sheet, "adult").issues
+
+
+def test_an_output_must_read_a_grade_easier_than_the_note():
+    assert "not_simpler" in r2(SOURCE, GOOD, SHEET, "adult").issues
+    assert "not_simpler" not in r2(SOURCE, GOOD, SHEET, "adult", config=TIERS).issues
