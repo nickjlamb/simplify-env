@@ -117,3 +117,111 @@ def as_outputs(records: list[dict], first: int, last: int, name: str) -> list[di
         for r in records
         if first <= r["step"] <= last
     ]
+
+
+# ---------------------------------------------------------------------------
+# Stopping and starting again
+# ---------------------------------------------------------------------------
+# A long run saves a checkpoint every so many steps. When the notebook is run
+# again it carries on from the newest one. These helpers decide where that
+# is, and refuse to mix two different runs in one folder.
+
+
+def latest_checkpoint(names: list[str]) -> int:
+    """The highest step among folders named "checkpoint-<step>", or 0."""
+    steps = [int(name[len("checkpoint-"):]) for name in names
+             if name.startswith("checkpoint-") and name[len("checkpoint-"):].isdigit()]
+    return max(steps, default=0)
+
+
+def trim_log(log: list[dict], step: int, group_size: int) -> list[dict]:
+    """The log as it stood when the checkpoint at `step` was saved.
+
+    Outputs scored after that checkpoint belong to steps that will be run
+    again, so they are dropped. A log shorter than the checkpoint means the
+    two do not belong together.
+    """
+    needed = step * group_size
+    if len(log) < needed:
+        raise ValueError(f"the log has {len(log)} outputs but the checkpoint at step {step} needs {needed}")
+    return log[:needed]
+
+
+def differences(saved: dict, current: dict) -> list[str]:
+    """Names of the settings that differ between a saved run and this one."""
+    return sorted(key for key in saved.keys() | current.keys() if saved.get(key) != current.get(key))
+
+
+# ---------------------------------------------------------------------------
+# Trained against untrained, on the same notes
+# ---------------------------------------------------------------------------
+# Each step uses a different note, and some notes are much harder than
+# others, so the reward of a block of steps says more about its notes than
+# about the training. The fair comparison is with the untrained model's own
+# outputs for the same note and level.
+
+
+def untrained_values(groups: list[dict], score) -> dict[tuple[str, str], list[float]]:
+    """Reward of each stored sample of the untrained model.
+
+    `groups` are the lines of a baseline samples file: note_id, level and a
+    list of samples. `score` is a reward function from train/rewards.py.
+    """
+    return {
+        (g["note_id"], g["level"]): score(
+            completions=g["samples"], note_id=[g["note_id"]] * len(g["samples"]), level=[g["level"]] * len(g["samples"])
+        )
+        for g in groups
+    }
+
+
+def paired(records: list[dict], untrained: dict[tuple[str, str], list[float]], size: int) -> tuple[list[dict], dict]:
+    """For each step: mean reward of the trained group minus the mean reward
+    of the untrained model's samples for the same note and level.
+
+    Returns one row per block of `size` steps, and the overall mean of the
+    step differences with its standard error (the spread of the differences
+    divided by the square root of how many there are). A mean within about
+    two standard errors of zero cannot be told apart from no change.
+    """
+    by_step: dict[int, list[dict]] = {}
+    for record in records:
+        by_step.setdefault(record["step"], []).append(record)
+    steps = []
+    for step, members in sorted(by_step.items()):
+        key = (members[0]["note_id"], members[0]["level"])
+        trained = sum(m["value"] for m in members) / len(members)
+        before = sum(untrained[key]) / len(untrained[key])
+        steps.append({"step": step, "trained": trained, "untrained": before, "difference": trained - before})
+
+    rows = []
+    for start in range(0, len(steps), size):
+        part = steps[start:start + size]
+        rows.append(
+            {
+                "steps": f"{part[0]['step']}-{part[-1]['step']}",
+                "trained": _mean([p["trained"] for p in part]),
+                "untrained": _mean([p["untrained"] for p in part]),
+                "difference": _mean([p["difference"] for p in part]),
+            }
+        )
+    diffs = [s["difference"] for s in steps]
+    mean = sum(diffs) / len(diffs)
+    spread = (sum((d - mean) ** 2 for d in diffs) / (len(diffs) - 1)) ** 0.5 if len(diffs) > 1 else None
+    overall = {
+        "steps": len(diffs),
+        "mean_difference": round(mean, 4),
+        "standard_error": None if spread is None else round(spread / len(diffs) ** 0.5, 4),
+    }
+    return rows, overall
+
+
+def paired_table(rows: list[dict], overall: dict) -> str:
+    lines = [f"{'steps':>9} {'trained':>8} {'untrained':>10} {'difference':>11}"]
+    for r in rows:
+        lines.append(f"{r['steps']:>9} {r['trained']:>8.3f} {r['untrained']:>10.3f} {r['difference']:>+11.3f}")
+    lines.append(
+        f"\nall {overall['steps']} steps: mean difference {overall['mean_difference']:+.3f}, "
+        f"standard error {overall['standard_error']}"
+    )
+    return "\n".join(lines)

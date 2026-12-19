@@ -56,3 +56,50 @@ def test_blocks_go_to_the_scoring_harness():
     rows, summary = score_outputs(outputs, NOTES, "pilot")
     assert summary["first_child"]["faithful"] == 0
     assert summary["last_child"]["faithful"] == 2
+
+
+# --- Stopping and starting again -------------------------------------------
+
+import pytest
+
+from train.pilot import differences, latest_checkpoint, paired, paired_table, trim_log, untrained_values
+
+
+def test_latest_checkpoint():
+    assert latest_checkpoint(["checkpoint-25", "checkpoint-100", "checkpoint-50", "runs", "checkpoint-x"]) == 100
+    assert latest_checkpoint([]) == 0
+
+
+def test_trim_log_drops_outputs_after_the_checkpoint():
+    log = run([GOOD] * 7)
+    assert trim_log(log, 2, group_size=2) == log[:4]
+    assert trim_log(log, 0, group_size=2) == []
+    with pytest.raises(ValueError):
+        trim_log(log, 5, group_size=2)
+
+
+def test_differences_names_what_changed():
+    saved = {"reward_version": "1", "steps": 300, "seed": 0}
+    assert differences(saved, dict(saved)) == []
+    assert differences(saved, {"reward_version": "2", "steps": 300}) == ["reward_version", "seed"]
+
+
+# --- Trained against untrained ---------------------------------------------
+
+
+def test_paired_compares_each_step_with_the_untrained_model():
+    score = make_reward(NOTES, "R2")
+    untrained = untrained_values([{"note_id": "pilot-0001", "level": "child", "samples": [SOURCE, GOOD]}], score)
+    good = untrained[("pilot-0001", "child")][1]
+    assert untrained[("pilot-0001", "child")][0] == 0.0 and good > 0.9
+
+    # Step 1: two copies (worse than untrained). Steps 2 and 3: two good rewrites (better).
+    records = add_steps(run([SOURCE, SOURCE, GOOD, GOOD, GOOD, GOOD]), group_size=2)
+    rows, overall = paired(records, untrained, size=2)
+    assert [r["steps"] for r in rows] == ["1-2", "3-3"]
+    assert rows[0]["difference"] == 0.0  # -good/2 and +good/2 cancel
+    assert rows[1]["difference"] == round(good / 2, 3)
+    assert overall["steps"] == 3
+    assert overall["mean_difference"] == round(good / 6, 4)
+    assert overall["standard_error"] > 0
+    assert "all 3 steps" in paired_table(rows, overall)
