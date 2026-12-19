@@ -78,6 +78,7 @@ def make_reward(notes: Notes, reward: str = "R2", log: list | None = None):
                         "issues": list(result.issues),
                         "version": result.version,
                         "words": len(output.split()),
+                        "text": output,
                     }
                 )
         return values
