@@ -32,7 +32,7 @@ from env.lists import FAMILIAR_WORDS
 from env.readability import hardened_fkgl, plain_fkgl, split_sentences, unmasked_words
 from env.validity import check_validity, length_ratio
 
-REWARD_VERSION = "0.10.0-draft"
+REWARD_VERSION = "0.11.0-draft"
 
 
 @dataclass(frozen=True)
@@ -45,15 +45,16 @@ class Level:
 
 # [FREEZE] every number in this table.
 #
-# The bands are on the hardened FKGL scale, which runs about one grade below
-# plain FKGL: the required medical terms are masked, and they are the longest
-# words in the text. On the 40 pilot texts (17 December 2026) hardened minus
-# plain was -0.4 for the 12 notes and -0.8 to -1.0 for the 28 outputs. So the
-# usual grade bands of 3-5, 5-7 and 7-9 are each moved down by 1.0.
+# The bands are on the hardened FKGL scale, which runs below plain FKGL: the
+# required medical terms are masked, and they are among the longest words in
+# the text. On faithful development outputs (20 December 2026) hardened minus
+# plain was -0.26 to -0.66, about -0.4 on average. So the usual grade bands of
+# 3-5, 5-7 and 7-9 are each moved down by 0.5. Until reward 0.11.0-draft the
+# shift was 1.0, a placeholder from the 40 pilot texts.
 LEVELS = {
-    "child": Level("child", 2.0, 4.0, 15),
-    "teenager": Level("teenager", 4.0, 6.0, 20),
-    "adult": Level("adult", 6.0, 8.0, 25),
+    "child": Level("child", 2.5, 4.5, 15),
+    "teenager": Level("teenager", 4.5, 6.5, 20),
+    "adult": Level("adult", 6.5, 8.5, 25),
 }
 
 

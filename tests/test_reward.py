@@ -116,7 +116,7 @@ def test_every_step_towards_the_band_is_rewarded():
     from env.reward import DEFAULT_CONFIG, LEVELS
 
     for level in LEVELS.values():
-        grades = [10.5, 9.5, 8.5, level.band_high]
+        grades = [10.5, 9.5, 9.0, level.band_high]
         scores = [band_score(g, level, DEFAULT_CONFIG.band_falloff, DEFAULT_CONFIG.band_ceiling) for g in grades]
         assert scores == sorted(scores) and len(set(scores)) == len(scores)
 

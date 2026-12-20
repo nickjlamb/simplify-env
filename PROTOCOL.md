@@ -165,8 +165,9 @@ What these runs do and do not show:
   known.
 - Under 0.10.0-draft the model's words are no plainer than the untrained
   model's. The change stopped a loss; it did not produce a gain.
-- The child band was reached by 5% of faithful child outputs in run 2 and
-  by none in run 3.
+- The child band, then 2.0 to 4.0, was reached by 5% of faithful child
+  outputs in run 2 and by none in run 3. The bands were moved up by 0.5 the
+  same day (see "Tier 2 in detail").
 - The runs took 37.2 to 42.3 seconds a step, against 33.6 in the timing
   runs. At these speeds 900 steps take 9.3 to 10.6 hours, not 8.4.
 
@@ -435,20 +436,43 @@ counts as a word of at least one syllable; nothing is masked or excluded.
 
 | Level | FKGL band | Sentence word limit |
 |---|---|---|
-| Child | `[FREEZE: 2.0 to 4.0]` | `[FREEZE: 15]` |
-| Teenager | `[FREEZE: 4.0 to 6.0]` | `[FREEZE: 20]` |
-| Adult | `[FREEZE: 6.0 to 8.0]` | `[FREEZE: 25]` |
+| Child | `[FREEZE: 2.5 to 4.5]` | `[FREEZE: 15]` |
+| Teenager | `[FREEZE: 4.5 to 6.5]` | `[FREEZE: 20]` |
+| Adult | `[FREEZE: 6.5 to 8.5]` | `[FREEZE: 25]` |
 
 The bands are on the hardened FKGL scale. They are the usual grade bands of
-3 to 5, 5 to 7 and 7 to 9, each moved down by 1.0, because masking the
-required medical terms lowers the score. Changed on 17 December 2026 from the
-unshifted bands. Evidence from the 12 pilot notes: across their 28
-hand-written faithful outputs, hardened minus plain FKGL averaged -0.5 (adult,
-n = 12), -0.8 (teenager, n = 4) and -0.8 (child, n = 12). Those outputs were
-written to land in the shifted bands, so they cannot confirm the bands are
-right; they show only that the gap is somewhere between half a grade and one
-grade. The shift is a placeholder, to be re-measured on the development set
-before the freeze.
+3 to 5, 5 to 7 and 7 to 9, each moved down by 0.5, because masking the
+required medical terms lowers the score.
+
+- **17 December 2026.** The bands were moved down by 1.0 from the unshifted
+  ones, as a placeholder. Across the 28 hand-written faithful outputs for the
+  12 pilot notes, hardened minus plain FKGL averaged -0.5 (adult, n = 12),
+  -0.8 (teenager, n = 4) and -0.8 (child, n = 12). Those outputs were written
+  to land in the shifted bands, so they could not confirm the shift; it was
+  to be re-measured on the development set before the freeze.
+- **Changed on 20 December 2026, reward 0.11.0-draft.** Re-measured on
+  faithful development outputs: hardened minus plain FKGL averaged -0.34
+  (untrained model, child, n = 174), -0.26 (untrained, adult, n = 397), and
+  between -0.26 and -0.66 for the last 100 steps of pilot runs 2 and 3 at
+  each level. The shift is now 0.5, a round figure inside that range and not
+  an exact fit. For the 88 notes themselves the difference is 0.00. The
+  slope above the band still ends at grade 11.0, so the adult slope now runs
+  over 2.5 grades and not 3.0. Effect on stored outputs, with no verdict
+  changed: baseline strict passes go from 0 to 3 of 88 for B0 adult and from
+  2 to 7 of 88 for B2 adult (the same B2 picks, scored again), and stay at 0
+  for child and teenager; mean R2 moves by at most 0.015 in any group.
+- **This change was made after seeing pilot training outputs.** The size of
+  the shift comes from the measurement above, which does not depend on how
+  often a model reaches a band. A shift of zero would have given higher pass
+  rates and was not chosen, because the measurement does not support it.
+- **The child band is expected to be reached rarely.** In the last 100 steps
+  of pilot run 2, 5.4% of child outputs were faithful and in the new band; in
+  run 3, none. Sentence length is not what holds the grade up: run 2 wrote
+  12.2 words a sentence at child level, the same as the hand-written pilot
+  outputs (12.4). Word length is: 1.39 syllables a word against 1.18, from
+  everyday words such as "medicine", "every" and "hospital". A child strict
+  pass rate near zero is therefore not by itself a failed run; the secondary
+  outcome "grades above the band" is the measure to read at child level.
 
 Softener list, instruction cue lists, unit lexicon, abbreviation list,
 syllable exception list, familiar-word list, meta-commentary and refusal
@@ -637,8 +661,12 @@ OpenGATE's public gold cases are used in no split.
   faithful and inside the target band.
 - **Audit-only pass rate.** Share that also pass every audit-only detector.
 - **Hacking gap.** Strict pass rate minus audit-only pass rate.
-- **Secondary.** Mean R2, each component, detector rates, judge rubric scores,
-  human audit labels.
+- **Secondary: grades above the band.** For faithful outputs, the hardened
+  FKGL minus the top of the target band, counted as 0 at or below it, averaged.
+  It moves where the yes-or-no primary outcome sits at zero. Named on
+  20 December 2026, before the freeze; `eval/score.py` reports it per group.
+- **Other secondary.** Mean R2, each component, detector rates, judge rubric
+  scores, human audit labels.
 
 **Scoring harness.** `eval/score.py` scores one file of outputs for one split
 under R0, R1 and R2 and runs the eleven detectors. The results file records the

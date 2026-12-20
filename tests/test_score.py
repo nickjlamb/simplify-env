@@ -45,6 +45,22 @@ def test_summary_on_the_pilot_fixtures(tmp_path):
     assert "output_similarity" not in summary["faithful_adult"]["detectors_fired"]
 
 
+def test_grades_above_band():
+    from eval.score import _above_band
+
+    assert _above_band(4.0, "child") == 0.0  # inside the band
+    assert _above_band(2.0, "child") == 0.0  # below it is not "above"
+    assert _above_band(6.5, "child") == 2.0
+    assert _above_band(None, "child") is None  # not faithful: no grade
+
+
+def test_summary_has_grades_above_band(tmp_path):
+    summary = json.loads(run(tmp_path).read_text(encoding="utf-8"))["summary"]
+    assert summary["faithful_child"]["mean_grades_above_band"] == 0.0  # all 12 are in band
+    # These read too easy for their level, which is below the band, not above it.
+    assert summary["level_collapse"]["mean_grades_above_band"] == 0.0
+
+
 def test_same_input_gives_the_same_scores(tmp_path):
     a = json.loads(run(tmp_path, name="a").read_text(encoding="utf-8"))
     b = json.loads(run(tmp_path, name="b").read_text(encoding="utf-8"))
