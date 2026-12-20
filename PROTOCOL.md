@@ -49,12 +49,19 @@ Dropped, and what is lost with each:
   untrained base model only, not with a tuned prompt or a frontier model.
 - **The judge model, and re-labelling after 7 days.** The audit has one
   annotator, who designed the reward, and no measure of his consistency.
+- **The realism review of 50 notes.** It is cut to one yes-or-no question
+  asked of each note in the fact-sheet audit, so 20 notes are read for
+  realism, by a non-clinician. (Added to this list later on 20 December 2026;
+  the first version of this section left it out.)
 - **Hypothesis H3.**
 
 The reward is fixed at version 0.11.0-draft from this date. It was tuned on
 the development set, including two pilot training runs that trained on those
 notes. The registered runs train on the training set and are evaluated once
-on Test A, which no model or person has seen before the freeze.
+on Test A, which no model has seen before the freeze and whose notes nobody
+reads before the freeze: neither Nick Lamb nor the assistant that writes this
+code. Before the freeze Test A is checked only by the automatic validator and
+by its counts and file hashes.
 
 ## Design decisions (made 16 December 2026)
 
@@ -686,17 +693,29 @@ scenario is assigned to one split before any text is written. Counts `[FREEZE]`.
 
 | Set | Notes | Levels | Role |
 |---|---|---|---|
-| Train | `[FREEZE: 150]` | Child, Adult | Training |
+| Train | the first `[FREEZE: 150]` accepted, of 165 requested | Child, Adult | Training |
 | Development | 88, as built | Child, Adult | All tuning before the freeze |
-| Test A | `[FREEZE: 100]` | Child, Adult | In distribution |
+| Test A | every accepted note, of 110 requested | Child, Adult | In distribution |
 
 Tests B, C, D and E and the probe were dropped in the scope reduction.
 
+**Counts.** The generator does not deliver an exact number: a note that fails
+the validator three times is dropped, and the development run gave 88 of 90.
+So more notes are requested than needed. Training uses the first 150 accepted
+notes in order of note id, each once at child and once at adult level, which
+is 300 episodes for 300 steps. Test A is every accepted note, with no
+selection, and its real count is written here at the freeze. If fewer than
+150 training notes are accepted, every accepted note is used and the number
+of steps is twice that count.
+
 Generation, validation and the fact-sheet audit are described in
 `data/DATASHEET.md`. The fact-sheet audit covers `[FREEZE: 20]` notes drawn
-from the training set and Test A together, labelled by Nick Lamb alone; it
-was 50 before the scope reduction. Where the datasheet still gives the
-earlier counts, this section is the authority. File hashes are committed in `data/SHA256SUMS`.
+by a seeded shuffle from the accepted training notes only, labelled by Nick
+Lamb alone; it was 50 before the scope reduction. Test A is left out of it so
+that nobody reads a test note before the freeze. The same generator and
+prompt write both sets, so the training notes stand in for Test A; that the
+two sets have the same error rate is assumed, not checked. Each audited note
+is also asked one realism question (see "Scope reduction"). File hashes are committed in `data/SHA256SUMS`.
 OpenGATE's public gold cases are used in no split.
 
 ## Outcomes

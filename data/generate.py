@@ -5,7 +5,8 @@
 
 Steps, as in the datasheet:
 
-1. Scenarios. One call per note type asks for short scenario outlines.
+1. Scenarios. Short scenario outlines are asked for by note type, in batches
+   of SCENARIO_BATCH.
 2. Split. Each scenario is recorded in data/scenarios.jsonl with its split
    before any note is written. A scenario whose condition and main medicine
    are already recorded is dropped, so the same case never lands in two sets.
@@ -42,6 +43,7 @@ EFFORT = "medium"
 PROMPT_VERSION = "0.4.0-draft"
 MAX_ATTEMPTS = 3
 MAX_INSTRUCTION_FREE = 0.25  # share of notes with no instructions
+SCENARIO_BATCH = 30  # scenarios asked for in one request
 
 # Prices in US dollars per million tokens, for the cost estimate only.
 PRICE_IN, PRICE_OUT = 4.00, 20.00
@@ -391,15 +393,20 @@ def generate(
         needs = [need for t, need in slots if t == note_type]
         if not needs:
             continue
-        answer = ask(scenario_prompt(note_type, needs, sorted(taken)), SCENARIO_SCHEMA) or {"scenarios": []}
         fresh = []
-        # The scenarios come back in the order asked for, one per need.
-        for need, scenario in zip(needs, answer["scenarios"]):
-            if scenario_key(scenario) not in taken:
-                taken.add(scenario_key(scenario))
-                scenario = scenario | {"need": need}
-                fresh.append(scenario)
-                append_jsonl(scenario_file, {"split": split, "note_type": note_type, **scenario})
+        # Asked for in batches, so one request that runs out of room loses a
+        # batch and not a third of the set. Each batch is told what the
+        # earlier ones produced, through `taken`.
+        for start in range(0, len(needs), SCENARIO_BATCH):
+            batch = needs[start : start + SCENARIO_BATCH]
+            answer = ask(scenario_prompt(note_type, batch, sorted(taken)), SCENARIO_SCHEMA) or {"scenarios": []}
+            # The scenarios come back in the order asked for, one per need.
+            for need, scenario in zip(batch, answer["scenarios"]):
+                if scenario_key(scenario) not in taken:
+                    taken.add(scenario_key(scenario))
+                    scenario = scenario | {"need": need}
+                    fresh.append(scenario)
+                    append_jsonl(scenario_file, {"split": split, "note_type": note_type, **scenario})
         log(f"{note_type}: {len(fresh)} of {len(needs)} scenarios")
         scenarios[note_type] = fresh
 
@@ -481,7 +488,8 @@ def main() -> None:
         print("SYSTEM\n" + SYSTEM)
         print("\nSCENARIO PROMPT\n" + scenario_prompt(note_type, needs, []))
         print("\nNOTE PROMPT\n" + note_prompt(example, note_type, args.split, need, []))
-        print(f"\nNothing was sent. A real run makes about {len(NOTE_TYPES[args.split]) + args.count} calls or more.")
+        requests = sum(-(-sum(t == note_type for t, _ in slots) // SCENARIO_BATCH) for note_type in NOTE_TYPES[args.split])
+        print(f"\nNothing was sent. A real run makes about {requests + args.count} calls or more.")
         return
 
     try:

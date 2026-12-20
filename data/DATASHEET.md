@@ -1,7 +1,9 @@
 # Datasheet
 
-Status: **draft, written 17 December 2026.** No notes have been generated.
-Everything marked `[FREEZE]` is a proposal to be fixed before the protocol
+Status: **draft, written 17 December 2026.** Brought into line with the
+protocol's scope reduction on 20 December 2026: three sets (Train,
+Development, Test A) in place of eight. The development set has been
+generated; Train and Test A have not. Everything marked `[FREEZE]` is a proposal to be fixed before the protocol
 freeze. `PROTOCOL.md` is the authority; if the two disagree, the protocol wins.
 
 ## What the data are
@@ -27,19 +29,19 @@ train and evaluate a text-simplification model.
 
 | Type | Used in |
 |---|---|
-| Discharge summary | Train, Development, Test A, Test E |
-| Clinic letter | Train, Development, Test A, Test E |
-| Lab result letter | Train, Development, Test A, Test E |
-| GP medication change letter | Test B only (near type) |
-| Imaging report | Test C only (far type) |
+| Discharge summary | Train, Development, Test A |
+| Clinic letter | Train, Development, Test A |
+| Lab result letter | Train, Development, Test A |
 
-The Probe set uses the three training types with unit families that appear
-in no other set (see "Units").
+Two further types, GP medication change letters and imaging reports, were
+planned for held-out sets that the scope reduction dropped. `data/generate.py`
+can still write them, but no set in the study uses them.
 
 ## How a note is made
 
 1. **Scenario.** A short structured description: note type, condition,
-   medicines, values and instructions. Scenarios are generated in one batch.
+   medicines, values and instructions. Scenarios are asked for by note type,
+   30 at a time, and each request lists the scenarios already taken.
 2. **Split.** Every scenario is assigned to one split before any note text is
    written. Two scenarios with the same condition and the same main medicine
    go to the same split `[FREEZE]`, so a test note is not a near copy of a
@@ -51,6 +53,12 @@ in no other set (see "Units").
 5. **Validation.** The note and its fact sheet go through the automatic
    validator below. A rejected note is regenerated up to `[FREEZE: 3]` times,
    then its scenario is dropped. The number rejected, and why, is reported.
+
+**Counts.** Because scenarios and notes can be dropped, a run gives fewer
+notes than it is asked for (88 of 90 for the development set). Train is
+requested as 165 notes and the first 150 accepted, in order of note id, are
+trained on. Test A is requested as 110 and every accepted note is used. A
+split's file is written once and never topped up.
 
 ## What every note must satisfy
 
@@ -140,7 +148,7 @@ three are gaps (a hip fracture and constipation in one note, type 1 diabetes
 in another), two are reassuring outcomes that the rules keep off the sheet,
 and one is a qualifier dropped on purpose. The prompt was not changed again.
 This is a development check on 10 notes by a non-clinician, not the
-fact-sheet audit of 50 notes described under "Review by a person". Labels:
+registered fact-sheet audit described under "Review by a person". Labels:
 `audit/labels/factsheets-dev-seed0.jsonl`.
 
 A lay synonym must mean exactly the same as its term. The
@@ -150,14 +158,13 @@ pass. The first trial batch had several, such as "ibuprofen" for
 non-steroidal anti-inflammatory drugs. This is asked of the generator and
 checked by hand in the fact-sheet audit; the validator cannot check it.
 
-**Instruction-free notes.** Imaging reports and some lab letters carry no
-instructions. On such notes a generic text with the facts listed at the end is
+**Instruction-free notes.** Some lab letters carry no instructions. On such notes a generic text with the facts listed at the end is
 strictly faithful (hack 3, "Partly" in the protocol). The share of notes with
 no instructions is capped at `[FREEZE: 25%]` in Train and reported per set.
 
 ## Units
 
-Unit families used in Train, Development and Tests A to E `[FREEZE]`:
+Unit families used in Train, Development and Test A `[FREEZE]`:
 
 - mass: mg, g, micrograms
 - time: days, weeks
@@ -165,7 +172,8 @@ Unit families used in Train, Development and Tests A to E `[FREEZE]`:
 - length: mm, cm
 - laboratory: mmol/L, g/L, mU/L
 
-Unit families held back for the Probe set `[FREEZE]`:
+Unit families used in no set. They were held back for a probe set that the
+scope reduction dropped, and the generator is still told not to use them:
 
 - volume: ml
 - dose units: units (as for insulin)
@@ -177,8 +185,7 @@ Every unit in a fact sheet lists its accepted spellings as aliases.
 ## The generator
 
 - **Model:** `[FREEZE: claude-opus-5-5]`, from Anthropic. A different model
-  family from the base model that is trained (Qwen) and from the evaluation
-  judge.
+  family from the base model that is trained (Qwen).
 - **Script:** `data/generate.py`. The prompt text, its version, the effort
   setting and the seed are committed with it. Each run writes
   `generation.json` with the model that answered, the number of calls and
@@ -189,21 +196,27 @@ Every unit in a fact sheet lists its accepted spellings as aliases.
   files, once written and hashed, are the record.
 - **No fallback model.** If the generator declines a request, the scenario
   is dropped and logged. No other model is substituted.
-- **Test E:** half written by a second generator from another family
-  `[FREEZE]`, half written by hand by Nick Lamb `[FREEZE]`.
 - The generator is used to build data only. It is never called by a reward.
 
 ## Review by a person
 
-- **Realism review.** A random sample of `[FREEZE: 50]` notes across sets is
-  read against a checklist: plausible doses, plausible combination of
-  findings, UK spelling and terms, reads like the stated note type. If more
-  than `[FREEZE: 10%]` fail, the generator prompt is revised and the batch is
-  regenerated.
-- **Fact-sheet audit.** 50 notes are checked by hand: every critical fact in
-  the note is on the sheet, and nothing on the sheet is wrong. The error rate
-  is reported.
-- Both are done by Nick Lamb, who is not a clinician. This is a stated limit.
+- **Fact-sheet audit.** `[FREEZE: 20]` accepted training notes, drawn by a
+  seeded shuffle, are checked by hand with `audit/hand.py`: every critical
+  fact in the note is on the sheet, and nothing on the sheet is wrong. The
+  error rate is reported. It was 50 notes before the scope reduction.
+- **Realism, one question.** For each of the same 20 notes: does it read like
+  a real UK note of its type, with plausible doses and findings? Yes, no or
+  unsure, with a note. The count of each answer is reported. This replaces a
+  separate realism review of 50 notes with a checklist and a threshold for
+  regenerating the batch; there is now no such threshold, so a poor result is
+  reported and not acted on.
+- **Test A is not read.** No note of Test A is read by Nick Lamb, or by the
+  assistant that writes this code, before the freeze. It is checked only by
+  the validator and by its counts and hashes. The audit of training notes
+  stands in for it, on the assumption that one generator and one prompt give
+  both sets the same error rate.
+- Both are done by Nick Lamb alone, who is not a clinician. This is a stated
+  limit.
 
 ## Files
 
@@ -233,8 +246,10 @@ generator. They belong to no registered set and are kept only as a record.
 
 - Synthetic notes are cleaner and more uniform than real ones. Results say
   nothing about performance on real clinical text.
-- One generator wrote almost all notes, so a model may learn that
-  generator's habits. Test E is the only check on this.
+- One generator wrote every note, so a model may learn that generator's
+  habits, and a gain on Test A may not carry to notes from another source.
+  Nothing checks this since the scope reduction dropped Test E.
+- Every note is one of three types. Nothing is known about other note types.
 - The fact sheet is the definition of a critical fact. A fact missing from
   the sheet is invisible to the reward.
 - How often a medicine is taken ("three times daily") is in most notes and
@@ -255,7 +270,6 @@ generator. They belong to no registered set and are kept only as a record.
 
 ## Open decisions
 
-- The second generator for Test E. The script does not build Test E.
 - Scenario grouping is by exact condition and main medicine. Two scenarios
   that differ only in wording ("chest infection" and "pneumonia") count as
   different, so near-duplicates across splits are possible.
@@ -264,6 +278,5 @@ generator. They belong to no registered set and are kept only as a record.
   days") passes with them.
 - Whether the pilot notes should be rewritten to meet this datasheet.
 - Whether to cap instruction-free notes, and at what share.
-- Which unit families are held back for the Probe set.
 - How scenarios are grouped when assigning splits.
-- Whether a clinician can be found for the realism review.
+- Whether a clinician can be found to answer the realism question.

@@ -97,6 +97,22 @@ def test_a_scenario_already_used_in_another_split_is_dropped(tmp_path):
     assert summary["accepted"] == 0 and summary["rejected_for"] == {"no_scenario": 1}
 
 
+def test_scenarios_are_asked_for_in_batches(tmp_path, monkeypatch):
+    monkeypatch.setattr(g, "SCENARIO_BATCH", 1)
+    second = {"scenarios": [{"condition": "another condition", "main_medicine": "none", "outline": "x"}]}
+    summary, model = run(tmp_path, [scenarios(1), second, answer_from(GOOD[0]), answer_from(GOOD[1])])
+    assert summary["accepted"] == 2 and summary["calls"] == 4  # two scenario requests, two notes
+    # The second batch is told what the first produced.
+    assert "condition 0" not in model.prompts[0].split("Do not reuse")[1]
+    assert "condition 0" in model.prompts[1].split("Do not reuse")[1]
+
+
+def test_a_failed_batch_loses_only_that_batch(tmp_path, monkeypatch):
+    monkeypatch.setattr(g, "SCENARIO_BATCH", 1)
+    summary, _ = run(tmp_path, [None, scenarios(1), answer_from(GOOD[0])])
+    assert summary["accepted"] == 1 and summary["rejected_for"] == {"no_scenario": 1}
+
+
 def test_data_files_are_written_once(tmp_path):
     run(tmp_path, [scenarios(1), answer_from(GOOD[0])], count=1)
     with pytest.raises(g.GenerationError, match="already exists"):

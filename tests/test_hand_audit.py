@@ -43,8 +43,9 @@ def test_sheet_facts_lists_every_fact():
 def test_factsheet_audit_records_answers(tmp_path):
     path = tmp_path / "labels.jsonl"
     notes = {"pilot-0001": NOTES["pilot-0001"]}
-    # First fact wrong with a note, the rest right, then two missing facts.
-    replies = ["n", "loose synonym", *["y"] * (N_FACTS - 1), "2", "dose and frequency"]
+    # First fact wrong with a note, the rest right, two missing facts, then
+    # the realism question answered no with a note.
+    replies = ["n", "loose synonym", *["y"] * (N_FACTS - 1), "2", "dose and frequency", "n", "dose too high"]
     run_factsheets(notes, path, 5, 0, ask=script(*replies), show=quiet)
     (row,) = read_labels(path)
     assert row["facts"][0]["answer"] == "no" and row["facts"][0]["note"] == "loose synonym"
@@ -53,6 +54,14 @@ def test_factsheet_audit_records_answers(tmp_path):
     assert summary["notes_with_an_error"] == 1
     assert summary["facts_checked"] == N_FACTS
     assert summary["facts_missing_from_sheets"] == 2
+    assert row["realistic"] == {"answer": "no", "note": "dose too high"}
+    assert summary["realistic"] == {"yes": 0, "no": 1, "unsure": 0}
+
+
+def test_labels_made_before_the_realism_question_still_summarise():
+    old = {"audit": "factsheets", "id": "a", "facts": [{"kind": "anchor", "answer": "yes"}], "missing": 0}
+    summary = summarise([old])
+    assert summary["items"] == 1 and summary["realistic"] == {}
 
 
 def test_stopping_saves_nothing_half_done_and_resume_skips_finished(tmp_path):
@@ -61,12 +70,12 @@ def test_stopping_saves_nothing_half_done_and_resume_skips_finished(tmp_path):
     first = draw(list(two), 2, 0)[0]
     n_first = len(sheet_facts(two[first][1]))
     # Finish the first note, stop part way through the second.
-    run_factsheets(two, path, 2, 0, ask=script(*["y"] * n_first, "0", "y", "q"), show=quiet)
+    run_factsheets(two, path, 2, 0, ask=script(*["y"] * n_first, "0", "y", "y", "q"), show=quiet)
     assert [row["id"] for row in read_labels(path)] == [first]
     # Carry on: only the second note is asked. A wrong reply is asked again.
     second = draw(list(two), 2, 0)[1]
     n_second = len(sheet_facts(two[second][1]))
-    run_factsheets(two, path, 2, 0, ask=script("x", *["y"] * n_second, "0"), show=quiet)
+    run_factsheets(two, path, 2, 0, ask=script("x", *["y"] * n_second, "0", "y"), show=quiet)
     assert [row["id"] for row in read_labels(path)] == [first, second]
 
 

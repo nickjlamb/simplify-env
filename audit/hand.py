@@ -6,7 +6,8 @@
 
 factsheets  Reads a note and its fact sheet. For each fact on the sheet you
             say whether it is right, then how many critical facts in the note
-            the sheet leaves out (data/DATASHEET.md, "Fact-sheet audit").
+            the sheet leaves out, then whether the note reads like a real one
+            (data/DATASHEET.md, "Fact-sheet audit").
 tier1       Reads an output that the faithfulness check failed. For each
             reason the check gave you say whether the check was right. This
             measures false failures. The baseline or arm is not shown.
@@ -118,6 +119,11 @@ def sheet_facts(sheet: FactSheet) -> list[dict]:
     return facts
 
 
+REALISM_QUESTION = (
+    "Does the note read like a real UK note of its type, with plausible doses and findings?"
+)
+
+
 def audit_sheet(note_id: str, text: str, sheet: FactSheet, ask, show) -> dict:
     show(f"\n{'=' * 88}\n{note_id}  ({sheet.note_type})\n\n{wrapped(text)}\n")
     facts = sheet_facts(sheet)
@@ -125,7 +131,10 @@ def audit_sheet(note_id: str, text: str, sheet: FactSheet, ask, show) -> dict:
         fact.update(ask_answer(f"{fact['kind']}: {fact['fact']}\n  Right, and as the note says it?", ask))
     missing = ask_count("How many critical facts in the note are missing from the sheet?", ask)
     note = ask("  which ones (Enter for none): ").strip() if missing else ""
-    return {"audit": "factsheets", "id": note_id, "facts": facts, "missing": missing, "missing_note": note}
+    # The realism review, cut to one question (PROTOCOL.md, "Scope reduction").
+    realistic = ask_answer(REALISM_QUESTION, ask)
+    return {"audit": "factsheets", "id": note_id, "facts": facts, "missing": missing, "missing_note": note,
+            "realistic": realistic}
 
 
 def run_factsheets(notes: dict, path: Path, count: int, seed: int, ask=input, show=print) -> None:
@@ -221,6 +230,8 @@ def summarise(rows: list[dict]) -> dict:
             "facts_checked": len(facts),
             "facts_by_kind": _tally(facts),
             "facts_missing_from_sheets": sum(r["missing"] for r in rows),
+            # Labels made before 20 December 2026 have no realism answer.
+            "realistic": _tally([{"kind": "note", **r["realistic"]} for r in rows if "realistic" in r]).get("note", {}),
         }
     issues = [issue for row in rows for issue in row["issues"]]
     # A false failure: every reason the check gave was judged wrong.

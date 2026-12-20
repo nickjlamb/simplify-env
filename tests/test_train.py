@@ -7,7 +7,7 @@ from env.reward import REWARD_VERSION, r2
 from env.validity import check_validity
 from eval.score import load_notes
 from train.prompt import READERS, instructions, messages
-from train.rewards import build_rows, make_reward, text_of
+from train.rewards import build_rows, first_notes, make_reward, text_of
 
 NOTES = load_notes("pilot")
 FIXTURES = {f["id"]: f for f in load_fixtures()}
@@ -68,3 +68,12 @@ def test_other_arms_and_bad_names():
         assert 0.0 < value <= 1.0
     with pytest.raises(ValueError):
         make_reward(NOTES, "R9")
+
+
+def test_first_notes_takes_them_in_id_order():
+    ids = sorted(NOTES)
+    assert first_notes(NOTES, None) is NOTES
+    assert list(first_notes(dict(reversed(list(NOTES.items()))), 3)) == ids[:3]
+    assert len(build_rows(first_notes(NOTES, 3), ("child", "adult"))) == 6
+    with pytest.raises(ValueError):
+        first_notes(NOTES, len(NOTES) + 1)

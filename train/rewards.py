@@ -36,6 +36,20 @@ def text_of(completion) -> str:
     return completion.strip()
 
 
+def first_notes(notes: Notes, count: int | None) -> Notes:
+    """The first `count` notes in order of note id, or all of them for None.
+
+    The generator does not deliver an exact number of notes, so more are
+    asked for than needed and a run trains on the first `count` accepted.
+    Asking for more notes than exist is an error, not a shorter run.
+    """
+    if count is None:
+        return notes
+    if count > len(notes):
+        raise ValueError(f"asked for the first {count} notes but there are only {len(notes)}")
+    return {note_id: notes[note_id] for note_id in sorted(notes)[:count]}
+
+
 def build_rows(notes: Notes, levels: tuple[str, ...]) -> list[dict]:
     """One training row per note and level. The trainer needs a `prompt`
     column; the other columns are passed back to the reward function."""
