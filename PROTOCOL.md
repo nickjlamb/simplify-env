@@ -874,4 +874,12 @@ Any departure from this protocol is listed here with its date and reason.
   after it, because a commit cannot contain its own hash; that later commit
   changes nothing else. Both registered notebooks check out the tag, so they
   run the frozen commit.
-- No deviation has been made.
+- **20 December 2026: one test corrected, no registered code changed.** A test
+  in `tests/test_score.py` asserted that the repository was not frozen. It
+  was true until the tag was made and failed straight after, so the frozen
+  commit itself has one failing test of 652. The assertion now checks only
+  that the repository's state is read correctly. The reward, the detectors,
+  the data, the evaluation code and the notebooks are unchanged, and the
+  registered runs check out the tag and do not run the tests. The mistake was
+  not thinking ahead to the day the tag would exist.
+- No other deviation has been made.

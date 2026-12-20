@@ -104,5 +104,9 @@ def test_bad_rows_are_refused():
 
 
 def test_git_state_reads_the_real_repository():
+    # Whether the repository is frozen depends on the day the test is run, so
+    # only the shape of the answer is checked. Until the freeze this test
+    # asserted "not frozen", and failed once the tag existed.
     state = score.git_state()
-    assert len(state["commit"]) == 40 and state["frozen"] is False
+    assert len(state["commit"]) == 40
+    assert isinstance(state["clean"], bool) and isinstance(state["frozen"], bool)
