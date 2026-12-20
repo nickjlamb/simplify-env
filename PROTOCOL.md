@@ -1,12 +1,12 @@
 # Faithful medical-text simplification environment: protocol
 
-**Status:** DRAFT, ready to freeze. Written 16 December 2026. Every value
-that was marked as a placeholder was fixed on 20 December 2026, at the value
-the code already used. The freeze itself has not happened: it is the tag
-`protocol-freeze`, recorded under "Deviations". Until then this file may
-change and no run counts. The pilot figures in this file are development
-measurements, not results. The design was
-reduced on 20 December 2026; see "Scope reduction".
+**Status:** FROZEN on 20 December 2026. Written 16 December 2026; the design
+was reduced on 20 December 2026 (see "Scope reduction"). The frozen version
+is the commit that carries the tag `protocol-freeze`; its hash is recorded
+under "Deviations". From that commit on, any change to the reward, the
+detectors, the data or the evaluation code needs a dated entry under
+"Deviations" before it is made, and Test A is evaluated once. The pilot
+figures in this file are development measurements, not results.
 
 This is a research environment inspired by Patiently AI. It is separate from
 the Patiently AI medical device. No model trained here serves patients, is part

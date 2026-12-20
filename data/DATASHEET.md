@@ -1,6 +1,6 @@
 # Datasheet
 
-Status: **draft, written 17 December 2026.** Brought into line with the
+Status: **frozen with the protocol on 20 December 2026.** Written 17 December 2026. Brought into line with the
 protocol's scope reduction on 20 December 2026: three sets (Train,
 Development, Test A) in place of eight. The development set has been
 generated, and so have Train (163 notes) and Test A (109 notes). Every value
