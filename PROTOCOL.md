@@ -868,4 +868,10 @@ was tested further, and each is a limit of the study.
 
 Any departure from this protocol is listed here with its date and reason.
 
-- (none yet)
+- **20 December 2026: the freeze.** The frozen version is commit
+  `84f3e11275cc052078336bb04ceaf92cce321089`,
+  which carries the tag `protocol-freeze`. This entry was added in the commit
+  after it, because a commit cannot contain its own hash; that later commit
+  changes nothing else. Both registered notebooks check out the tag, so they
+  run the frozen commit.
+- No deviation has been made.
