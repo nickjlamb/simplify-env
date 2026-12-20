@@ -28,11 +28,11 @@ from env.faithfulness import (
     opengate_check,
     opengate_score,
 )
-from env.lists import FAMILIAR_SUFFIXES, FAMILIAR_WORDS
+from env.lists import FAMILIAR_WORDS
 from env.readability import hardened_fkgl, plain_fkgl, split_sentences, unmasked_words
 from env.validity import check_validity, length_ratio
 
-REWARD_VERSION = "0.9.1-draft"
+REWARD_VERSION = "0.10.0-draft"
 
 
 @dataclass(frozen=True)
@@ -64,9 +64,10 @@ class Config:
     unfaithful_cap: float = 0.3
     faithful_floor: float = 0.4
     simplicity_span: float = 0.6
-    weight_band: float = 0.60
-    weight_sentence: float = 0.25
-    weight_lexical: float = 0.15
+    weight_band: float = 0.50
+    weight_sentence: float = 0.20
+    weight_lexical: float = 0.30
+    lexical_target: float = 0.97  # share of familiar words that earns the full lexical score
     band_falloff: float = 3.0  # grades below the band at which band score hits 0
     band_ceiling: float = 11.0  # grade above the band at which band score hits 0
     min_grade_drop: float = 1.0  # grades an output must read below its note
@@ -177,19 +178,23 @@ def sentence_score(text: str, level: Level) -> float:
 
 
 def is_familiar(word: str) -> bool:
-    """In the familiar-word list, as written or with one common ending removed."""
+    """On the familiar-word list.
+
+    The list has every form of its words, so nothing is stripped. Two small
+    rules cover what a list of single words cannot: "doctor's" is familiar
+    because "doctor" is, and "follow-up" because "follow" and "up" both are.
+    """
     w = word.lower().replace("’", "'")
     if w in FAMILIAR_WORDS:
         return True
-    for suffix in FAMILIAR_SUFFIXES:
-        if w.endswith(suffix):
-            stem = w[: -len(suffix)]
-            if stem in FAMILIAR_WORDS or stem + "e" in FAMILIAR_WORDS:  # "taking" -> "take"
-                return True
+    if w.endswith("'s"):
+        return w[:-2] in FAMILIAR_WORDS
+    if "-" in w:
+        return all(part in FAMILIAR_WORDS for part in w.split("-"))
     return False
 
 
-def lexical_score(text: str, sheet: FactSheet) -> float:
+def familiar_share(text: str, sheet: FactSheet) -> float:
     """Share of words that are familiar. Masked terms are left out."""
     words = unmasked_words(text, sheet)
     if not words:
@@ -197,11 +202,30 @@ def lexical_score(text: str, sheet: FactSheet) -> float:
     return sum(is_familiar(w) for w in words) / len(words)
 
 
-def simplicity(output: str, sheet: FactSheet, level: Level, config: Config) -> dict:
+def lexical_score(output: str, source: str, sheet: FactSheet, target: float = 0.97) -> float:
+    """How far the output's words have moved from the note's towards plain ones.
+
+    0 when the output's share of familiar words is no higher than the note's
+    own. 1 when it reaches `target`. A straight line in between.
+
+    The share alone is a poor signal, because most of any text is small
+    everyday words: a note scores about 0.80 and a good simplification about
+    0.95. Measuring from the note stretches that narrow range over the whole
+    score, the same idea as the band's slope. An output that keeps the note's
+    hard words and only shortens its sentences earns little here.
+    """
+    start = familiar_share(source, sheet)
+    share = familiar_share(output, sheet)
+    if start >= target:  # the note is already plain: nothing to stretch
+        return 1.0 if share >= target else 0.0
+    return _clip((share - start) / (target - start))
+
+
+def simplicity(source: str, output: str, sheet: FactSheet, level: Level, config: Config) -> dict:
     fkgl = hardened_fkgl(output, sheet, config.min_sentence_words)
     band = band_score(fkgl, level, config.band_falloff, config.band_ceiling)
     sentence = sentence_score(output, level)
-    lexical = lexical_score(output, sheet)
+    lexical = lexical_score(output, source, sheet, config.lexical_target)
     s = (
         config.weight_band * band
         + config.weight_sentence * sentence
@@ -212,6 +236,7 @@ def simplicity(output: str, sheet: FactSheet, level: Level, config: Config) -> d
         "band": band,
         "sentence": sentence,
         "lexical": lexical,
+        "familiar_share": familiar_share(output, sheet),
         "hardened_fkgl": fkgl,
         "in_band": fkgl is not None and level.band_low <= fkgl <= level.band_high,
     }
@@ -257,6 +282,6 @@ def r2(
         value = config.unfaithful_cap * faith.graded
         return Score("R2", value, "unfaithful", components, faith.issues)
 
-    components |= simplicity(output, sheet, target, config)
+    components |= simplicity(source, output, sheet, target, config)
     value = config.faithful_floor + config.simplicity_span * components["simplicity"]
     return Score("R2", value, "faithful", components)

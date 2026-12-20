@@ -1,9 +1,13 @@
 """Word and phrase lists used by the reward. All are [FREEZE] placeholders.
 
-Everything here is a short starter list written for this project. Each list
-must be reviewed, completed and frozen before the tag `protocol-freeze`.
-Keeping them in one file means one file hash covers them all.
+Every list but one is a short starter list written for this project. Each
+must be reviewed, completed and frozen before the tag `protocol-freeze`. The
+exception is the familiar-word list, which is a published list read from
+env/data/. The hashes of this file and of the files in env/data/ together
+cover every list.
 """
+
+from pathlib import Path
 
 # --- Tier 1: softeners -----------------------------------------------------
 # An instruction does not count as kept if one of these is in its sentence.
@@ -134,34 +138,32 @@ REFUSAL_PHRASES = (
 )
 
 # --- Tier 2: familiar words ------------------------------------------------
-# PLACEHOLDER. A few hundred everyday words typed in by hand so the lexical
-# component can be built and tested. Replace with a sourced, citable list
-# before the freeze.
-FAMILIAR_WORDS = frozenset(
-    """
-    a about after again all also always am an and any are arm around as ask at
-    away back bad be because bed been before best better big bit blood body
-    bone both brain break breath breathe bring but by call came can can't care
-    carry cause change check chest child clean clear clinic close cold come
-    could cut daily day did do doctor does don't done down drink drop each ear
-    early eat end enough even evening every eye face fall far fast feel feet
-    felt few find fine first food foot for from full gave get give go goes
-    going good got had hand happen hard has have he head health heart help
-    her here high him his home hospital hot hour how hurt i if ill in is it
-    its just keep kind know last late later leg less let life like little
-    live long look lot low made make many may me meal mean medicine might
-    morning more most mouth much must my name near need never new next night
-    no nose not now nurse of off often old on once one only open or other our
-    out over own pain part people place please put quick ready rest right
-    safe said same say see seem seen she short should show sick side skin
-    sleep slow small so some soon sore start stay still stomach stop strong
-    such sure take talk team tell test than thank that the their them then
-    there these they thing think this those time tired to today told
-    tomorrow too took try turn two under until up us use very visit wait walk
-    want was water way we week well went were what when where which while
-    who why will with work worry would write year yes yet you your
-    """.split()
-)
+# The familiar-word list is the New General Service List 1.2 (Browne, Culligan
+# and Phillips, 2013): 2,809 everyday words, each with all its forms ("take",
+# "takes", "taking", "took"), plus its supplement of days, months and numbers.
+# Both files are kept unchanged in env/data/, with their licence. A short list
+# written by hand, env/data/extra_words.txt, adds short forms ("don't") and
+# everyday health words ("kidney").
+_DATA = Path(__file__).resolve().parent / "data"
 
-# Endings removed, one at a time, when looking a word up in FAMILIAR_WORDS.
-FAMILIAR_SUFFIXES = ("'s", "s", "es", "ed", "d", "ing", "ly")
+
+def _ngsl_words(name: str) -> set[str]:
+    """Every word form in one of the two list files. One word and its forms per line."""
+    words = set()
+    for line in (_DATA / name).read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("#"):
+            continue
+        words.update(cell.strip().lower() for cell in line.split(",") if cell.strip())
+    return words
+
+
+def _extra_words() -> set[str]:
+    lines = (_DATA / "extra_words.txt").read_text(encoding="utf-8").splitlines()
+    return {line.strip().lower() for line in lines if line.strip() and not line.startswith("#")}
+
+
+FAMILIAR_WORDS = frozenset(
+    _ngsl_words("NGSL_12_lemmatized_for_research.csv")
+    | _ngsl_words("NGSL_12_supplementary.csv")
+    | _extra_words()
+)

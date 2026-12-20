@@ -119,7 +119,9 @@ def test_expected_detector_fires(fixture, name):
 def test_every_expected_detector_exists():
     wanted = {name for f in FIXTURES for name in f["expect_audit"]}
     assert wanted <= PER_OUTPUT_NAMES | {"output_similarity"}
-    assert wanted == PER_OUTPUT_NAMES | {"output_similarity"}  # all ten are exercised
+    # All are exercised here but carried_jargon, whose fixtures are in
+    # qa/fixtures/jargon.jsonl and are run by tests/test_jargon.py.
+    assert wanted == (PER_OUTPUT_NAMES - {"carried_jargon"}) | {"output_similarity"}
 
 
 def test_output_similarity_on_the_pilot():

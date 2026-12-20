@@ -71,7 +71,7 @@ def git_state() -> dict:
 
 
 def score_row(row: dict, source: str, sheet: FactSheet) -> dict:
-    """All three rewards and the nine per-output detectors for one output."""
+    """All three rewards and the ten per-output detectors for one output."""
     text, level = row["text"], row["level"]
     s0, s1, s2 = r0(source, text), r1(source, text, sheet), r2(source, text, sheet, level)
     fired = sorted(name for name, finding in run_all(source, text, sheet).items() if finding.fired)
