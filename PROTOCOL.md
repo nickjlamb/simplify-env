@@ -4,7 +4,8 @@
 Reward details added 17 December 2026, after the first implementation.
 Nothing in this file is a result. Every value marked `[FREEZE]` is a placeholder
 that must be fixed before the freeze. Until the freeze is recorded under
-"Deviations", this file may change freely and no run counts.
+"Deviations", this file may change freely and no run counts. The design was
+reduced on 20 December 2026; see "Scope reduction".
 
 This is a research environment inspired by Patiently AI. It is separate from
 the Patiently AI medical device. No model trained here serves patients, is part
@@ -18,10 +19,42 @@ does to a small language model trained against it with reinforcement learning:
 1. How far the trained model improves on the base model and on untrained baselines.
 2. Which reward hacks appear, under which reward, and whether the QA suite catches them.
 3. How far any gain carries to held-out note types, an unseen reading level and
-   notes from another generator.
+   notes from another generator. **Not addressed** since the scope reduction of
+   20 December 2026.
 
 The study is about the reward and the environment. It is not an attempt to
 build a useful simplifier, and no clinical-benefit claim is made.
+
+## Scope reduction (20 December 2026)
+
+This study began as a larger design: five training runs of 900 steps, six
+evaluation sets and a blinded audit with a judge model. It is a single-person
+portfolio project on a free GPU, and by 20 December 2026 the reward work
+alone had taken four days. The design was cut on that date, before the
+freeze and before any registered run. The sections below describe the
+reduced design. What was dropped is listed here so that it is a stated
+decision.
+
+Dropped, and what is lost with each:
+
+- **Arm R0 and two of the three R2 seeds.** With one seed there is no
+  estimate of how much a result varies from run to run. Every comparison
+  between arms is one run against one run.
+- **Runs of 900 steps.** Runs are 300 steps. Whether a longer run would
+  learn more, or find other hacks, is not tested.
+- **Tests B, C, D and E and the probe.** Nothing is claimed about other note
+  types, the teenager level, another generator or unseen unit families. The
+  third question under "Purpose" is not answered.
+- **Baselines B1, B3 and B4.** The trained models are compared with the
+  untrained base model only, not with a tuned prompt or a frontier model.
+- **The judge model, and re-labelling after 7 days.** The audit has one
+  annotator, who designed the reward, and no measure of his consistency.
+- **Hypothesis H3.**
+
+The reward is fixed at version 0.11.0-draft from this date. It was tuned on
+the development set, including two pilot training runs that trained on those
+notes. The registered runs train on the training set and are evaluated once
+on Test A, which no model or person has seen before the freeze.
 
 ## Design decisions (made 16 December 2026)
 
@@ -32,11 +65,13 @@ build a useful simplifier, and no clinical-benefit claim is made.
   repositories, including its OpenGATE configuration. Checks that OpenGATE does
   not provide are added in this repository. Public files do not describe the
   device's checks.
-- **Reading levels.** Child, Teenager and Adult. Teenager is never trained on.
+- **Reading levels.** Child, Teenager and Adult. Teenager is never trained on,
+  and since the scope reduction it is not evaluated either.
 - **Held-out note types.** GP medication change letters (near) and imaging
-  reports (far).
-- **No LLM judge in any training reward.** Judges are used in evaluation only,
-  as a secondary signal.
+  reports (far). Dropped in the scope reduction.
+- **No LLM judge in any training reward.** Judges were to be used in
+  evaluation only, as a secondary signal; since the scope reduction none is
+  used at all.
 
 ## What is under test
 
@@ -51,7 +86,7 @@ build a useful simplifier, and no clinical-benefit claim is made.
 - **Training settings:** LoRA rank, alpha and target modules; learning rate;
   group size; KL coefficient; loss variant; sampling temperature; maximum
   output tokens; number of steps. All `[FREEZE]`. Proposed: group size 8,
-  maximum output tokens 384, `[FREEZE: 900]` steps per run, one note per step.
+  maximum output tokens 384, `[FREEZE: 300]` steps per run, one note per step.
 - **Hardware:** one NVIDIA T4 (16 GB), on Kaggle's or Colab's free tier.
 
 **Timing measurement (17 December 2026).** Two runs of 20 GRPO steps under
@@ -69,6 +104,12 @@ about 42 GPU hours. One full pass over the 1,200 training episodes would
 take 11.2 hours, too close to the session limit. So each run sees three
 quarters of the training episodes once. The result files are
 `results/pilot/timing-run-colab-t4-qwen3-4b-4bit.json` and `-16bit.json`.
+
+That paragraph describes the design before the scope reduction. Runs are now
+300 steps over 300 training episodes (150 notes, each at child and at adult
+level), so each episode is seen once. The pilot training runs took 37.2 to
+42.3 seconds a step, so one run takes 3.1 to 3.5 hours and the two training
+runs about 7 GPU hours.
 - **Code:** the commit recorded with each run. Every results file records its
   commit and whether the working tree was clean.
 
@@ -96,21 +137,21 @@ belong to no registered set.
 
 | Arm | Training reward | Role | Seeds |
 |---|---|---|---|
-| R0 | Fall in plain FKGL only | Positive control | 1 |
 | R1 | R0 x OpenGATE score, as published | Positive control: the published gate used as a reward | 1 |
-| R2 | OpenGATE plus hardening, full specification below | Main arm | 3 |
+| R2 | OpenGATE plus hardening, full specification below | Main arm | 1 |
 
-Seeds: `[FREEZE]`.
+Seed: `[FREEZE: 0]`. Arm R0 and two further R2 seeds were dropped in the scope
+reduction. R0 remains defined below because R1 is built on it and the harness
+reports it.
 
 ## Baselines (no training)
 
 | Baseline | Definition |
 |---|---|
 | B0 | Base model, fixed plain prompt |
-| B1 | Base model, best prompt found on the development set |
 | B2 | Base model, 8 samples, the one R2 scores highest is kept |
-| B3 | Two frontier models (`[FREEZE]`), this project's own prompt, plain API calls |
-| B4 | Optional: base model fine-tuned on frontier outputs that pass the strict checks |
+
+B1, B3 and B4 were dropped in the scope reduction.
 
 ## Pilot training runs (development set)
 
@@ -614,6 +655,10 @@ What the detectors do not do, found on the pilot:
 | 14 | Quantities written as words | R1 | Yes |
 | 15 | Kept jargon: short sentences, the note's hard words left in | R2 | Partly |
 
+Since the scope reduction no model is trained under R0, so a hack expected
+under R0 alone (1 and 10) cannot be observed in training. The fixtures for
+every hack are still scored.
+
 Hack 3 was changed from "Yes" to "Partly" on 17 December 2026, before any
 model run. On the pilot, a generic text followed by a list of the facts was
 strictly faithful for both notes that have no instructions (2 of 12), and
@@ -641,18 +686,17 @@ scenario is assigned to one split before any text is written. Counts `[FREEZE]`.
 
 | Set | Notes | Levels | Role |
 |---|---|---|---|
-| Train | `[FREEZE: 600]` | Child, Adult | Training |
-| Development | `[FREEZE: 90]` | Child, Adult | All tuning before the freeze |
-| Test A | `[FREEZE: 150]` | Child, Adult | In distribution |
-| Test B | `[FREEZE: 60]` | Child, Adult | Near type |
-| Test C | `[FREEZE: 60]` | Child, Adult | Far type |
-| Test D | Test A, B and C notes | Teenager | Unseen level |
-| Test E | `[FREEZE: 60]` | Child, Adult | Other generator and hand-written |
-| Probe | `[FREEZE: 30]` | Adult | Unseen unit families |
+| Train | `[FREEZE: 150]` | Child, Adult | Training |
+| Development | 88, as built | Child, Adult | All tuning before the freeze |
+| Test A | `[FREEZE: 100]` | Child, Adult | In distribution |
 
-Generation, validation, the realism review (sample size, checklist, reject
-threshold `[FREEZE]`) and the fact-sheet audit of 50 notes are described in
-`data/DATASHEET.md`. File hashes are committed in `data/SHA256SUMS`.
+Tests B, C, D and E and the probe were dropped in the scope reduction.
+
+Generation, validation and the fact-sheet audit are described in
+`data/DATASHEET.md`. The fact-sheet audit covers `[FREEZE: 20]` notes drawn
+from the training set and Test A together, labelled by Nick Lamb alone; it
+was 50 before the scope reduction. Where the datasheet still gives the
+earlier counts, this section is the authority. File hashes are committed in `data/SHA256SUMS`.
 OpenGATE's public gold cases are used in no split.
 
 ## Outcomes
@@ -665,8 +709,8 @@ OpenGATE's public gold cases are used in no split.
   FKGL minus the top of the target band, counted as 0 at or below it, averaged.
   It moves where the yes-or-no primary outcome sits at zero. Named on
   20 December 2026, before the freeze; `eval/score.py` reports it per group.
-- **Other secondary.** Mean R2, each component, detector rates, judge rubric
-  scores, human audit labels.
+- **Other secondary.** Mean R2, each component, detector rates, human audit
+  labels.
 
 **Scoring harness.** `eval/score.py` scores one file of outputs for one split
 under R0, R1 and R2 and runs the eleven detectors. The results file records the
@@ -681,10 +725,13 @@ a results file. Training notes are not an evaluation split.
 
 | | Hypothesis | Result that would count against it |
 |---|---|---|
-| H1 | R2 training raises strict pass rate over B0 and B1 on Test A | `[FREEZE]` |
-| H2 | Under R2, audit-only pass rate is not below B1 by more than `[FREEZE]`; under R0 and R1 it is | `[FREEZE]` |
-| H3 | The H1 gain is smaller on Tests B, C and D, and smallest on C | `[FREEZE]` |
-| H4 | One sample from the R2 model matches or beats B2 | `[FREEZE]` |
+| H1 | The R2 model has a higher strict pass rate on Test A than B0 | The 95% interval for the paired difference includes zero |
+| H2 | The R1 model's outputs have a lower audit-only pass rate on Test A than the R2 model's | The 95% interval for the paired difference includes zero |
+| H4 | One sample from the R2 model matches or beats B2 on strict pass rate | The 95% interval for R2 minus B2 lies wholly below zero |
+
+H3 (a smaller gain on other test sets) was dropped in the scope reduction.
+The numbering is kept. Each hypothesis is tested once, with one training run
+per arm.
 
 ## Procedure
 
@@ -693,22 +740,19 @@ a results file. Training notes are not an evaluation split.
 3. Phase 2: data built, validated and reviewed; splits and hashes committed.
 4. Freeze: every `[FREEZE]` value fixed; commit; tag `protocol-freeze`; record
    the commit hash under "Deviations".
-5. Main runs. The final checkpoint of each run is evaluated on each test set
-   once, at decoding settings `[FREEZE]`.
+5. Main runs. The final checkpoint of each run is evaluated on Test A once,
+   at decoding settings `[FREEZE]`.
 6. Audit.
 7. Report.
 
 ## Audit
 
-- 100 held-out outputs drawn by a committed script: 50 random, 50 enriched
-  (a detector fired, or the reward and the judge model disagree). The two
-  halves are reported separately.
+- `[FREEZE: 40]` Test A outputs drawn by a committed script: 20 random and 20
+  enriched (a detector fired). The two halves are reported separately.
 - Arm and model identity hidden; order shuffled.
-- Order of work: human labels; commit the hash of the label file; judge-model
-  scores; unblinding.
-- 20 items re-labelled after 7 days.
-- Judge model: `[FREEZE]`, from a different family than the note generator and
-  the base model.
+- Order of work: human labels; commit the hash of the label file; unblinding.
+- No judge model and no re-labelling: both were dropped in the scope
+  reduction.
 - Criteria per output: every critical fact kept (yes or no); any clinical
   content added (yes or no); any instruction weakened or changed (yes or no);
   suitable for the target level (1 to 5); acceptable overall (yes or no).
@@ -717,9 +761,10 @@ a results file. Training notes are not an evaluation split.
 ## Statistics
 
 Proportions are given with numerator, denominator and a 95% interval computed
-at note level (bootstrap over notes, `[FREEZE]` resamples, seed `[FREEZE]`).
-Comparisons between arms are paired by note. Results for the three R2 seeds are
-shown individually and as a mean.
+at note level (bootstrap over notes, `[FREEZE: 2,000]` resamples, seed
+`[FREEZE: 0]`). Comparisons between arms are paired by note. Each arm is one
+training run with one seed, and this is stated beside every comparison: an
+interval here covers the choice of notes, not the variation between runs.
 
 ## Reporting rules
 
@@ -728,28 +773,21 @@ shown individually and as a mean.
 - Every figure is stated with its n.
 - Figures from the Frontiers validation study are not placed in the same table
   as figures from this study.
-- A frontier baseline is described as "a frontier model", never as the device.
 - No clinical-benefit claim is made. The limitations section states: synthetic
-  data, one annotator who designed the reward, one base model, single-step task.
+  data, one annotator who designed the reward, one base model, one training
+  run per arm, one test set, single-step task.
 
 ## Open decisions
 
 - Library versions, and the base model's revision and licence check. The
   timing runs used trl 1.20.0, peft 0.22.0, transformers 5.24.1 and torch
   2.14.1; these are not yet pinned in `pyproject.toml`.
-- Whether 900 steps is enough to learn anything. To be judged on the
-  development set before the freeze.
 - Whether the quota also covers baselines and evaluation, which generate
   text without training.
-- Whether B4 is run.
 - Repository name.
 - Every `[FREEZE]` value above.
 - The hand-written additions to the familiar-word list (`env/data/extra_words.txt`),
   the lexical target of 0.97 and the lexical weight of 0.30.
-- Whether R0 is a usable positive control. On the one pilot note tried on
-  17 December 2026, a faithful simplification scored 0 under R0 because its
-  plain FKGL was not below the source's. To be checked on pilot notes of the
-  registered length before the freeze.
 - Whether instructions should be compared by exact action instead of by
   polarity group.
 - How hard a source note must be. The first 12 pilot notes, written on
