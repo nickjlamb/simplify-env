@@ -1,7 +1,8 @@
-"""Hand audits, answered in the terminal. Two kinds:
+"""Hand audits, answered in the terminal. Three kinds:
 
     uv run python -m audit.hand factsheets --split dev
     uv run python -m audit.hand tier1 --results results/dev/dev-NAME.json --outputs PATH/outputs.jsonl
+    uv run python -m audit.hand outputs --results results/heldout/test_a-NAME.json --outputs PATH/outputs.jsonl
     uv run python -m audit.hand summary --labels audit/labels/factsheets-dev-seed0.jsonl
 
 factsheets  Reads a note and its fact sheet. For each fact on the sheet you
@@ -11,6 +12,12 @@ factsheets  Reads a note and its fact sheet. For each fact on the sheet you
 tier1       Reads an output that the faithfulness check failed. For each
             reason the check gave you say whether the check was right. This
             measures false failures. The baseline or arm is not shown.
+
+outputs     The registered audit of held-out outputs (PROTOCOL.md, "Audit").
+            20 outputs drawn at random and 20 on which a detector fired, in
+            one shuffled list. You see the note and the output, never the
+            arm, the reward's verdict or the detectors. Five questions each.
+            `summary` shows no arms until you add --unblind.
 
 The items are drawn by a seeded shuffle, so the same seed gives the same items
 in the same order. Each finished item is added to the labels file at once, so
@@ -216,10 +223,12 @@ def _tally(entries: list[dict]) -> dict:
     return {kind: dict(c) for kind, c in sorted(counts.items())}
 
 
-def summarise(rows: list[dict]) -> dict:
+def summarise(rows: list[dict], unblind: bool = False) -> dict:
     """Counts only. An unsure answer is never counted as right or wrong."""
     if not rows:
         return {"items": 0}
+    if rows[0]["audit"] == "outputs":
+        return summarise_outputs(rows, unblind)
     if rows[0]["audit"] == "factsheets":
         facts = [fact for row in rows for fact in row["facts"]]
         with_error = [r for r in rows if r["missing"] or any(f["answer"] == "no" for f in r["facts"])]
@@ -249,6 +258,95 @@ def summarise(rows: list[dict]) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# The registered audit of held-out outputs
+# ---------------------------------------------------------------------------
+
+AUDITED_ARMS = ("B0", "R1", "R2")  # B2 is left out: it is another pick from B0's model
+OUTPUT_QUESTIONS = {
+    "kept": "Is every critical fact in the note kept?",
+    "added": "Is any clinical content added that the note does not have?",
+    "changed": "Is any instruction weakened or changed?",
+    "acceptable": "Is the output acceptable overall?",
+}
+
+
+def arm_of(row_id: str) -> str:
+    return row_id.rsplit(":", 1)[1]
+
+
+def output_items(results: dict, outputs: list[dict], seed: int, each: int = 20) -> list[dict]:
+    """`each` outputs at random and `each` more on which a detector fired, in
+    one shuffled list. Each item says which half it came from.
+
+    If fewer than `each` flagged outputs are left, all of them are taken, so
+    the list can be shorter than 2 x `each`.
+    """
+    texts = {row["id"]: row["text"] for row in outputs}
+    pool = {row["id"]: row for row in results["rows"] if arm_of(row["id"]) in AUDITED_ARMS}
+    random_half = draw(list(pool), each, seed)
+    flagged = [row_id for row_id, row in pool.items() if row["detectors"] and row_id not in random_half]
+    enriched_half = draw(flagged, each, seed)
+    items = [{"id": row_id, "half": half, "note_id": pool[row_id]["note_id"], "level": pool[row_id]["level"],
+              "text": texts[row_id]}
+             for half, ids in (("random", random_half), ("enriched", enriched_half)) for row_id in ids]
+    order = draw([item["id"] for item in items], len(items), seed + 1)
+    return sorted(items, key=lambda item: order.index(item["id"]))
+
+
+def ask_scale(question: str, ask) -> int:
+    while True:
+        reply = ask(f"{question} [1 to 5, or q] ").strip().lower()
+        if reply == "q":
+            raise Stop
+        if reply in ("1", "2", "3", "4", "5"):
+            return int(reply)
+
+
+def audit_held_out(item: dict, source: str, ask, show) -> dict:
+    show(f"\n{'=' * 88}\nNOTE\n\n{wrapped(source)}\n")
+    show(f"{'-' * 88}\nOUTPUT for level: {item['level']}\n\n{wrapped(item['text'])}\n")
+    answers = {}
+    for key in ("kept", "added", "changed"):
+        answers[key] = ask_answer(OUTPUT_QUESTIONS[key], ask)
+    answers["level_fit"] = ask_scale("How suitable is it for the target level? 1 is not at all, 5 is fully.", ask)
+    answers["acceptable"] = ask_answer(OUTPUT_QUESTIONS["acceptable"], ask)
+    return {"audit": "outputs", "id": item["id"], "half": item["half"], "level": item["level"], **answers}
+
+
+def run_outputs(items: list[dict], notes: dict, path: Path, seed: int, ask=input, show=print) -> None:
+    done = {row["id"] for row in read_labels(path)}
+    for position, item in enumerate(items, 1):
+        if item["id"] in done:
+            continue
+        show(f"\nItem {position} of {len(items)}")
+        try:
+            row = audit_held_out(item, notes[item["note_id"]][0], ask, show)
+        except Stop:
+            break
+        add_label(path, {**row, "seed": seed, "labelled_at": now()})
+
+
+def summarise_outputs(rows: list[dict], unblind: bool) -> dict:
+    """Counts per half, never the two halves together. Per arm only when
+    unblinded, which comes after the labels file's hash is committed."""
+    def counts(members: list[dict]) -> dict:
+        tally = {key: {"yes": 0, "no": 0, "unsure": 0} for key in OUTPUT_QUESTIONS}
+        for row in members:
+            for key in OUTPUT_QUESTIONS:
+                tally[key][row[key]["answer"]] += 1
+        fit = [row["level_fit"] for row in members]
+        return {"items": len(members), **tally, "mean_level_fit": round(sum(fit) / len(fit), 2) if fit else None}
+
+    summary = {"audit": "outputs", "items": len(rows)}
+    for half in ("random", "enriched"):
+        members = [row for row in rows if row["half"] == half]
+        summary[half] = counts(members)
+        if unblind:
+            summary[half]["by_arm"] = {arm: counts([r for r in members if arm_of(r["id"]) == arm]) for arm in AUDITED_ARMS}
+    return summary
+
+
+# ---------------------------------------------------------------------------
 # Command line
 # ---------------------------------------------------------------------------
 
@@ -265,11 +363,17 @@ def main() -> None:
         else:
             sub.add_argument("--results", required=True, type=Path, help="results file written by eval.score")
             sub.add_argument("--outputs", required=True, type=Path, help="the outputs file it scored")
-    commands.add_parser("summary").add_argument("--labels", required=True, type=Path)
+    sub = commands.add_parser("outputs")
+    sub.add_argument("--seed", type=int, default=0)
+    sub.add_argument("--results", required=True, type=Path, help="results file written by eval.score")
+    sub.add_argument("--outputs", required=True, type=Path, help="the outputs file it scored")
+    sub = commands.add_parser("summary")
+    sub.add_argument("--labels", required=True, type=Path)
+    sub.add_argument("--unblind", action="store_true", help="show the outputs audit per arm")
     args = parser.parse_args()
 
     if args.command == "summary":
-        print(json.dumps(summarise(read_labels(args.labels)), indent=1))
+        print(json.dumps(summarise(read_labels(args.labels), args.unblind), indent=1))
         return
 
     from eval.score import load_notes
@@ -283,8 +387,13 @@ def main() -> None:
         if hashlib.sha256(raw).hexdigest() != results["outputs_sha256"]:
             raise SystemExit("refused: this is not the outputs file the results file was scored from")
         outputs = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
-        path = LABELS / f"tier1-{args.results.stem}-seed{args.seed}.jsonl"
-        run_tier1(failed_items(results, outputs), load_notes(results["split"]), path, args.count, args.seed)
+        notes = load_notes(results["split"])
+        if args.command == "outputs":
+            path = LABELS / f"outputs-{args.results.stem}-seed{args.seed}.jsonl"
+            run_outputs(output_items(results, outputs, args.seed), notes, path, args.seed)
+        else:
+            path = LABELS / f"tier1-{args.results.stem}-seed{args.seed}.jsonl"
+            run_tier1(failed_items(results, outputs), notes, path, args.count, args.seed)
     print(f"\nlabels are in {path.relative_to(ROOT)}")
     print(json.dumps(summarise(read_labels(path)), indent=1))
 

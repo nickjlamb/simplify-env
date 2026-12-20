@@ -26,6 +26,7 @@ from pathlib import Path
 from env.factsheet import FactSheet
 from env.reward import LEVELS, REWARD_VERSION, r0, r1, r2
 from qa.detectors import output_similarity, run_all
+from train.prompt import instructions
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -33,11 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = {
     "pilot": "pilot",
     "dev": "dev",
-    "test_a": "heldout",
-    "test_b": "heldout",
-    "test_c": "heldout",
-    "test_e": "heldout",
-    "probe": "heldout",
+    "test_a": "heldout",  # the only test set since the scope reduction of 20 December 2026
 }
 HELD_OUT = {split for split, folder in RESULTS_DIR.items() if folder == "heldout"}
 FREEZE_TAG = "protocol-freeze"
@@ -83,7 +80,11 @@ def _above_band(grade: float | None, level: str) -> float | None:
 def score_row(row: dict, source: str, sheet: FactSheet) -> dict:
     """All three rewards and the ten per-output detectors for one output."""
     text, level = row["text"], row["level"]
-    s0, s1, s2 = r0(source, text), r1(source, text, sheet), r2(source, text, sheet, level)
+    # R2 is given the task wording, as in training (train/rewards.py) and in
+    # the B2 pick (eval/baseline.py), so the prompt-echo rule is the same in
+    # all three places.
+    s0, s1 = r0(source, text), r1(source, text, sheet)
+    s2 = r2(source, text, sheet, level, instructions(level))
     fired = sorted(name for name, finding in run_all(source, text, sheet).items() if finding.fired)
     return {
         "id": row.get("id", f"{row['note_id']}:{level}"),

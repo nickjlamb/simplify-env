@@ -2,6 +2,8 @@
 
 from audit.hand import (
     draw,
+    output_items,
+    run_outputs,
     failed_items,
     read_labels,
     run_factsheets,
@@ -127,3 +129,55 @@ def test_unsure_is_neither_right_nor_wrong():
 
 def test_no_labels_yet():
     assert summarise([]) == {"items": 0}
+
+
+def held_out():
+    """30 notes, three audited arms and B2. A detector fired on every R1 row."""
+    rows, outputs = [], []
+    for i in range(30):
+        for arm in ("B0", "B2", "R1", "R2"):
+            row_id = f"pilot-0001:child:{arm}" if i == 0 else f"n{i:02d}:child:{arm}"
+            note_id = row_id.split(":")[0]
+            rows.append({"id": row_id, "note_id": note_id, "level": "child",
+                         "detectors": ["carried_jargon"] if arm == "R1" else []})
+            outputs.append({"id": row_id, "text": f"text of {row_id}"})
+    return {"rows": rows}, outputs
+
+
+def test_output_items_are_half_random_and_half_flagged():
+    results, outputs = held_out()
+    items = output_items(results, outputs, seed=0)
+    assert items == output_items(results, outputs, seed=0)
+    assert len(items) == 40 and len({item["id"] for item in items}) == 40
+    assert [item["half"] for item in items].count("random") == 20
+    assert not any(item["id"].endswith(":B2") for item in items)
+    assert all(item["id"].endswith(":R1") for item in items if item["half"] == "enriched")
+    # The two halves are mixed, and an item carries no arm of its own.
+    assert len({item["half"] for item in items[:10]}) == 2
+    assert set(items[0]) == {"id", "half", "note_id", "level", "text"}
+
+
+def test_too_few_flagged_outputs_gives_a_shorter_list():
+    results, outputs = held_out()
+    for row in results["rows"][8:]:
+        row["detectors"] = []
+    items = output_items(results, outputs, seed=0)
+    assert 20 <= len(items) <= 22
+
+
+def test_outputs_audit_hides_the_arm_and_summarises_by_half(tmp_path):
+    path = tmp_path / "labels.jsonl"
+    item = {"id": "pilot-0001:child:R2", "half": "random", "note_id": "pilot-0001", "level": "child", "text": "An output."}
+    shown = []
+    replies = ["y", "n", "wrong dose", "n", "", "4", "y"]  # a note is asked for after each n
+    run_outputs([item], NOTES, path, 0, ask=script(*replies), show=shown.append)
+    assert "R2" not in "".join(shown) and "An output." in "".join(shown)
+    (row,) = read_labels(path)
+    assert row["kept"]["answer"] == "yes" and row["added"] == {"answer": "no", "note": "wrong dose"}
+    assert row["level_fit"] == 4 and row["half"] == "random"
+    blind = summarise([row])
+    assert blind["random"]["items"] == 1 and blind["enriched"]["items"] == 0
+    assert "by_arm" not in blind["random"]
+    assert summarise([row], unblind=True)["random"]["by_arm"]["R2"]["mean_level_fit"] == 4.0
+    # A finished item is never asked again.
+    run_outputs([item], NOTES, path, 0, ask=script(), show=quiet)

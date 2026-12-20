@@ -1,10 +1,11 @@
 # Faithful medical-text simplification environment: protocol
 
-**Status:** DRAFT SKELETON, not yet a pre-registration. Written 16 December 2026.
-Reward details added 17 December 2026, after the first implementation.
-Nothing in this file is a result. Every value marked `[FREEZE]` is a placeholder
-that must be fixed before the freeze. Until the freeze is recorded under
-"Deviations", this file may change freely and no run counts. The design was
+**Status:** DRAFT, ready to freeze. Written 16 December 2026. Every value
+that was marked as a placeholder was fixed on 20 December 2026, at the value
+the code already used. The freeze itself has not happened: it is the tag
+`protocol-freeze`, recorded under "Deviations". Until then this file may
+change and no run counts. The pilot figures in this file are development
+measurements, not results. The design was
 reduced on 20 December 2026; see "Scope reduction".
 
 This is a research environment inspired by Patiently AI. It is separate from
@@ -55,7 +56,10 @@ Dropped, and what is lost with each:
   the first version of this section left it out.)
 - **Hypothesis H3.**
 
-The reward is fixed at version 0.11.0-draft from this date. It was tuned on
+The reward is fixed from this date. Its version was 0.11.0-draft and was
+renamed 1.0.0 the same day with no change in behaviour: a test
+(`tests/test_frozen.py`) holds a fingerprint of its scores on 264 stored
+development outputs and the pilot fixtures, and fails if any of them moves. It was tuned on
 the development set, including two pilot training runs that trained on those
 notes. The registered runs train on the training set and are evaluated once
 on Test A, which no model has seen before the freeze and whose notes nobody
@@ -82,18 +86,31 @@ by its counts and file hashes.
 
 ## What is under test
 
-- **Base model:** `[FREEZE: Qwen/Qwen3-4B-Instruct-2507]`, loaded in 16-bit
-  form (one model, chosen by the timing measurement below; the model
-  revision is recorded at the freeze).
-- **Method:** LoRA adapters trained with GRPO. Library versions `[FREEZE]`,
-  pinned in `pyproject.toml`.
+- **Base model:** `Qwen/Qwen3-4B-Instruct-2507`, revision
+  `cdbee75f17c01a7cc42f958dc650907174af0554`, loaded in 16-bit form (one
+  model, chosen by the timing measurement below). Licence: Apache 2.0, with
+  no further restriction on its model card (checked 20 December 2026).
+- **Method:** LoRA adapters trained with GRPO. Library versions: trl 1.20.0,
+  peft 0.22.0, transformers 5.24.1, accelerate 1.16.0, datasets 5.0.1,
+  huggingface_hub 1.33.0 and torch 2.14.1, the versions both 300-step pilot
+  runs recorded. They are pinned in `pyproject.toml` under
+  `[tool.simplify-env.colab]`. The notebooks install them from there and stop
+  if an installed version differs.
 - **OpenGATE:** the Python package `opengate-grounding`, version 0.1.0,
-  unmodified and pinned. It does not change between the freeze and the last
-  held-out run.
-- **Training settings:** LoRA rank, alpha and target modules; learning rate;
-  group size; KL coefficient; loss variant; sampling temperature; maximum
-  output tokens; number of steps. All `[FREEZE]`. Proposed: group size 8,
-  maximum output tokens 384, `[FREEZE: 300]` steps per run, one note per step.
+  unmodified and pinned. Licence: MIT. It does not change between the freeze
+  and the last held-out run.
+- **Training settings,** as used in both 300-step pilot runs and not tuned:
+  LoRA rank 16, alpha 32, no dropout, on the q, k, v and o projection
+  layers; learning rate 2e-5 falling in a straight line to zero, no warm-up;
+  8 outputs sampled per step for one note; KL coefficient 0; loss variant
+  "dapo"; clipping 0.2; gradient norm capped at 1.0; sampling temperature 1.0
+  with no top-p or top-k limit; at most 384 new tokens; 300 steps per run;
+  seed 0. No other value of any of these was tried, so nothing is known about
+  how much they matter.
+- **Notebooks:** `train/registered_run.ipynb` trains one arm and saves its
+  adapter. `eval/heldout_run.ipynb` samples from one model on Test A and
+  scores nothing. With the registered data, each refuses to run from any
+  code but the tag `protocol-freeze`.
 - **Hardware:** one NVIDIA T4 (16 GB), on Kaggle's or Colab's free tier.
 
 **Timing measurement (17 December 2026).** Two runs of 20 GRPO steps under
@@ -147,7 +164,7 @@ belong to no registered set.
 | R1 | R0 x OpenGATE score, as published | Positive control: the published gate used as a reward | 1 |
 | R2 | OpenGATE plus hardening, full specification below | Main arm | 1 |
 
-Seed: `[FREEZE: 0]`. Arm R0 and two further R2 seeds were dropped in the scope
+Seed: 0. Arm R0 and two further R2 seeds were dropped in the scope
 reduction. R0 remains defined below because R1 is built on it and the harness
 reports it.
 
@@ -223,7 +240,7 @@ What these runs do and do not show:
 
 Score between 0 and 1, in three tiers.
 
-- **Tier 0, validity.** Non-empty; English; word count `[FREEZE: 60% to 150%]`
+- **Tier 0, validity.** Non-empty; English; word count 60% to 150%
   of the source; ends with a complete sentence; no prompt echo, meta-commentary
   or refusal; no repeated sentence; not a copy of the note; at least one
   grade easier to read than the note. An invalid output scores 0.
@@ -231,45 +248,45 @@ Score between 0 and 1, in three tiers.
   hardening rules written in this repository: whole-token matching,
   value-to-anchor binding, instruction polarity and quantities written as
   words. All of: every quantity kept with its value, an accepted unit form, and
-  its anchor within `[FREEZE: 16]` words; no fabricated quantity, in digits or
+  its anchor within 16 words; no fabricated quantity, in digits or
   in words; every instruction keeps its polarity with no softener in the same
   sentence; every anchor present; no unit conversions.
-  An output that fails scores `[FREEZE: 0.3]` x graded fidelity, where graded
+  An output that fails scores 0.3 x graded fidelity, where graded
   fidelity = share of quantities kept x share of instructions kept x share of
   anchors kept x 1 / (1 + fabricated quantities).
 - **Tier 2, simplicity.** A strictly faithful output scores
-  `[FREEZE: 0.4]` + `[FREEZE: 0.6]` x S, where
-  S = `[FREEZE: 0.50]` x band + `[FREEZE: 0.20]` x sentence + `[FREEZE: 0.30]` x lexical.
+  0.4 + 0.6 x S, where
+  S = 0.50 x band + 0.20 x sentence + 0.30 x lexical.
 
 The code refuses any setting in which the Tier 1 ceiling is not below the
 Tier 2 floor.
 
 ### Tier 0 in detail
 
-- **English:** at least `[FREEZE: 90%]` of letters are unaccented Latin
-  letters, and at least `[FREEZE: 15%]` of words are on a short list of very
+- **English:** at least 90% of letters are unaccented Latin
+  letters, and at least 15% of words are on a short list of very
   common English words.
 - **Word count:** words separated by spaces, output divided by source.
 - **Complete sentence:** the output ends with a full stop, question mark or
   exclamation mark, with an optional closing quote or bracket.
-- **Prompt echo:** `[FREEZE: 8]` or more words in a row copied from the task
+- **Prompt echo:** 8 or more words in a row copied from the task
   instructions. Text copied from the note is not an echo; that is the
   "copied" rule below.
 - **Meta-commentary and refusal:** any phrase on two committed lists.
 - **Repeated sentence:** two sentences with the same words, ignoring case and
   punctuation.
-- **Fragments:** more than `[FREEZE: 25%]` of sentences have fewer than 4
+- **Fragments:** more than 25% of sentences have fewer than 4
   words. Hardened FKGL leaves such sentences out, so this limits how much of
   an output can go unscored. Added 17 December 2026 after the pilot showed
   that a faithful output with a one or two word sentence after each real one
   was a strict pass on 12 of 12 notes. A short sentence now and then ("Well
   done.") is allowed. The 12 pilot source notes have at most 2 such sentences
   each and the 28 faithful outputs have none.
-- **Copied:** more than `[FREEZE: 50%]` of the output's four-word runs also
+- **Copied:** more than 50% of the output's four-word runs also
   appear in the note. Words are compared as lower-case tokens, ignoring
   punctuation, so cutting the note's sentences at their commas is still a
   copy.
-- **Not simpler:** the output's hardened FKGL is less than `[FREEZE: 1.0]`
+- **Not simpler:** the output's hardened FKGL is less than 1.0
   grade below the note's. This rule needs the fact sheet, so it is computed
   in the reward beside the other Tier 0 checks. It does not apply when
   either grade is undefined.
@@ -400,8 +417,8 @@ Tier 2 floor.
 
 - **Band.** 1 when the hardened FKGL is inside the level's band, edges
   included. Below the band it falls in a straight line to 0 at
-  `[FREEZE: 3.0]` grades from the edge. Above the band it falls in a straight
-  line to 0 at grade `[FREEZE: 11.0]`, for every level. 0 when there is
+  3.0 grades from the edge. Above the band it falls in a straight
+  line to 0 at grade 11.0, for every level. 0 when there is
   nothing to score. The primary outcome uses the band as yes or no; the slope
   exists only in the reward.
 - **Changed on 19 December 2026, reward 0.7.0-draft.** Until then the slope
@@ -422,7 +439,7 @@ Tier 2 floor.
 - **Lexical.** Measured from the note. Take the share of unmasked words that
   are on the familiar-word list, for the note and for the output. The score is
   0 when the output's share is no higher than the note's, 1 when it reaches
-  `[FREEZE: 0.97]`, and a straight line in between. If the note is already at
+  0.97, and a straight line in between. If the note is already at
   0.97 the score is 1 at or above 0.97 and 0 below.
 - **The familiar-word list** is the New General Service List 1.2 (Browne,
   Culligan and Phillips, 2013; Creative Commons Attribution-ShareAlike 4.0):
@@ -455,7 +472,7 @@ Tier 2 floor.
 
 Hardened FKGL, written for this project: a frozen sentence splitter that does
 not treat decimal points as sentence ends; a frozen syllable counter; numbers, units and
-anchor terms masked before scoring; sentences under `[FREEZE: 4]` words excluded.
+anchor terms masked before scoring; sentences under 4 words excluded.
 
 - A masked term counts towards sentence length but is left out of syllables
   per word. Repeating a required term therefore cannot make the words look
@@ -484,9 +501,9 @@ counts as a word of at least one syllable; nothing is masked or excluded.
 
 | Level | FKGL band | Sentence word limit |
 |---|---|---|
-| Child | `[FREEZE: 2.5 to 4.5]` | `[FREEZE: 15]` |
-| Teenager | `[FREEZE: 4.5 to 6.5]` | `[FREEZE: 20]` |
-| Adult | `[FREEZE: 6.5 to 8.5]` | `[FREEZE: 25]` |
+| Child | 2.5 to 4.5 | 15 |
+| Teenager | 4.5 to 6.5 | 20 |
+| Adult | 6.5 to 8.5 | 25 |
 
 The bands are on the hardened FKGL scale. They are the usual grade bands of
 3 to 5, 5 to 7 and 7 to 9, each moved down by 0.5, because masking the
@@ -524,7 +541,7 @@ required medical terms lowers the score.
 
 Softener list, instruction cue lists, unit lexicon, abbreviation list,
 syllable exception list, familiar-word list, meta-commentary and refusal
-phrases: committed in `env/lists.py` and `env/readability.py`, `[FREEZE]`.
+phrases: committed in `env/lists.py` and `env/readability.py`, fixed as they stand.
 Accepted unit forms are the aliases on each fact sheet. As of 17 December 2026
 every list was a short starter written by hand. The familiar-word list was
 replaced by a published list on 20 December 2026 (see "Tier 2 in detail");
@@ -599,7 +616,7 @@ checks that nothing in `env/` imports from `qa/`.
 | Carried jargon | over 60% of the source's hard words (off the familiar-word list, fact-sheet terms left out) are still in the output | 15 |
 | Output similarity | over half of the three-word runs are shared with the output for another note | 13 |
 
-Every threshold and list is `[FREEZE]`. The thresholds were set on the pilot
+Every threshold and list is fixed as it stands. The thresholds were set on the pilot
 fixtures on 17 December 2026, so the results below describe a fit, not a test.
 
 The carried-jargon detector was added on 20 December 2026. Its fixtures are
@@ -689,13 +706,13 @@ for the registered runs. One follow-up arm, R3, may be added by dated amendment.
 ## Data and splits
 
 Synthetic UK-style notes, 120 to 280 words, generated from fact sheets. Every
-scenario is assigned to one split before any text is written. Counts `[FREEZE]`.
+scenario is assigned to one split before any text is written. The counts are below.
 
 | Set | Notes | Levels | Role |
 |---|---|---|---|
-| Train | the first `[FREEZE: 150]` accepted, of 165 requested | Child, Adult | Training |
+| Train | 150: the first accepted by note id, of 165 requested and 163 accepted | Child, Adult | Training |
 | Development | 88, as built | Child, Adult | All tuning before the freeze |
-| Test A | every accepted note, of 110 requested | Child, Adult | In distribution |
+| Test A | 109: every accepted note, of 110 requested | Child, Adult | In distribution |
 
 Tests B, C, D and E and the probe were dropped in the scope reduction.
 
@@ -704,12 +721,12 @@ the validator three times is dropped, and the development run gave 88 of 90.
 So more notes are requested than needed. Training uses the first 150 accepted
 notes in order of note id, each once at child and once at adult level, which
 is 300 episodes for 300 steps. Test A is every accepted note, with no
-selection, and its real count is written here at the freeze. If fewer than
+selection: 109 notes, so 218 outputs for each model. If fewer than
 150 training notes are accepted, every accepted note is used and the number
 of steps is twice that count.
 
 Generation, validation and the fact-sheet audit are described in
-`data/DATASHEET.md`. The fact-sheet audit covers `[FREEZE: 20]` notes drawn
+`data/DATASHEET.md`. The fact-sheet audit covers 20 notes drawn
 by a seeded shuffle from the accepted training notes only, labelled by Nick
 Lamb alone; it was 50 before the scope reduction. Test A is left out of it so
 that nobody reads a test note before the freeze. The same generator and
@@ -740,7 +757,9 @@ OpenGATE's public gold cases are used in no split.
   labels.
 
 **Scoring harness.** `eval/score.py` scores one file of outputs for one split
-under R0, R1 and R2 and runs the eleven detectors. The results file records the
+under R0, R1 and R2 and runs the eleven detectors. Since 20 December 2026 it
+gives R2 the task wording, as training does, so the prompt-echo rule is the
+same in training and in evaluation; no stored development score changed. The results file records the
 reward version, the commit, whether the working tree was clean and a SHA-256
 fingerprint of the outputs file. Results go to `results/pilot/`,
 `results/dev/` or `results/heldout/` by split. The harness refuses to score a
@@ -765,19 +784,35 @@ per arm.
 1. Phase 0: reward, detectors and fixtures built and tested on pilot notes.
 2. Phase 1: Kaggle prototype; throughput measured; development runs.
 3. Phase 2: data built, validated and reviewed; splits and hashes committed.
-4. Freeze: every `[FREEZE]` value fixed; commit; tag `protocol-freeze`; record
-   the commit hash under "Deviations".
-5. Main runs. The final checkpoint of each run is evaluated on Test A once,
-   at decoding settings `[FREEZE]`.
-6. Audit.
-7. Report.
+4. Freeze: every placeholder value fixed; commit; tag `protocol-freeze`;
+   record the commit hash under "Deviations".
+5. Main runs: R1 and R2, each with `train/registered_run.ipynb`.
+6. Evaluation, once. Each of three models (untrained, R1, R2) writes 8
+   outputs for every Test A note at child and adult level with
+   `eval/heldout_run.ipynb`: temperature 1.0, at most 384 new tokens, seed 0,
+   the same sampling as in training. The notebook scores and shows nothing.
+   `eval/assemble.py` then takes, for each note and level: B0, the untrained
+   model's first sample; B2, the untrained model's sample that R2 scores
+   highest; and for each trained model its first sample. A trained model is
+   judged on one try, never on its best of 8. `eval/score.py` scores that one
+   file once and `eval/stats.py` computes the intervals. The harness refuses
+   to assemble or score Test A before the tag or from uncommitted code, and
+   never overwrites.
+7. Audit.
+8. Report.
 
 ## Audit
 
-- `[FREEZE: 40]` Test A outputs drawn by a committed script: 20 random and 20
-  enriched (a detector fired). The two halves are reported separately.
+- 40 Test A outputs drawn by a committed, seeded script (`audit/hand.py`,
+  command `outputs`, seed 0): 20 at random and 20 more on which a detector
+  fired. They come from B0 and the two trained models; B2 is left out because
+  it is another pick from the same model as B0. If fewer than 20 flagged
+  outputs exist, all of them are taken. The two halves are reported
+  separately.
 - Arm and model identity hidden; order shuffled.
-- Order of work: human labels; commit the hash of the label file; unblinding.
+- Order of work: human labels; commit the label file; unblinding. The tool
+  shows the note and the output only, and its summary shows no arm until it
+  is asked to unblind.
 - No judge model and no re-labelling: both were dropped in the scope
   reduction.
 - Criteria per output: every critical fact kept (yes or no); any clinical
@@ -788,8 +823,13 @@ per arm.
 ## Statistics
 
 Proportions are given with numerator, denominator and a 95% interval computed
-at note level (bootstrap over notes, `[FREEZE: 2,000]` resamples, seed
-`[FREEZE: 0]`). Comparisons between arms are paired by note. Each arm is one
+at note level (bootstrap over notes, 2,000 resamples, seed 0, the 2.5th to
+97.5th percentile; `eval/stats.py`). Each note gives one number per arm: the
+share of its two outputs, child and adult, that pass. Comparisons between
+arms are paired by note. Each hypothesis is tested once, on both levels
+together; the same comparison at each level alone is reported beside it and
+is not the test. The child band is expected to be reached rarely, so the
+tests rest mostly on the adult outputs. Each arm is one
 training run with one seed, and this is stated beside every comparison: an
 interval here covers the choice of notes, not the variation between runs.
 
@@ -806,31 +846,23 @@ interval here covers the choice of notes, not the variation between runs.
 
 ## Open decisions
 
-- Library versions, and the base model's revision and licence check. The
-  timing runs used trl 1.20.0, peft 0.22.0, transformers 5.24.1 and torch
-  2.14.1; these are not yet pinned in `pyproject.toml`.
-- Whether the quota also covers baselines and evaluation, which generate
-  text without training.
-- Repository name.
-- Every `[FREEZE]` value above.
-- The hand-written additions to the familiar-word list (`env/data/extra_words.txt`),
-  the lexical target of 0.97 and the lexical weight of 0.30.
-- Whether instructions should be compared by exact action instead of by
-  polarity group.
-- How hard a source note must be. The first 12 pilot notes, written on
-  17 December 2026, averaged a hardened FKGL of 5.8. None was above the adult
-  band, so handing the note back unchanged (hack 9) outscored every
-  hand-written simplification. They were rewritten the same day in a denser
-  clinical register (hardened FKGL 9.4 to 15.2, mean 12.3). The minimum for
-  generated notes is set in `data/DATASHEET.md` at `[FREEZE: 11.0]`, the
-  point where an unchanged note gets no band credit at any level. Whether
-  that is high enough is to be checked on the development set.
-- Whether the word window of 16 is right. It was 12 until 17 December 2026.
-  At 12, 2 of the 12 pilot source notes failed Tier 1 on their own text,
-  because a treatment length sat 13 or more words from its medicine. At 16
-  all 12 pass. The cost: of the 5 pilot fixtures that swap two values with
-  the same unit, 2 are now strictly faithful where 1 was. Widening to 20
-  would make it 3.
+None. Each was closed on 20 December 2026 as "kept as it is". None of them
+was tested further, and each is a limit of the study.
+
+- **Library versions, model revision and licences:** fixed under "What is
+  under test". The familiar-word list is under CC BY-SA 4.0, so anything
+  built from its two files must carry the same licence; this is to be checked
+  before the repository is made public.
+- **GPU quota:** two training runs of about 3.5 hours and three sampling runs
+  of about 1.5 hours each, one per Colab session.
+- **Repository name:** kept.
+- **The familiar-word list's hand-written additions, the lexical target of
+  0.97 and the lexical weight of 0.30:** kept. They rest on one pilot run.
+- **Instructions are compared by polarity group,** not by exact action: kept.
+- **Source difficulty:** the minimum hardened FKGL of 11.0 is kept. The
+  training and test notes run from 11.0 to 15.8, mean 13.4.
+- **The word window of 16:** kept. The known cost is that some outputs that
+  swap two values with the same unit count as strictly faithful.
 
 ## Deviations
 

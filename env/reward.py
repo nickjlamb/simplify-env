@@ -32,7 +32,9 @@ from env.lists import FAMILIAR_WORDS
 from env.readability import hardened_fkgl, plain_fkgl, split_sentences, unmasked_words
 from env.validity import check_validity, length_ratio
 
-REWARD_VERSION = "0.11.0-draft"
+# 1.0.0 is 0.11.0-draft under its frozen name: the number changed and nothing
+# else. tests/test_frozen.py fails if any stored score moves.
+REWARD_VERSION = "1.0.0"
 
 
 @dataclass(frozen=True)

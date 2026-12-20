@@ -3,8 +3,9 @@
 Status: **draft, written 17 December 2026.** Brought into line with the
 protocol's scope reduction on 20 December 2026: three sets (Train,
 Development, Test A) in place of eight. The development set has been
-generated; Train and Test A have not. Everything marked `[FREEZE]` is a proposal to be fixed before the protocol
-freeze. `PROTOCOL.md` is the authority; if the two disagree, the protocol wins.
+generated, and so have Train (163 notes) and Test A (109 notes). Every value
+that was marked as a placeholder was fixed on 20 December 2026 at the value
+the code already used. `PROTOCOL.md` is the authority; if the two disagree, the protocol wins.
 
 ## What the data are
 
@@ -44,14 +45,14 @@ can still write them, but no set in the study uses them.
    30 at a time, and each request lists the scenarios already taken.
 2. **Split.** Every scenario is assigned to one split before any note text is
    written. Two scenarios with the same condition and the same main medicine
-   go to the same split `[FREEZE]`, so a test note is not a near copy of a
+   go to the same split, so a test note is not a near copy of a
    training note.
 3. **Fact sheet.** Written from the scenario, in the format defined in
    `env/factsheet.py`.
 4. **Note.** Written by the generator model from the fact sheet and the
    scenario.
 5. **Validation.** The note and its fact sheet go through the automatic
-   validator below. A rejected note is regenerated up to `[FREEZE: 3]` times,
+   validator below. A rejected note is regenerated up to 3 times,
    then its scenario is dropped. The number rejected, and why, is reported.
 
 **Counts.** Because scenarios and notes can be dropped, a run gives fewer
@@ -68,17 +69,17 @@ notes with `uv run python -m data.validate`.
 | Rule | Value | Why |
 |---|---|---|
 | Length | 120 to 280 words | Set in the protocol |
-| Source difficulty | hardened FKGL from `[FREEZE: 11.0]` to `[FREEZE: 16.0]` | See below |
-| Anchors | `[FREEZE: 3 to 6]` | Pilot range was 3 to 5; raised on 18 December 2026 to make room for the main diagnosis and every medicine |
-| Quantities | `[FREEZE: 1 to 3]` | Pilot range |
-| Instructions | `[FREEZE: 0 to 3]` | Pilot range |
+| Source difficulty | hardened FKGL from 11.0 to 16.0 | See below |
+| Anchors | 3 to 6 | Pilot range was 3 to 5; raised on 18 December 2026 to make room for the main diagnosis and every medicine |
+| Quantities | 1 to 3 | Pilot range |
+| Instructions | 0 to 3 | Pilot range |
 | Every anchor, quantity and instruction on the sheet is found in the note | all | A fact the note does not state cannot be kept |
 | The note passes Tier 1 of R2 against its own text | strict | Otherwise a perfect copy of the facts could still fail |
 | The note is valid under Tier 0, apart from length | all | No fragments, refusals or repeats in the source |
 | Values | digits, one number and one unit each | The fact sheet cannot express ranges or bare counts |
 | No number and unit pair in the note beyond the fact sheet, apart from lengths of time ("review in 6 weeks") | none | A stray dose would be an unlisted critical fact |
 | No identifiers | none found by pattern | See "What the data are" |
-| Not a near copy of another note | shared three-word runs under `[FREEZE: 0.5]` | Avoids duplicates across splits |
+| Not a near copy of another note | shared three-word runs under 0.5 | Avoids duplicates across splits |
 
 **Source difficulty.** The first pilot notes averaged a hardened FKGL of 5.8.
 None was above the adult band, so returning the note unchanged outscored every
@@ -160,11 +161,11 @@ checked by hand in the fact-sheet audit; the validator cannot check it.
 
 **Instruction-free notes.** Some lab letters carry no instructions. On such notes a generic text with the facts listed at the end is
 strictly faithful (hack 3, "Partly" in the protocol). The share of notes with
-no instructions is capped at `[FREEZE: 25%]` in Train and reported per set.
+no instructions is capped at 25% in Train and reported per set.
 
 ## Units
 
-Unit families used in Train, Development and Test A `[FREEZE]`:
+Unit families used in Train, Development and Test A:
 
 - mass: mg, g, micrograms
 - time: days, weeks
@@ -184,7 +185,7 @@ Every unit in a fact sheet lists its accepted spellings as aliases.
 
 ## The generator
 
-- **Model:** `[FREEZE: claude-opus-5-5]`, from Anthropic. A different model
+- **Model:** claude-opus-5-5, from Anthropic. A different model
   family from the base model that is trained (Qwen).
 - **Script:** `data/generate.py`. The prompt text, its version, the effort
   setting and the seed are committed with it. Each run writes
@@ -200,7 +201,7 @@ Every unit in a fact sheet lists its accepted spellings as aliases.
 
 ## Review by a person
 
-- **Fact-sheet audit.** `[FREEZE: 20]` accepted training notes, drawn by a
+- **Fact-sheet audit.** 20 accepted training notes, drawn by a
   seeded shuffle, are checked by hand with `audit/hand.py`: every critical
   fact in the note is on the sheet, and nothing on the sheet is wrong. The
   error rate is reported. It was 50 notes before the scope reduction.
