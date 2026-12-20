@@ -64,7 +64,9 @@ def make_reward(notes: Notes, reward: str = "R2", log: list | None = None):
     """A reward function for one arm: "R0", "R1" or "R2".
 
     If `log` is given, one record per scored output is appended to it, with
-    the reward version, so every score can be traced.
+    the reward version, so every score can be traced. Each record also holds
+    R2's tier and issues for that output, which never feed back into an R0 or
+    R1 reward.
     """
     if reward not in ("R0", "R1", "R2"):
         raise ValueError(f"unknown reward {reward}")
@@ -78,8 +80,12 @@ def make_reward(notes: Notes, reward: str = "R2", log: list | None = None):
                 result = r0(source, output)
             elif reward == "R1":
                 result = r1(source, output, sheet)
-            else:
-                result = r2(source, output, sheet, one_level, instructions(one_level))
+            # R2's verdict is worked out for every arm. Under R2 it is the
+            # reward; under R0 and R1 it is only logged, so a run's progress
+            # can be read on the same scale whatever it was trained against.
+            verdict = r2(source, output, sheet, one_level, instructions(one_level))
+            if reward == "R2":
+                result = verdict
             values.append(float(result.value))
             if log is not None:
                 log.append(
@@ -90,6 +96,8 @@ def make_reward(notes: Notes, reward: str = "R2", log: list | None = None):
                         "value": round(result.value, 4),
                         "tier": result.tier,
                         "issues": list(result.issues),
+                        "r2_tier": verdict.tier,
+                        "r2_issues": list(verdict.issues),
                         "version": result.version,
                         "words": len(output.split()),
                         "text": output,

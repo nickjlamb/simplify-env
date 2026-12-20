@@ -63,8 +63,10 @@ def blocks(records: list[dict], notes: Notes, size: int) -> list[dict]:
     out = []
     for index, members in sorted(by_block.items()):
         measured = [measure(m, notes) for m in members]
-        tiers = Counter(m["tier"] for m in members)
-        issues = Counter(issue for m in members for issue in m["issues"])
+        # R2's verdict, whatever the arm. Logs made before 21 December 2026
+        # have only the arm's own tier, which for R2 is the same thing.
+        tiers = Counter(m.get("r2_tier", m["tier"]) for m in members)
+        issues = Counter(issue for m in members for issue in m.get("r2_issues", m["issues"]))
         drops = [m["grade_drop"] for m in measured if m["grade_drop"] is not None]
         out.append(
             {
