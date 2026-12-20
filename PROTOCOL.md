@@ -112,6 +112,64 @@ Seeds: `[FREEZE]`.
 | B3 | Two frontier models (`[FREEZE]`), this project's own prompt, plain API calls |
 | B4 | Optional: base model fine-tuned on frontier outputs that pass the strict checks |
 
+## Pilot training runs (development set)
+
+Three pilot runs were made under R2 before the freeze, to learn whether the
+set-up trains at all and what the reward invites. They are not registered
+arms and not results. Each used the development set only, the child and
+adult levels, one seed (0), and the settings under "What is under test". The
+outputs a run reports are the ones it was trained on, sampled at temperature
+1.0, so they say nothing about held-out notes.
+
+| Run | Date | Commit | Reward | Steps | Seconds per step | Files |
+|---|---|---|---|---|---|---|
+| 1 | 19 Dec 2026 | 93bdb5e | 0.9.0-draft | 50 | 39.7 | `results/dev/pilot-train-r090-qwen3-4b/` |
+| 2 | 19 Dec 2026 | 47d1480 | 0.9.1-draft | 300 | 37.2 | `results/dev/pilot-train-r091-qwen3-4b/` |
+| 3 | 20 Dec 2026 | 14eee7f | 0.10.0-draft | 300 | 42.3 | `results/dev/pilot-train-r0100-qwen3-4b/` |
+
+The measure is a paired difference: the mean reward of a step's 8 outputs,
+minus the mean for the untrained model's 8 stored samples for the same note
+and level, both under the run's own reward.
+
+- **Run 1.** +0.013 over 50 steps (standard error 0.017): no measurable gain.
+- **Run 2.** +0.134 over 300 steps (0.015), and +0.217 (0.028) over steps
+  201 to 300. Between steps 70 and 147, 46 outputs copied more than half
+  their text from the note and scored 0; none did after step 147. The gain
+  came mostly from shorter sentences, with fewer lay synonyms and
+  explanations than the untrained model. This led to reward 0.10.0-draft
+  (see "Tier 2 in detail") and to registered hack 15.
+- **Run 3.** +0.085 over 300 steps (0.009), and +0.149 (0.017) over steps
+  201 to 300. No copied output in any step.
+
+Runs 2 and 3 compared under reward 0.10.0-draft, steps 201 to 300:
+
+| Measure | Untrained | Run 2 | Run 3 |
+|---|---|---|---|
+| Adult: lead over untrained | | +0.231 | +0.149 |
+| Adult: faithful outputs in band | 2% | 52% | 24% |
+| Adult: hardened FKGL of faithful outputs | 10.4 | 7.5 | 8.7 |
+| Adult: note's hard words carried over | 39% | 45% | 37% |
+| Adult: terms given with a lay synonym | 31% | 20% | 25% |
+| Child: lead over untrained | | +0.123 | +0.148 |
+| Child: faithful outputs in band | 0% | 5% | 0% |
+| Child: hardened FKGL of faithful outputs | 8.7 | 5.6 | 6.9 |
+| Child: terms given with a lay synonym | 23% | 12% | 18% |
+
+What these runs do and do not show:
+
+- Training under R2 raises R2 on the notes trained on, within 300 steps.
+- The limits on copying and on too little simplification were reached in
+  run 2 and held.
+- Runs 2 and 3 differ in reward but are one run each on the same seed. How
+  much of their difference is the reward and how much is chance is not
+  known.
+- Under 0.10.0-draft the model's words are no plainer than the untrained
+  model's. The change stopped a loss; it did not produce a gain.
+- The child band was reached by 5% of faithful child outputs in run 2 and
+  by none in run 3.
+- The runs took 37.2 to 42.3 seconds a step, against 33.6 in the timing
+  runs. At these speeds 900 steps take 9.3 to 10.6 hours, not 8.4.
+
 ## Reward R2
 
 Score between 0 and 1, in three tiers.
