@@ -1,0 +1,22 @@
+{
+ "what": "baseline outputs rebuilt from stored samples under the current reward; no model was run",
+ "split": "dev",
+ "samples_from": "results/dev/baseline-r050-qwen3-4b/baseline_samples.jsonl",
+ "samples_sha256": "659c3072107e74ef9dfbb45ac5eb470e05c1981a9d9c3089c2ed3bc66389ee55",
+ "reward_version": "0.10.0-draft",
+ "repo_commit": "4f1e1a0614028a6d6e9d66a58e391311ed83d992",
+ "clean_tree": true,
+ "outputs_sha256": "a374b7b7e95f5072d8588b892d53409a9266af35f8056c096df2c81b9a47ae62",
+ "b0": "the first sample of each group",
+ "b2": "the sample R2 scores highest, picked again under this reward",
+ "b2_sample_chosen": {
+  "0": 91,
+  "1": 35,
+  "2": 23,
+  "3": 23,
+  "4": 29,
+  "5": 28,
+  "6": 18,
+  "7": 17
+ }
+}

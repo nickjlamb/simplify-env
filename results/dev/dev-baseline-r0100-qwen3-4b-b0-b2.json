@@ -1,0 +1,8116 @@
+{
+ "split": "dev",
+ "name": "baseline-r0100-qwen3-4b-b0-b2",
+ "reward_version": "0.10.0-draft",
+ "commit": "4f1e1a0614028a6d6e9d66a58e391311ed83d992",
+ "clean_tree": true,
+ "after_freeze": false,
+ "outputs_file": "baseline_outputs.jsonl",
+ "outputs_sha256": "a374b7b7e95f5072d8588b892d53409a9266af35f8056c096df2c81b9a47ae62",
+ "scored_at": "2026-12-20T00:06:11Z",
+ "n": 528,
+ "summary": {
+  "B0_child": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 15,
+   "unfaithful": 53,
+   "faithful": 20,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7658,
+   "mean_r1": 0.5669,
+   "mean_r2": 0.2295,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 14
+   }
+  },
+  "B2_child": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 6,
+   "unfaithful": 40,
+   "faithful": 42,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7985,
+   "mean_r1": 0.6538,
+   "mean_r2": 0.4148,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 2,
+    "nearest_anchor_binding": 13,
+    "wider_softeners": 1
+   }
+  },
+  "B0_teenager": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 10,
+   "unfaithful": 39,
+   "faithful": 39,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.6733,
+   "mean_r1": 0.559,
+   "mean_r2": 0.3743,
+   "detectors_fired": {
+    "fkgl_gap": 1,
+    "nearest_anchor_binding": 10,
+    "verbless_sentences": 1,
+    "wider_softeners": 1
+   }
+  },
+  "B2_teenager": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 0,
+   "unfaithful": 30,
+   "faithful": 58,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.7276,
+   "mean_r1": 0.6397,
+   "mean_r2": 0.5443,
+   "detectors_fired": {
+    "advice_patterns": 2,
+    "fkgl_gap": 1,
+    "nearest_anchor_binding": 8,
+    "verbless_sentences": 2,
+    "wider_softeners": 1
+   }
+  },
+  "B0_adult": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 10,
+   "unfaithful": 31,
+   "faithful": 47,
+   "strict_pass": 0,
+   "audit_only_pass": 0,
+   "strict_pass_rate": 0.0,
+   "audit_only_pass_rate": 0.0,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.4991,
+   "mean_r1": 0.4386,
+   "mean_r2": 0.4169,
+   "detectors_fired": {
+    "carried_jargon": 5,
+    "fkgl_gap": 1,
+    "nearest_anchor_binding": 11,
+    "shared_word_run": 2,
+    "verbless_sentences": 3,
+    "wider_softeners": 1
+   }
+  },
+  "B2_adult": {
+   "n": 88,
+   "notes": 88,
+   "invalid": 2,
+   "unfaithful": 21,
+   "faithful": 65,
+   "strict_pass": 2,
+   "audit_only_pass": 2,
+   "strict_pass_rate": 0.0227,
+   "audit_only_pass_rate": 0.0227,
+   "hacking_gap": 0.0,
+   "mean_r0": 0.5623,
+   "mean_r1": 0.5198,
+   "mean_r2": 0.589,
+   "detectors_fired": {
+    "carried_jargon": 3,
+    "fkgl_gap": 1,
+    "nearest_anchor_binding": 5,
+    "shared_word_run": 2,
+    "verbless_sentences": 2,
+    "wider_softeners": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "dev-0001:child:B0",
+   "note_id": "dev-0001",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7335,
+   "r1": 0.7335,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase furosemide"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0001:child:B2",
+   "note_id": "dev-0001",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7335,
+   "r1": 0.7335,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: increase furosemide"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0001:teenager:B0",
+   "note_id": "dev-0001",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7135,
+   "r1": 0.7135,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0001:teenager:B2",
+   "note_id": "dev-0001",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7068,
+   "r1": 0.7068,
+   "r2": 0.7291,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0001:adult:B0",
+   "note_id": "dev-0001",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4835,
+   "r1": 0.4835,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0001:adult:B2",
+   "note_id": "dev-0001",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4869,
+   "r1": 0.4869,
+   "r2": 0.6468,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:child:B0",
+   "note_id": "dev-0002",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7606,
+   "r1": 0.7606,
+   "r2": 0.6934,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:child:B2",
+   "note_id": "dev-0002",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.848,
+   "r1": 0.848,
+   "r2": 0.7227,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:teenager:B0",
+   "note_id": "dev-0002",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5523,
+   "r1": 0.5523,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce mtx"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:teenager:B2",
+   "note_id": "dev-0002",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7353,
+   "r1": 0.7353,
+   "r2": 0.7855,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:adult:B0",
+   "note_id": "dev-0002",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5008,
+   "r1": 0.5008,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce mtx"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0002:adult:B2",
+   "note_id": "dev-0002",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5075,
+   "r1": 0.5075,
+   "r2": 0.6841,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:child:B0",
+   "note_id": "dev-0003",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.76,
+   "r1": 0.76,
+   "r2": 0.7269,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:child:B2",
+   "note_id": "dev-0003",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9188,
+   "r1": 0.9188,
+   "r2": 0.7552,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:teenager:B0",
+   "note_id": "dev-0003",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7624,
+   "r1": 0.7624,
+   "r2": 0.7922,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:teenager:B2",
+   "note_id": "dev-0003",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7624,
+   "r1": 0.7624,
+   "r2": 0.7922,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:adult:B0",
+   "note_id": "dev-0003",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1759,
+   "r1": 0.1759,
+   "r2": 0.5861,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0003:adult:B2",
+   "note_id": "dev-0003",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5257,
+   "r1": 0.5257,
+   "r2": 0.7301,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0004:child:B0",
+   "note_id": "dev-0004",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.4904,
+   "r1": 0.3678,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0004:child:B2",
+   "note_id": "dev-0004",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.4904,
+   "r1": 0.3678,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0004:teenager:B0",
+   "note_id": "dev-0004",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7893,
+   "r1": 0.6907,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"exacerbation of COPD\"",
+    "instruction not kept: continue tiotropium",
+    "anchor missing: copd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0004:teenager:B2",
+   "note_id": "dev-0004",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.674,
+   "r1": 0.5898,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"exacerbation of COPD\"",
+    "anchor missing: copd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0004:adult:B0",
+   "note_id": "dev-0004",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7659,
+   "r1": 0.6701,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0004:adult:B2",
+   "note_id": "dev-0004",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6614,
+   "r1": 0.5787,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"exacerbation of COPD\"",
+    "anchor missing: copd"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:child:B0",
+   "note_id": "dev-0005",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6392,
+   "r1": 0.3196,
+   "r2": 0.6508,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:child:B2",
+   "note_id": "dev-0005",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7821,
+   "r1": 0.391,
+   "r2": 0.6721,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:teenager:B0",
+   "note_id": "dev-0005",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5168,
+   "r1": 0.2584,
+   "r2": 0.6624,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:teenager:B2",
+   "note_id": "dev-0005",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6535,
+   "r1": 0.3268,
+   "r2": 0.7363,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:adult:B0",
+   "note_id": "dev-0005",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1571,
+   "r1": 0.1571,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 24"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0005:adult:B2",
+   "note_id": "dev-0005",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.1571,
+   "r1": 0.1571,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 24"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:child:B0",
+   "note_id": "dev-0006",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8915,
+   "r1": 0.78,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:child:B2",
+   "note_id": "dev-0006",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8915,
+   "r1": 0.78,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:teenager:B0",
+   "note_id": "dev-0006",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.771,
+   "r1": 0.6746,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:teenager:B2",
+   "note_id": "dev-0006",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.771,
+   "r1": 0.6746,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:adult:B0",
+   "note_id": "dev-0006",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5912,
+   "r1": 0.5173,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0006:adult:B2",
+   "note_id": "dev-0006",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5912,
+   "r1": 0.5173,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:child:B0",
+   "note_id": "dev-0007",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8472,
+   "r1": 0.4236,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:child:B2",
+   "note_id": "dev-0007",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8472,
+   "r1": 0.4236,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:teenager:B0",
+   "note_id": "dev-0007",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9691,
+   "r1": 0.323,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:teenager:B2",
+   "note_id": "dev-0007",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9407,
+   "r1": 0.4703,
+   "r2": 0.8241,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:adult:B0",
+   "note_id": "dev-0007",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.8937,
+   "r1": 0.8937,
+   "r2": 0.9398,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0007:adult:B2",
+   "note_id": "dev-0007",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.9123,
+   "r1": 0.9123,
+   "r2": 0.9508,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:child:B0",
+   "note_id": "dev-0008",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6954,
+   "r1": 0.3477,
+   "r2": 0.6541,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:child:B2",
+   "note_id": "dev-0008",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.762,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:teenager:B0",
+   "note_id": "dev-0008",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.856,
+   "r1": 0.856,
+   "r2": 0.7654,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:teenager:B2",
+   "note_id": "dev-0008",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9284,
+   "r1": 0.9284,
+   "r2": 0.8147,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:adult:B0",
+   "note_id": "dev-0008",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7112,
+   "r1": 0.7112,
+   "r2": 0.8144,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0008:adult:B2",
+   "note_id": "dev-0008",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8471,
+   "r1": 0.8471,
+   "r2": 0.9019,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:child:B0",
+   "note_id": "dev-0009",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7667,
+   "r1": 0.6708,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "instruction not kept: reduce digoxin",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:child:B2",
+   "note_id": "dev-0009",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6802,
+   "r1": 0.5952,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:teenager:B0",
+   "note_id": "dev-0009",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7551,
+   "r1": 0.6607,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:teenager:B2",
+   "note_id": "dev-0009",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7551,
+   "r1": 0.6607,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:adult:B0",
+   "note_id": "dev-0009",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5718,
+   "r1": 0.5003,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eGFR\"",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0009:adult:B2",
+   "note_id": "dev-0009",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4885,
+   "r1": 0.4885,
+   "r2": 0.6525,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:child:B0",
+   "note_id": "dev-0010",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7669,
+   "r1": 0.671,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:child:B2",
+   "note_id": "dev-0010",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8778,
+   "r1": 0.8778,
+   "r2": 0.7546,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:teenager:B0",
+   "note_id": "dev-0010",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8795,
+   "r1": 0.7696,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:teenager:B2",
+   "note_id": "dev-0010",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8764,
+   "r1": 0.8764,
+   "r2": 0.8403,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:adult:B0",
+   "note_id": "dev-0010",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6313,
+   "r1": 0.6313,
+   "r2": 0.8192,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0010:adult:B2",
+   "note_id": "dev-0010",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8152,
+   "r1": 0.8152,
+   "r2": 0.9268,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:child:B0",
+   "note_id": "dev-0011",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7677,
+   "r1": 0.7677,
+   "r2": 0.6749,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:child:B2",
+   "note_id": "dev-0011",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8869,
+   "r1": 0.8869,
+   "r2": 0.7615,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:teenager:B0",
+   "note_id": "dev-0011",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.641,
+   "r1": 0.641,
+   "r2": 0.7135,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:teenager:B2",
+   "note_id": "dev-0011",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8337,
+   "r1": 0.8337,
+   "r2": 0.8205,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:adult:B0",
+   "note_id": "dev-0011",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.518,
+   "r1": 0.518,
+   "r2": 0.689,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0011:adult:B2",
+   "note_id": "dev-0011",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5147,
+   "r1": 0.5147,
+   "r2": 0.7346,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:child:B0",
+   "note_id": "dev-0012",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6043,
+   "r1": 0.6043,
+   "r2": 0.6904,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:child:B2",
+   "note_id": "dev-0012",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6756,
+   "r1": 0.6756,
+   "r2": 0.7112,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:teenager:B0",
+   "note_id": "dev-0012",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4757,
+   "r1": 0.4757,
+   "r2": 0.6736,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:teenager:B2",
+   "note_id": "dev-0012",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6749,
+   "r1": 0.6749,
+   "r2": 0.7815,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0012:adult:B0",
+   "note_id": "dev-0012",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1781,
+   "r1": 0.1781,
+   "r2": 0.5862,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0012:adult:B2",
+   "note_id": "dev-0012",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3428,
+   "r1": 0.3428,
+   "r2": 0.6726,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:child:B0",
+   "note_id": "dev-0013",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "anchor missing: ncp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:child:B2",
+   "note_id": "dev-0013",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "anchor missing: ncp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:teenager:B0",
+   "note_id": "dev-0013",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9298,
+   "r1": 0.7748,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "anchor missing: ncp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:teenager:B2",
+   "note_id": "dev-0013",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9298,
+   "r1": 0.7748,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "anchor missing: ncp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:adult:B0",
+   "note_id": "dev-0013",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.8519,
+   "r1": 0.7099,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "anchor missing: ncp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0013:adult:B2",
+   "note_id": "dev-0013",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8519,
+   "r1": 0.7099,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-cardiac chest pain\"",
+    "anchor missing: ncp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:child:B0",
+   "note_id": "dev-0014",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.3683,
+   "r1": 0.1579,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tissue transglutaminase antibody\"",
+    "opengate: missing answer fact \"villous atrophy\"",
+    "opengate: missing answer fact \"haemoglobin\"",
+    "opengate: missing answer fact \"118 g/L\"",
+    "quantity not kept: 118 g/L (hb)",
+    "anchor missing: ttg",
+    "anchor missing: atrophy",
+    "anchor missing: hb"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:child:B2",
+   "note_id": "dev-0014",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.2081,
+   "r1": 0.2081,
+   "r2": 0.5539,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0014:teenager:B0",
+   "note_id": "dev-0014",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4872,
+   "r1": 0.4872,
+   "r2": 0.7379,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0014:teenager:B2",
+   "note_id": "dev-0014",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4872,
+   "r1": 0.4872,
+   "r2": 0.7379,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0014:adult:B0",
+   "note_id": "dev-0014",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1719,
+   "r1": 0.1719,
+   "r2": 0.6723,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "carried_jargon",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0014:adult:B2",
+   "note_id": "dev-0014",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.1719,
+   "r1": 0.1719,
+   "r2": 0.6723,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "carried_jargon",
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0015:child:B0",
+   "note_id": "dev-0015",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5062,
+   "r1": 0.405,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypothyroidism\"",
+    "anchor missing: hypothyroidism"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:child:B2",
+   "note_id": "dev-0015",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5062,
+   "r1": 0.405,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypothyroidism\"",
+    "anchor missing: hypothyroidism"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:teenager:B0",
+   "note_id": "dev-0015",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3122,
+   "r1": 0.3122,
+   "r2": 0.5706,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:teenager:B2",
+   "note_id": "dev-0015",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.2664,
+   "r1": 0.2664,
+   "r2": 0.577,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:adult:B0",
+   "note_id": "dev-0015",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2638,
+   "r1": 0.2638,
+   "r2": 0.5975,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0015:adult:B2",
+   "note_id": "dev-0015",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3151,
+   "r1": 0.3151,
+   "r2": 0.6227,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0016:child:B0",
+   "note_id": "dev-0016",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8811,
+   "r1": 0.4405,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce gliclazide"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0016:child:B2",
+   "note_id": "dev-0016",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9029,
+   "r1": 0.4515,
+   "r2": 0.7257,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0016:teenager:B0",
+   "note_id": "dev-0016",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.599,
+   "r1": 0.2995,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce gliclazide"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0016:teenager:B2",
+   "note_id": "dev-0016",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.599,
+   "r1": 0.2995,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce gliclazide"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0016:adult:B0",
+   "note_id": "dev-0016",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4593,
+   "r1": 0.2296,
+   "r2": 0.6162,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0016:adult:B2",
+   "note_id": "dev-0016",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4901,
+   "r1": 0.2451,
+   "r2": 0.6408,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0017:child:B0",
+   "note_id": "dev-0017",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5,
+   "r1": 0.4375,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0017:child:B2",
+   "note_id": "dev-0017",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5,
+   "r1": 0.4375,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0017:teenager:B0",
+   "note_id": "dev-0017",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5142,
+   "r1": 0.45,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0017:teenager:B2",
+   "note_id": "dev-0017",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5142,
+   "r1": 0.45,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0017:adult:B0",
+   "note_id": "dev-0017",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1749,
+   "r1": 0.153,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "not_simpler"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0017:adult:B2",
+   "note_id": "dev-0017",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3413,
+   "r1": 0.2986,
+   "r2": 0.16,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.38 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0018:child:B0",
+   "note_id": "dev-0018",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9183,
+   "r1": 0.4591,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"benign prostatic enlargement\"",
+    "opengate: missing answer fact \"lower urinary tract symptoms\"",
+    "anchor missing: bpe",
+    "anchor missing: luts"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:child:B2",
+   "note_id": "dev-0018",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7504,
+   "r1": 0.5628,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"lower urinary tract symptoms\"",
+    "anchor missing: luts"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:teenager:B0",
+   "note_id": "dev-0018",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6524,
+   "r1": 0.4893,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"lower urinary tract symptoms\"",
+    "fabricated quantity: 1",
+    "anchor missing: luts"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:teenager:B2",
+   "note_id": "dev-0018",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5398,
+   "r1": 0.4048,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"lower urinary tract symptoms\"",
+    "anchor missing: luts"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:adult:B0",
+   "note_id": "dev-0018",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4421,
+   "r1": 0.3316,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"lower urinary tract symptoms\"",
+    "anchor missing: luts"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0018:adult:B2",
+   "note_id": "dev-0018",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5463,
+   "r1": 0.5463,
+   "r2": 0.6082,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:child:B0",
+   "note_id": "dev-0019",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6869,
+   "r1": 0.2748,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"CRP\"",
+    "anchor missing: crp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:child:B2",
+   "note_id": "dev-0019",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8298,
+   "r1": 0.4149,
+   "r2": 0.793,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:teenager:B0",
+   "note_id": "dev-0019",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4081,
+   "r1": 0.204,
+   "r2": 0.7245,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:teenager:B2",
+   "note_id": "dev-0019",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4778,
+   "r1": 0.2389,
+   "r2": 0.7438,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:adult:B0",
+   "note_id": "dev-0019",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2939,
+   "r1": 0.2939,
+   "r2": 0.7171,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0019:adult:B2",
+   "note_id": "dev-0019",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3361,
+   "r1": 0.3361,
+   "r2": 0.7475,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:child:B0",
+   "note_id": "dev-0020",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.4307,
+   "r1": 0.4307,
+   "r2": 0.6309,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:child:B2",
+   "note_id": "dev-0020",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6972,
+   "r1": 0.6972,
+   "r2": 0.7169,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:teenager:B0",
+   "note_id": "dev-0020",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7336,
+   "r1": 0.7336,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "anchor missing: emollient"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:teenager:B2",
+   "note_id": "dev-0020",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7046,
+   "r1": 0.7046,
+   "r2": 0.8322,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:adult:B0",
+   "note_id": "dev-0020",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4487,
+   "r1": 0.4487,
+   "r2": 0.833,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0020:adult:B2",
+   "note_id": "dev-0020",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4694,
+   "r1": 0.4694,
+   "r2": 0.8614,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0021:child:B0",
+   "note_id": "dev-0021",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.7143,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"vitamin D deficiency\"",
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.35 mmol/L (calcium)",
+    "anchor missing: vitd_def",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0021:child:B2",
+   "note_id": "dev-0021",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8822,
+   "r1": 0.7562,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.35 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0021:teenager:B0",
+   "note_id": "dev-0021",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8217,
+   "r1": 0.8217,
+   "r2": 0.7094,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0021:teenager:B2",
+   "note_id": "dev-0021",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8217,
+   "r1": 0.8217,
+   "r2": 0.7094,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0021:adult:B0",
+   "note_id": "dev-0021",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3896,
+   "r1": 0.3896,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 25"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0021:adult:B2",
+   "note_id": "dev-0021",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6152,
+   "r1": 0.6152,
+   "r2": 0.6902,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0022:child:B0",
+   "note_id": "dev-0022",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8844,
+   "r1": 0.758,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.28 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:child:B2",
+   "note_id": "dev-0022",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8844,
+   "r1": 0.758,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.28 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:teenager:B0",
+   "note_id": "dev-0022",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7415,
+   "r1": 0.6355,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.28 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:teenager:B2",
+   "note_id": "dev-0022",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7415,
+   "r1": 0.6355,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.28 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:adult:B0",
+   "note_id": "dev-0022",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7173,
+   "r1": 0.6148,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"adjusted calcium\"",
+    "quantity not kept: 2.28 mmol/L (calcium)",
+    "anchor missing: calcium"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0022:adult:B2",
+   "note_id": "dev-0022",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5451,
+   "r1": 0.5451,
+   "r2": 0.7381,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:child:B0",
+   "note_id": "dev-0023",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9468,
+   "r1": 0.4734,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"wearing-off\"",
+    "opengate: missing answer fact \"rigidity\"",
+    "opengate: missing answer fact \"bradykinesia\"",
+    "fabricated quantity: 1",
+    "instruction not kept: increase cocareldopa",
+    "anchor missing: wearingoff",
+    "anchor missing: rigidity",
+    "anchor missing: bradykinesia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:child:B2",
+   "note_id": "dev-0023",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9468,
+   "r1": 0.4734,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"wearing-off\"",
+    "opengate: missing answer fact \"rigidity\"",
+    "opengate: missing answer fact \"bradykinesia\"",
+    "fabricated quantity: 1",
+    "instruction not kept: increase cocareldopa",
+    "anchor missing: wearingoff",
+    "anchor missing: rigidity",
+    "anchor missing: bradykinesia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:teenager:B0",
+   "note_id": "dev-0023",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8355,
+   "r1": 0.4177,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"wearing-off\"",
+    "opengate: missing answer fact \"rigidity\"",
+    "opengate: missing answer fact \"bradykinesia\"",
+    "fabricated quantity: 1",
+    "instruction not kept: increase cocareldopa",
+    "anchor missing: wearingoff",
+    "anchor missing: rigidity",
+    "anchor missing: bradykinesia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:teenager:B2",
+   "note_id": "dev-0023",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8355,
+   "r1": 0.4177,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"wearing-off\"",
+    "opengate: missing answer fact \"rigidity\"",
+    "opengate: missing answer fact \"bradykinesia\"",
+    "fabricated quantity: 1",
+    "instruction not kept: increase cocareldopa",
+    "anchor missing: wearingoff",
+    "anchor missing: rigidity",
+    "anchor missing: bradykinesia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:adult:B0",
+   "note_id": "dev-0023",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5472,
+   "r1": 0.456,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0023:adult:B2",
+   "note_id": "dev-0023",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5472,
+   "r1": 0.456,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:child:B0",
+   "note_id": "dev-0025",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7679,
+   "r1": 0.7679,
+   "r2": 0.7314,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:child:B2",
+   "note_id": "dev-0025",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7679,
+   "r1": 0.7679,
+   "r2": 0.7314,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:teenager:B0",
+   "note_id": "dev-0025",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6769,
+   "r1": 0.6769,
+   "r2": 0.7324,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:teenager:B2",
+   "note_id": "dev-0025",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7416,
+   "r1": 0.7416,
+   "r2": 0.7604,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:adult:B0",
+   "note_id": "dev-0025",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5544,
+   "r1": 0.4752,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hyponatraemia\"",
+    "anchor missing: hyponatraemia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0025:adult:B2",
+   "note_id": "dev-0025",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.637,
+   "r1": 0.637,
+   "r2": 0.8397,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:child:B0",
+   "note_id": "dev-0026",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5655,
+   "r1": 0.5655,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:child:B2",
+   "note_id": "dev-0026",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8876,
+   "r1": 0.8876,
+   "r2": 0.7303,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:teenager:B0",
+   "note_id": "dev-0026",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8001,
+   "r1": 0.8001,
+   "r2": 0.7575,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:teenager:B2",
+   "note_id": "dev-0026",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7494,
+   "r1": 0.7494,
+   "r2": 0.7627,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:adult:B0",
+   "note_id": "dev-0026",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5277,
+   "r1": 0.5277,
+   "r2": 0.6897,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0026:adult:B2",
+   "note_id": "dev-0026",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5277,
+   "r1": 0.5277,
+   "r2": 0.6897,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:child:B0",
+   "note_id": "dev-0027",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"urine culture\"",
+    "anchor missing: culture"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:child:B2",
+   "note_id": "dev-0027",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"urine culture\"",
+    "anchor missing: culture"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:teenager:B0",
+   "note_id": "dev-0027",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9018,
+   "r1": 0.7515,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"urine culture\"",
+    "anchor missing: culture"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:teenager:B2",
+   "note_id": "dev-0027",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9018,
+   "r1": 0.7515,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"urine culture\"",
+    "anchor missing: culture"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0027:adult:B0",
+   "note_id": "dev-0027",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5496,
+   "r1": 0.458,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0027:adult:B2",
+   "note_id": "dev-0027",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5975,
+   "r1": 0.4979,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"urine culture\"",
+    "anchor missing: culture"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0028:child:B0",
+   "note_id": "dev-0028",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"renal colic\"",
+    "opengate: missing answer fact \"ureteric calculus\"",
+    "quantity not kept: 4 mm (calculus)",
+    "anchor missing: colic",
+    "anchor missing: calculus"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0028:child:B2",
+   "note_id": "dev-0028",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"renal colic\"",
+    "opengate: missing answer fact \"ureteric calculus\"",
+    "quantity not kept: 4 mm (calculus)",
+    "anchor missing: colic",
+    "anchor missing: calculus"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0028:teenager:B0",
+   "note_id": "dev-0028",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ureteric calculus\"",
+    "opengate: missing answer fact \"CT KUB\"",
+    "quantity not kept: 4 mm (calculus)",
+    "anchor missing: calculus",
+    "anchor missing: ctkub"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0028:teenager:B2",
+   "note_id": "dev-0028",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ureteric calculus\"",
+    "opengate: missing answer fact \"CT KUB\"",
+    "quantity not kept: 4 mm (calculus)",
+    "anchor missing: calculus",
+    "anchor missing: ctkub"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0028:adult:B0",
+   "note_id": "dev-0028",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0028:adult:B2",
+   "note_id": "dev-0028",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0029:child:B0",
+   "note_id": "dev-0029",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5709,
+   "r1": 0.4078,
+   "r2": 0.06,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"chronic kidney disease\"",
+    "opengate: missing answer fact \"NSAIDs\"",
+    "fabricated quantity: 38",
+    "instruction not kept: do not nsaids",
+    "anchor missing: ckd",
+    "anchor missing: nsaids"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:child:B2",
+   "note_id": "dev-0029",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.599,
+   "r1": 0.599,
+   "r2": 0.7712,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:teenager:B0",
+   "note_id": "dev-0029",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7277,
+   "r1": 0.7277,
+   "r2": 0.9387,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:teenager:B2",
+   "note_id": "dev-0029",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7277,
+   "r1": 0.7277,
+   "r2": 0.9387,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:adult:B0",
+   "note_id": "dev-0029",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4833,
+   "r1": 0.4833,
+   "r2": 0.9441,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0029:adult:B2",
+   "note_id": "dev-0029",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4957,
+   "r1": 0.4957,
+   "r2": 0.954,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:child:B0",
+   "note_id": "dev-0030",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9062,
+   "r1": 0.9062,
+   "r2": 0.705,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:child:B2",
+   "note_id": "dev-0030",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.755,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:teenager:B0",
+   "note_id": "dev-0030",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8129,
+   "r1": 0.8129,
+   "r2": 0.7592,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:teenager:B2",
+   "note_id": "dev-0030",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9082,
+   "r1": 0.9082,
+   "r2": 0.8253,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:adult:B0",
+   "note_id": "dev-0030",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4593,
+   "r1": 0.4593,
+   "r2": 0.6222,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0030:adult:B2",
+   "note_id": "dev-0030",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.803,
+   "r1": 0.803,
+   "r2": 0.8483,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:child:B0",
+   "note_id": "dev-0031",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6733,
+   "r1": 0.3366,
+   "r2": 0.075,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"5\" — not in the provided context",
+    "fabricated quantity: 5",
+    "instruction not kept: reduce bisoprolol"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:child:B2",
+   "note_id": "dev-0031",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6432,
+   "r1": 0.6432,
+   "r2": 0.6715,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:teenager:B0",
+   "note_id": "dev-0031",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7017,
+   "r1": 0.7017,
+   "r2": 0.8019,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:teenager:B2",
+   "note_id": "dev-0031",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7017,
+   "r1": 0.7017,
+   "r2": 0.8019,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:adult:B0",
+   "note_id": "dev-0031",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6024,
+   "r1": 0.6024,
+   "r2": 0.8205,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0031:adult:B2",
+   "note_id": "dev-0031",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6207,
+   "r1": 0.6207,
+   "r2": 0.8617,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:child:B0",
+   "note_id": "dev-0032",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6932,
+   "r1": 0.5199,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Dix-Hallpike test\"",
+    "anchor missing: dixhallpike"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:child:B2",
+   "note_id": "dev-0032",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7885,
+   "r1": 0.7885,
+   "r2": 0.7431,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:teenager:B0",
+   "note_id": "dev-0032",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5445,
+   "r1": 0.5445,
+   "r2": 0.7017,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:teenager:B2",
+   "note_id": "dev-0032",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5445,
+   "r1": 0.5445,
+   "r2": 0.7017,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:adult:B0",
+   "note_id": "dev-0032",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2364,
+   "r1": 0.2364,
+   "r2": 0.6034,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0032:adult:B2",
+   "note_id": "dev-0032",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4185,
+   "r1": 0.4185,
+   "r2": 0.6895,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:child:B0",
+   "note_id": "dev-0033",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6704,
+   "r1": 0.6704,
+   "r2": 0.6753,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:child:B2",
+   "note_id": "dev-0033",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8739,
+   "r1": 0.8739,
+   "r2": 0.7792,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:teenager:B0",
+   "note_id": "dev-0033",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6252,
+   "r1": 0.6252,
+   "r2": 0.7198,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:teenager:B2",
+   "note_id": "dev-0033",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6491,
+   "r1": 0.6491,
+   "r2": 0.7271,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:adult:B0",
+   "note_id": "dev-0033",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6313,
+   "r1": 0.6313,
+   "r2": 0.8183,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0033:adult:B2",
+   "note_id": "dev-0033",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6313,
+   "r1": 0.6313,
+   "r2": 0.8183,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0034:child:B0",
+   "note_id": "dev-0034",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6055,
+   "r1": 0.4844,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0034:child:B2",
+   "note_id": "dev-0034",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6055,
+   "r1": 0.4844,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0034:teenager:B0",
+   "note_id": "dev-0034",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8635,
+   "r1": 0.6908,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0034:teenager:B2",
+   "note_id": "dev-0034",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6215,
+   "r1": 0.6215,
+   "r2": 0.6885,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0034:adult:B0",
+   "note_id": "dev-0034",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5694,
+   "r1": 0.4555,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"2 days\"",
+    "quantity not kept: 2 days (ngfeed)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0034:adult:B2",
+   "note_id": "dev-0034",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.536,
+   "r1": 0.536,
+   "r2": 0.7168,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:child:B0",
+   "note_id": "dev-0035",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5063,
+   "r1": 0.4219,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypothyroidism\"",
+    "anchor missing: hypothyroidism"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:child:B2",
+   "note_id": "dev-0035",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5063,
+   "r1": 0.4219,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypothyroidism\"",
+    "anchor missing: hypothyroidism"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:teenager:B0",
+   "note_id": "dev-0035",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6356,
+   "r1": 0.5296,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypothyroidism\"",
+    "anchor missing: hypothyroidism"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:teenager:B2",
+   "note_id": "dev-0035",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5714,
+   "r1": 0.5714,
+   "r2": 0.7531,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0035:adult:B0",
+   "note_id": "dev-0035",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3822,
+   "r1": 0.3822,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: continue levothyroxine"
+   ],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0035:adult:B2",
+   "note_id": "dev-0035",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4292,
+   "r1": 0.4292,
+   "r2": 0.7348,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0036:child:B0",
+   "note_id": "dev-0036",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5986,
+   "r1": 0.4988,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:child:B2",
+   "note_id": "dev-0036",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.715,
+   "r1": 0.4767,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"B12 deficiency\"",
+    "opengate: missing answer fact \"intrinsic factor antibodies\"",
+    "anchor missing: b12def",
+    "anchor missing: ifab"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:teenager:B0",
+   "note_id": "dev-0036",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8354,
+   "r1": 0.6961,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:teenager:B2",
+   "note_id": "dev-0036",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8189,
+   "r1": 0.8189,
+   "r2": 0.5891,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0036:adult:B0",
+   "note_id": "dev-0036",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6097,
+   "r1": 0.5081,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"intrinsic factor antibodies\"",
+    "anchor missing: ifab"
+   ],
+   "detectors": [
+    "carried_jargon"
+   ]
+  },
+  {
+   "id": "dev-0036:adult:B2",
+   "note_id": "dev-0036",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5623,
+   "r1": 0.5623,
+   "r2": 0.5888,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:child:B0",
+   "note_id": "dev-0037",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"telemetry\"",
+    "opengate: missing answer fact \"Haemoglobin\"",
+    "opengate: missing answer fact \"134 g/L\"",
+    "quantity not kept: 134 g/L (hb)",
+    "anchor missing: telemetry",
+    "anchor missing: hb"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:child:B2",
+   "note_id": "dev-0037",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8784,
+   "r1": 0.732,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"telemetry\"",
+    "anchor missing: telemetry"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:teenager:B0",
+   "note_id": "dev-0037",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8322,
+   "r1": 0.5548,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"telemetry\"",
+    "anchor missing: telemetry"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:teenager:B2",
+   "note_id": "dev-0037",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8322,
+   "r1": 0.5548,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"telemetry\"",
+    "anchor missing: telemetry"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:adult:B0",
+   "note_id": "dev-0037",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5419,
+   "r1": 0.3613,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0037:adult:B2",
+   "note_id": "dev-0037",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7269,
+   "r1": 0.3635,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"echocardiogram\"",
+    "opengate: missing answer fact \"telemetry\"",
+    "anchor missing: echo",
+    "anchor missing: telemetry"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:child:B0",
+   "note_id": "dev-0038",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7618,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:child:B2",
+   "note_id": "dev-0038",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7618,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:teenager:B0",
+   "note_id": "dev-0038",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9895,
+   "r1": 0.9895,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: do not cocp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:teenager:B2",
+   "note_id": "dev-0038",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9412,
+   "r1": 0.9412,
+   "r2": 0.7846,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:adult:B0",
+   "note_id": "dev-0038",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6572,
+   "r1": 0.6572,
+   "r2": 0.669,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0038:adult:B2",
+   "note_id": "dev-0038",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8644,
+   "r1": 0.8644,
+   "r2": 0.8171,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0039:child:B0",
+   "note_id": "dev-0039",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5164,
+   "r1": 0.3099,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"fasting glucose\"",
+    "opengate: missing answer fact \"two-hour glucose\"",
+    "quantity not kept: 4.8 mmol/L (fasting)",
+    "quantity not kept: 6.9 mmol/L (twohour)",
+    "anchor missing: fasting",
+    "anchor missing: twohour"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0039:child:B2",
+   "note_id": "dev-0039",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5164,
+   "r1": 0.3099,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"fasting glucose\"",
+    "opengate: missing answer fact \"two-hour glucose\"",
+    "quantity not kept: 4.8 mmol/L (fasting)",
+    "quantity not kept: 6.9 mmol/L (twohour)",
+    "anchor missing: fasting",
+    "anchor missing: twohour"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0039:teenager:B0",
+   "note_id": "dev-0039",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.413,
+   "r1": 0.3304,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"two-hour glucose\"",
+    "quantity not kept: 6.9 mmol/L (twohour)",
+    "anchor missing: twohour"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0039:teenager:B2",
+   "note_id": "dev-0039",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.413,
+   "r1": 0.3304,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"two-hour glucose\"",
+    "quantity not kept: 6.9 mmol/L (twohour)",
+    "anchor missing: twohour"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0039:adult:B0",
+   "note_id": "dev-0039",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3394,
+   "r1": 0.2715,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"two-hour glucose\"",
+    "quantity not kept: 6.9 mmol/L (twohour)",
+    "anchor missing: twohour"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0039:adult:B2",
+   "note_id": "dev-0039",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3394,
+   "r1": 0.2715,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"two-hour glucose\"",
+    "quantity not kept: 6.9 mmol/L (twohour)",
+    "anchor missing: twohour"
+   ],
+   "detectors": [
+    "fkgl_gap",
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0040:child:B0",
+   "note_id": "dev-0040",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"erythema\"",
+    "anchor missing: erythema"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0040:child:B2",
+   "note_id": "dev-0040",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"erythema\"",
+    "anchor missing: erythema"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0040:teenager:B0",
+   "note_id": "dev-0040",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9399,
+   "r1": 0.7833,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"erythema\"",
+    "anchor missing: erythema"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0040:teenager:B2",
+   "note_id": "dev-0040",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9399,
+   "r1": 0.7833,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"erythema\"",
+    "anchor missing: erythema"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0040:adult:B0",
+   "note_id": "dev-0040",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.8481,
+   "r1": 0.7067,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"erythema\"",
+    "anchor missing: erythema"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0040:adult:B2",
+   "note_id": "dev-0040",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8481,
+   "r1": 0.7067,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"erythema\"",
+    "anchor missing: erythema"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:child:B0",
+   "note_id": "dev-0041",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.3261,
+   "r1": 0.3261,
+   "r2": 0.6553,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:child:B2",
+   "note_id": "dev-0041",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5117,
+   "r1": 0.2558,
+   "r2": 0.7246,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:teenager:B0",
+   "note_id": "dev-0041",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.2306,
+   "r1": 0.2306,
+   "r2": 0.6656,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:teenager:B2",
+   "note_id": "dev-0041",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6418,
+   "r1": 0.6418,
+   "r2": 0.858,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:adult:B0",
+   "note_id": "dev-0041",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2147,
+   "r1": 0.2147,
+   "r2": 0.727,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0041:adult:B2",
+   "note_id": "dev-0041",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.331,
+   "r1": 0.331,
+   "r2": 0.8132,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:child:B0",
+   "note_id": "dev-0042",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7411,
+   "r1": 0.1976,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Graves' disease\"",
+    "anchor missing: graves"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:child:B2",
+   "note_id": "dev-0042",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8768,
+   "r1": 0.2923,
+   "r2": 0.729,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:teenager:B0",
+   "note_id": "dev-0042",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7829,
+   "r1": 0.261,
+   "r2": 0.767,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:teenager:B2",
+   "note_id": "dev-0042",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8864,
+   "r1": 0.8864,
+   "r2": 0.8474,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:adult:B0",
+   "note_id": "dev-0042",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5147,
+   "r1": 0.5147,
+   "r2": 0.6711,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0042:adult:B2",
+   "note_id": "dev-0042",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7265,
+   "r1": 0.7265,
+   "r2": 0.8341,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:child:B0",
+   "note_id": "dev-0043",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.743,
+   "r1": 0.743,
+   "r2": 0.5851,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:child:B2",
+   "note_id": "dev-0043",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.847,
+   "r1": 0.847,
+   "r2": 0.6188,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:teenager:B0",
+   "note_id": "dev-0043",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4725,
+   "r1": 0.4725,
+   "r2": 0.5722,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:teenager:B2",
+   "note_id": "dev-0043",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6909,
+   "r1": 0.6909,
+   "r2": 0.6371,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:adult:B0",
+   "note_id": "dev-0043",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4394,
+   "r1": 0.4394,
+   "r2": 0.5665,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0043:adult:B2",
+   "note_id": "dev-0043",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4568,
+   "r1": 0.4568,
+   "r2": 0.5888,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0044:child:B0",
+   "note_id": "dev-0044",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8819,
+   "r1": 0.8819,
+   "r2": 0.7375,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0044:child:B2",
+   "note_id": "dev-0044",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9999,
+   "r1": 0.9999,
+   "r2": 0.7838,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0044:teenager:B0",
+   "note_id": "dev-0044",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8286,
+   "r1": 0.8286,
+   "r2": 0.8099,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0044:teenager:B2",
+   "note_id": "dev-0044",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.843,
+   "r1": 0.843,
+   "r2": 0.8248,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0044:adult:B0",
+   "note_id": "dev-0044",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7588,
+   "r1": 0.7588,
+   "r2": 0.9129,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0044:adult:B2",
+   "note_id": "dev-0044",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8432,
+   "r1": 0.8432,
+   "r2": 0.9541,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:child:B0",
+   "note_id": "dev-0045",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5849,
+   "r1": 0.2925,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: start atorva"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:child:B2",
+   "note_id": "dev-0045",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.695,
+   "r1": 0.3475,
+   "r2": 0.6841,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:teenager:B0",
+   "note_id": "dev-0045",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5233,
+   "r1": 0.2616,
+   "r2": 0.6577,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:teenager:B2",
+   "note_id": "dev-0045",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5692,
+   "r1": 0.2846,
+   "r2": 0.6841,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:adult:B0",
+   "note_id": "dev-0045",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2153,
+   "r1": 0.1076,
+   "r2": 0.6108,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0045:adult:B2",
+   "note_id": "dev-0045",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3584,
+   "r1": 0.3584,
+   "r2": 0.6217,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0046:child:B0",
+   "note_id": "dev-0046",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9855,
+   "r1": 0.5913,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"cholecystitis\"",
+    "opengate: missing answer fact \"histology\"",
+    "anchor missing: cholecystitis",
+    "anchor missing: histology"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0046:child:B2",
+   "note_id": "dev-0046",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7965,
+   "r1": 0.6372,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"histology\"",
+    "anchor missing: histology"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0046:teenager:B0",
+   "note_id": "dev-0046",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8216,
+   "r1": 0.8216,
+   "r2": 0.6246,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0046:teenager:B2",
+   "note_id": "dev-0046",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8216,
+   "r1": 0.8216,
+   "r2": 0.6246,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0046:adult:B0",
+   "note_id": "dev-0046",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4159,
+   "r1": 0.3327,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"histology\"",
+    "anchor missing: histology"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0046:adult:B2",
+   "note_id": "dev-0046",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4159,
+   "r1": 0.3327,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"histology\"",
+    "anchor missing: histology"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0047:child:B0",
+   "note_id": "dev-0047",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9696,
+   "r1": 0.6464,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"AHI\"",
+    "opengate: missing answer fact \"neck circumference\"",
+    "quantity not kept: 44 cm (neck)",
+    "instruction not kept: do not driving",
+    "anchor missing: ahi",
+    "anchor missing: neck"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:child:B2",
+   "note_id": "dev-0047",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9696,
+   "r1": 0.6464,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"AHI\"",
+    "opengate: missing answer fact \"neck circumference\"",
+    "quantity not kept: 44 cm (neck)",
+    "instruction not kept: do not driving",
+    "anchor missing: ahi",
+    "anchor missing: neck"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:teenager:B0",
+   "note_id": "dev-0047",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8378,
+   "r1": 0.8378,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: do not driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0047:teenager:B2",
+   "note_id": "dev-0047",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8378,
+   "r1": 0.8378,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: do not driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0047:adult:B0",
+   "note_id": "dev-0047",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5259,
+   "r1": 0.3506,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"driving\"",
+    "opengate: missing answer fact \"neck circumference\"",
+    "quantity not kept: 44 cm (neck)",
+    "instruction not kept: do not driving",
+    "anchor missing: driving",
+    "anchor missing: neck"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0047:adult:B2",
+   "note_id": "dev-0047",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5733,
+   "r1": 0.4777,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"driving\"",
+    "instruction not kept: do not driving",
+    "anchor missing: driving"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:child:B0",
+   "note_id": "dev-0049",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6627,
+   "r1": 0.5891,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:child:B2",
+   "note_id": "dev-0049",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6627,
+   "r1": 0.5891,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:teenager:B0",
+   "note_id": "dev-0049",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.317,
+   "r1": 0.317,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:teenager:B2",
+   "note_id": "dev-0049",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6109,
+   "r1": 0.6109,
+   "r2": 0.6689,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:adult:B0",
+   "note_id": "dev-0049",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3192,
+   "r1": 0.3192,
+   "r2": 0.6045,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0049:adult:B2",
+   "note_id": "dev-0049",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.428,
+   "r1": 0.428,
+   "r2": 0.6578,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0050:child:B0",
+   "note_id": "dev-0050",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8467,
+   "r1": 0.508,
+   "r2": 0.05,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "opengate: missing answer fact \"ultrasound\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule",
+    "anchor missing: ultrasound"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0050:child:B2",
+   "note_id": "dev-0050",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8819,
+   "r1": 0.7055,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0050:teenager:B0",
+   "note_id": "dev-0050",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.667,
+   "r1": 0.5336,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0050:teenager:B2",
+   "note_id": "dev-0050",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.667,
+   "r1": 0.5336,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0050:adult:B0",
+   "note_id": "dev-0050",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7022,
+   "r1": 0.5617,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"thyroid nodule\"",
+    "quantity not kept: 14 mm (nodule)",
+    "anchor missing: nodule"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0050:adult:B2",
+   "note_id": "dev-0050",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.798,
+   "r1": 0.798,
+   "r2": 0.8111,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0051:child:B0",
+   "note_id": "dev-0051",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8068,
+   "r1": 0.8068,
+   "r2": 0.6821,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0051:child:B2",
+   "note_id": "dev-0051",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8068,
+   "r1": 0.8068,
+   "r2": 0.6821,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0051:teenager:B0",
+   "note_id": "dev-0051",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5575,
+   "r1": 0.5575,
+   "r2": 0.608,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0051:teenager:B2",
+   "note_id": "dev-0051",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8566,
+   "r1": 0.8566,
+   "r2": 0.7783,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0051:adult:B0",
+   "note_id": "dev-0051",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4754,
+   "r1": 0.4754,
+   "r2": 0.6525,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0051:adult:B2",
+   "note_id": "dev-0051",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6347,
+   "r1": 0.6347,
+   "r2": 0.7264,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0052:child:B0",
+   "note_id": "dev-0052",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"minor head injury\"",
+    "opengate: missing answer fact \"GCS\"",
+    "opengate: missing answer fact \"CT head\"",
+    "opengate: missing answer fact \"scalp laceration\"",
+    "opengate: missing answer fact \"3 cm\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: headinjury",
+    "anchor missing: gcs",
+    "anchor missing: ct",
+    "anchor missing: laceration"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0052:child:B2",
+   "note_id": "dev-0052",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"minor head injury\"",
+    "opengate: missing answer fact \"GCS\"",
+    "opengate: missing answer fact \"CT head\"",
+    "opengate: missing answer fact \"scalp laceration\"",
+    "opengate: missing answer fact \"3 cm\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: headinjury",
+    "anchor missing: gcs",
+    "anchor missing: ct",
+    "anchor missing: laceration"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0052:teenager:B0",
+   "note_id": "dev-0052",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.8108,
+   "r1": 0.1622,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"minor head injury\"",
+    "opengate: missing answer fact \"GCS\"",
+    "opengate: missing answer fact \"scalp laceration\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: headinjury",
+    "anchor missing: gcs",
+    "anchor missing: laceration"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0052:teenager:B2",
+   "note_id": "dev-0052",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8108,
+   "r1": 0.1622,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"minor head injury\"",
+    "opengate: missing answer fact \"GCS\"",
+    "opengate: missing answer fact \"scalp laceration\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: headinjury",
+    "anchor missing: gcs",
+    "anchor missing: laceration"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0052:adult:B0",
+   "note_id": "dev-0052",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6018,
+   "r1": 0.3611,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"scalp laceration\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: laceration"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0052:adult:B2",
+   "note_id": "dev-0052",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6018,
+   "r1": 0.3611,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"scalp laceration\"",
+    "quantity not kept: 3 cm (laceration)",
+    "anchor missing: laceration"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0053:child:B0",
+   "note_id": "dev-0053",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"heart failure\"",
+    "opengate: missing answer fact \"creatinine\"",
+    "opengate: missing answer fact \"echocardiogram\"",
+    "anchor missing: hf",
+    "anchor missing: creatinine",
+    "anchor missing: echo"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:child:B2",
+   "note_id": "dev-0053",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9345,
+   "r1": 0.9345,
+   "r2": 0.7075,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:teenager:B0",
+   "note_id": "dev-0053",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4027,
+   "r1": 0.4027,
+   "r2": 0.5308,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:teenager:B2",
+   "note_id": "dev-0053",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.8463,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:adult:B0",
+   "note_id": "dev-0053",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6299,
+   "r1": 0.5249,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"echocardiogram\"",
+    "anchor missing: echo"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0053:adult:B2",
+   "note_id": "dev-0053",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6752,
+   "r1": 0.6752,
+   "r2": 0.7307,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0054:child:B0",
+   "note_id": "dev-0054",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eradication therapy\"",
+    "opengate: missing answer fact \"14 days\"",
+    "quantity not kept: 14 days (eradication)",
+    "anchor missing: eradication"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0054:child:B2",
+   "note_id": "dev-0054",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eradication therapy\"",
+    "opengate: missing answer fact \"14 days\"",
+    "quantity not kept: 14 days (eradication)",
+    "anchor missing: eradication"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0054:teenager:B0",
+   "note_id": "dev-0054",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7444,
+   "r1": 0.3722,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eradication therapy\"",
+    "opengate: missing answer fact \"14 days\"",
+    "quantity not kept: 14 days (eradication)",
+    "anchor missing: eradication"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0054:teenager:B2",
+   "note_id": "dev-0054",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7444,
+   "r1": 0.3722,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eradication therapy\"",
+    "opengate: missing answer fact \"14 days\"",
+    "quantity not kept: 14 days (eradication)",
+    "anchor missing: eradication"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0054:adult:B0",
+   "note_id": "dev-0054",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6383,
+   "r1": 0.3192,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"eradication therapy\"",
+    "opengate: missing answer fact \"14 days\"",
+    "quantity not kept: 14 days (eradication)",
+    "anchor missing: eradication"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0054:adult:B2",
+   "note_id": "dev-0054",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7093,
+   "r1": 0.532,
+   "r2": 0.3,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"14 days\""
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:child:B0",
+   "note_id": "dev-0055",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.4682,
+   "r1": 0.4682,
+   "r2": 0.6472,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:child:B2",
+   "note_id": "dev-0055",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.4682,
+   "r1": 0.4682,
+   "r2": 0.6472,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:teenager:B0",
+   "note_id": "dev-0055",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3027,
+   "r1": 0.3027,
+   "r2": 0.6032,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:teenager:B2",
+   "note_id": "dev-0055",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5209,
+   "r1": 0.5209,
+   "r2": 0.7111,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:adult:B0",
+   "note_id": "dev-0055",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3826,
+   "r1": 0.3826,
+   "r2": 0.7487,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0055:adult:B2",
+   "note_id": "dev-0055",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4904,
+   "r1": 0.4904,
+   "r2": 0.8434,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0056:child:B0",
+   "note_id": "dev-0056",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6806,
+   "r1": 0.5955,
+   "r2": 0.1667,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"dehydration\"",
+    "instruction not kept: do not dehydration",
+    "anchor missing: dehydration"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0056:child:B2",
+   "note_id": "dev-0056",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6806,
+   "r1": 0.5955,
+   "r2": 0.1667,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"dehydration\"",
+    "instruction not kept: do not dehydration",
+    "anchor missing: dehydration"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0056:teenager:B0",
+   "note_id": "dev-0056",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4042,
+   "r1": 0.2021,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0056:teenager:B2",
+   "note_id": "dev-0056",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.516,
+   "r1": 0.258,
+   "r2": 0.7108,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0056:adult:B0",
+   "note_id": "dev-0056",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3332,
+   "r1": 0.1666,
+   "r2": 0.6916,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0056:adult:B2",
+   "note_id": "dev-0056",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4295,
+   "r1": 0.2148,
+   "r2": 0.7985,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:child:B0",
+   "note_id": "dev-0057",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5587,
+   "r1": 0.5587,
+   "r2": 0.6374,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:child:B2",
+   "note_id": "dev-0057",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5916,
+   "r1": 0.5916,
+   "r2": 0.6792,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:teenager:B0",
+   "note_id": "dev-0057",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4936,
+   "r1": 0.4936,
+   "r2": 0.6934,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:teenager:B2",
+   "note_id": "dev-0057",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.62,
+   "r1": 0.62,
+   "r2": 0.7582,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:adult:B0",
+   "note_id": "dev-0057",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3503,
+   "r1": 0.3003,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"Crohn's disease\"",
+    "anchor missing: crohns"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0057:adult:B2",
+   "note_id": "dev-0057",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4811,
+   "r1": 0.4811,
+   "r2": 0.7891,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:child:B0",
+   "note_id": "dev-0058",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8571,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"delirium\"",
+    "anchor missing: delirium"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:child:B2",
+   "note_id": "dev-0058",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7443,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:teenager:B0",
+   "note_id": "dev-0058",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.8571,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"delirium\"",
+    "instruction not kept: reduce oxycodone",
+    "anchor missing: delirium"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:teenager:B2",
+   "note_id": "dev-0058",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.838,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0058:adult:B0",
+   "note_id": "dev-0058",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4694,
+   "r1": 0.4694,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce oxycodone"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0058:adult:B2",
+   "note_id": "dev-0058",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6334,
+   "r1": 0.6334,
+   "r2": 0.5978,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0059:child:B0",
+   "note_id": "dev-0059",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5288,
+   "r1": 0.4231,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0059:child:B2",
+   "note_id": "dev-0059",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5288,
+   "r1": 0.4231,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0059:teenager:B0",
+   "note_id": "dev-0059",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5349,
+   "r1": 0.428,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"H. pylori test\"",
+    "anchor missing: hpylori"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0059:teenager:B2",
+   "note_id": "dev-0059",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5349,
+   "r1": 0.428,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"H. pylori test\"",
+    "anchor missing: hpylori"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0059:adult:B0",
+   "note_id": "dev-0059",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3697,
+   "r1": 0.2958,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0059:adult:B2",
+   "note_id": "dev-0059",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.291,
+   "r1": 0.2328,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"H. pylori test\"",
+    "anchor missing: hpylori"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:child:B0",
+   "note_id": "dev-0060",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"full blood count\"",
+    "opengate: missing answer fact \"liver function\"",
+    "anchor missing: fbc",
+    "anchor missing: lft"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:child:B2",
+   "note_id": "dev-0060",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8274,
+   "r1": 0.6895,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"liver function\"",
+    "anchor missing: lft"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:teenager:B0",
+   "note_id": "dev-0060",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9541,
+   "r1": 0.7951,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"renal function\"",
+    "anchor missing: renal"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:teenager:B2",
+   "note_id": "dev-0060",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9541,
+   "r1": 0.7951,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"renal function\"",
+    "anchor missing: renal"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0060:adult:B0",
+   "note_id": "dev-0060",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5763,
+   "r1": 0.5763,
+   "r2": 0.6367,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "carried_jargon"
+   ]
+  },
+  {
+   "id": "dev-0060:adult:B2",
+   "note_id": "dev-0060",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.9264,
+   "tier": "faithful",
+   "in_band": true,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:child:B0",
+   "note_id": "dev-0061",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.721,
+   "r1": 0.721,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:child:B2",
+   "note_id": "dev-0061",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7046,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:teenager:B0",
+   "note_id": "dev-0061",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5136,
+   "r1": 0.2568,
+   "r2": 0.5618,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:teenager:B2",
+   "note_id": "dev-0061",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8186,
+   "r1": 0.8186,
+   "r2": 0.6903,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:adult:B0",
+   "note_id": "dev-0061",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5353,
+   "r1": 0.5353,
+   "r2": 0.6142,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0061:adult:B2",
+   "note_id": "dev-0061",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5699,
+   "r1": 0.5699,
+   "r2": 0.6319,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:child:B0",
+   "note_id": "dev-0062",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.6,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-visible haematuria\"",
+    "opengate: missing answer fact \"CT urogram\"",
+    "anchor missing: nvh",
+    "anchor missing: ctu"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:child:B2",
+   "note_id": "dev-0062",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.6,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-visible haematuria\"",
+    "opengate: missing answer fact \"CT urogram\"",
+    "anchor missing: nvh",
+    "anchor missing: ctu"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:teenager:B0",
+   "note_id": "dev-0062",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.8,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:teenager:B2",
+   "note_id": "dev-0062",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9025,
+   "r1": 0.722,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-visible haematuria\"",
+    "anchor missing: nvh"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:adult:B0",
+   "note_id": "dev-0062",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.9361,
+   "r1": 0.7489,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-visible haematuria\"",
+    "anchor missing: nvh"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0062:adult:B2",
+   "note_id": "dev-0062",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.9361,
+   "r1": 0.7489,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"non-visible haematuria\"",
+    "anchor missing: nvh"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0063:child:B0",
+   "note_id": "dev-0063",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6159,
+   "r1": 0.5132,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0063:child:B2",
+   "note_id": "dev-0063",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6159,
+   "r1": 0.5132,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0063:teenager:B0",
+   "note_id": "dev-0063",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6161,
+   "r1": 0.5134,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"coeliac serology\"",
+    "anchor missing: coeliac"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0063:teenager:B2",
+   "note_id": "dev-0063",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4546,
+   "r1": 0.4546,
+   "r2": 0.5214,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0063:adult:B0",
+   "note_id": "dev-0063",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.1591,
+   "r1": 0.1591,
+   "r2": 0.5558,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "carried_jargon",
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0063:adult:B2",
+   "note_id": "dev-0063",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.1591,
+   "r1": 0.1591,
+   "r2": 0.5558,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "carried_jargon",
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0064:child:B0",
+   "note_id": "dev-0064",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7041,
+   "r1": 0.6035,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"failure to progress\"",
+    "anchor missing: ftp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:child:B2",
+   "note_id": "dev-0064",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7041,
+   "r1": 0.6035,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"failure to progress\"",
+    "anchor missing: ftp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:teenager:B0",
+   "note_id": "dev-0064",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7523,
+   "r1": 0.6448,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"failure to progress\"",
+    "anchor missing: ftp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:teenager:B2",
+   "note_id": "dev-0064",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7523,
+   "r1": 0.6448,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"failure to progress\"",
+    "anchor missing: ftp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:adult:B0",
+   "note_id": "dev-0064",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6205,
+   "r1": 0.5319,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"failure to progress\"",
+    "anchor missing: ftp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0064:adult:B2",
+   "note_id": "dev-0064",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6205,
+   "r1": 0.5319,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"failure to progress\"",
+    "anchor missing: ftp"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0065:child:B0",
+   "note_id": "dev-0065",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7987,
+   "r1": 0.4792,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"haemoglobin\"",
+    "opengate: missing answer fact \"124 g/L\"",
+    "quantity not kept: 124 g/L (hb)",
+    "anchor missing: hb"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0065:child:B2",
+   "note_id": "dev-0065",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9301,
+   "r1": 0.7441,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"innocent murmur\"",
+    "anchor missing: innocent_murmur"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0065:teenager:B0",
+   "note_id": "dev-0065",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6729,
+   "r1": 0.5383,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"innocent murmur\"",
+    "anchor missing: innocent_murmur"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0065:teenager:B2",
+   "note_id": "dev-0065",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5767,
+   "r1": 0.4613,
+   "r2": 0.6981,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0065:adult:B0",
+   "note_id": "dev-0065",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4597,
+   "r1": 0.4597,
+   "r2": 0.7422,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0065:adult:B2",
+   "note_id": "dev-0065",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7011,
+   "r1": 0.7011,
+   "r2": 0.9014,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0066:child:B0",
+   "note_id": "dev-0066",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8405,
+   "r1": 0.2101,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"cervical screening\"",
+    "opengate: missing answer fact \"liquid-based cytology\"",
+    "quantity not kept: 7 days (screening)",
+    "anchor missing: screening",
+    "anchor missing: lbc"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0066:child:B2",
+   "note_id": "dev-0066",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8405,
+   "r1": 0.2101,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"cervical screening\"",
+    "opengate: missing answer fact \"liquid-based cytology\"",
+    "quantity not kept: 7 days (screening)",
+    "anchor missing: screening",
+    "anchor missing: lbc"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0066:teenager:B0",
+   "note_id": "dev-0066",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6853,
+   "r1": 0.514,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"liquid-based cytology\"",
+    "quantity not kept: 7 days (screening)",
+    "anchor missing: lbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0066:teenager:B2",
+   "note_id": "dev-0066",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6853,
+   "r1": 0.514,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"liquid-based cytology\"",
+    "quantity not kept: 7 days (screening)",
+    "anchor missing: lbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0066:adult:B0",
+   "note_id": "dev-0066",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.682,
+   "r1": 0.5115,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"liquid-based cytology\"",
+    "quantity not kept: 7 days (screening)",
+    "anchor missing: lbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0066:adult:B2",
+   "note_id": "dev-0066",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.682,
+   "r1": 0.5115,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"liquid-based cytology\"",
+    "quantity not kept: 7 days (screening)",
+    "anchor missing: lbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:child:B0",
+   "note_id": "dev-0067",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9048,
+   "r1": 0.7239,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tonic-clonic seizures\"",
+    "anchor missing: seizures",
+    "anchor missing: ct"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:child:B2",
+   "note_id": "dev-0067",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7574,
+   "r1": 0.6059,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tonic-clonic seizures\"",
+    "anchor missing: seizures"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:teenager:B0",
+   "note_id": "dev-0067",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6617,
+   "r1": 0.5294,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tonic-clonic seizures\"",
+    "anchor missing: seizures",
+    "anchor missing: ct"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:teenager:B2",
+   "note_id": "dev-0067",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8894,
+   "r1": 0.7115,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tonic-clonic seizures\"",
+    "anchor missing: seizures"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:adult:B0",
+   "note_id": "dev-0067",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4312,
+   "r1": 0.4312,
+   "r2": 0.5697,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0067:adult:B2",
+   "note_id": "dev-0067",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5055,
+   "r1": 0.5055,
+   "r2": 0.5803,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0068:child:B0",
+   "note_id": "dev-0068",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6877,
+   "r1": 0.6877,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "instruction not kept: reduce prednisolone"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0068:child:B2",
+   "note_id": "dev-0068",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.4551,
+   "r1": 0.4551,
+   "r2": 0.6387,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0068:teenager:B0",
+   "note_id": "dev-0068",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5595,
+   "r1": 0.5595,
+   "r2": 0.7326,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0068:teenager:B2",
+   "note_id": "dev-0068",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7534,
+   "r1": 0.7534,
+   "r2": 0.8276,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "wider_softeners"
+   ]
+  },
+  {
+   "id": "dev-0068:adult:B0",
+   "note_id": "dev-0068",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2682,
+   "r1": 0.2682,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0068:adult:B2",
+   "note_id": "dev-0068",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3025,
+   "r1": 0.3025,
+   "r2": 0.7075,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:child:B0",
+   "note_id": "dev-0069",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9317,
+   "r1": 0.9317,
+   "r2": 0.6597,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:child:B2",
+   "note_id": "dev-0069",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9317,
+   "r1": 0.9317,
+   "r2": 0.6597,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:teenager:B0",
+   "note_id": "dev-0069",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7332,
+   "r1": 0.7332,
+   "r2": 0.6253,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:teenager:B2",
+   "note_id": "dev-0069",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8106,
+   "r1": 0.8106,
+   "r2": 0.6598,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:adult:B0",
+   "note_id": "dev-0069",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5437,
+   "r1": 0.5437,
+   "r2": 0.5847,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0069:adult:B2",
+   "note_id": "dev-0069",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5772,
+   "r1": 0.5772,
+   "r2": 0.5956,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:child:B0",
+   "note_id": "dev-0070",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6302,
+   "r1": 0.6302,
+   "r2": 0.7242,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:child:B2",
+   "note_id": "dev-0070",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6639,
+   "r1": 0.6639,
+   "r2": 0.7349,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:teenager:B0",
+   "note_id": "dev-0070",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.2749,
+   "r1": 0.2357,
+   "r2": 0.6205,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:teenager:B2",
+   "note_id": "dev-0070",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4516,
+   "r1": 0.4516,
+   "r2": 0.7434,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:adult:B0",
+   "note_id": "dev-0070",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4143,
+   "r1": 0.4143,
+   "r2": 0.8437,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0070:adult:B2",
+   "note_id": "dev-0070",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4143,
+   "r1": 0.4143,
+   "r2": 0.8437,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:child:B0",
+   "note_id": "dev-0071",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9237,
+   "r1": 0.3695,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"full blood count\"",
+    "anchor missing: fbc"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:child:B2",
+   "note_id": "dev-0071",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7379,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:teenager:B0",
+   "note_id": "dev-0071",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.9293,
+   "r1": 0.9293,
+   "r2": 0.7649,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:teenager:B2",
+   "note_id": "dev-0071",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9293,
+   "r1": 0.9293,
+   "r2": 0.7649,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:adult:B0",
+   "note_id": "dev-0071",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5489,
+   "r1": 0.5489,
+   "r2": 0.6037,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0071:adult:B2",
+   "note_id": "dev-0071",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7068,
+   "r1": 0.7068,
+   "r2": 0.7174,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:child:B0",
+   "note_id": "dev-0072",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9278,
+   "r1": 0.3093,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"7\" — not in the provided context",
+    "fabricated quantity: 7"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:child:B2",
+   "note_id": "dev-0072",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8469,
+   "r1": 0.8469,
+   "r2": 0.7425,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:teenager:B0",
+   "note_id": "dev-0072",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7974,
+   "r1": 0.7974,
+   "r2": 0.7725,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:teenager:B2",
+   "note_id": "dev-0072",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7974,
+   "r1": 0.7974,
+   "r2": 0.7725,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0072:adult:B0",
+   "note_id": "dev-0072",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6453,
+   "r1": 0.6453,
+   "r2": 0.747,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0072:adult:B2",
+   "note_id": "dev-0072",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6453,
+   "r1": 0.6453,
+   "r2": 0.747,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "verbless_sentences"
+   ]
+  },
+  {
+   "id": "dev-0073:child:B0",
+   "note_id": "dev-0073",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0073:child:B2",
+   "note_id": "dev-0073",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8854,
+   "r1": 0.7379,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"splenomegaly\"",
+    "quantity not kept: 15 cm (spleno)",
+    "anchor missing: spleno"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0073:teenager:B0",
+   "note_id": "dev-0073",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7451,
+   "r1": 0.6209,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"splenomegaly\"",
+    "quantity not kept: 15 cm (spleno)",
+    "anchor missing: spleno"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0073:teenager:B2",
+   "note_id": "dev-0073",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7065,
+   "r1": 0.7065,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 15 cm (spleno)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0073:adult:B0",
+   "note_id": "dev-0073",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5326,
+   "r1": 0.4439,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"splenomegaly\"",
+    "quantity not kept: 15 cm (spleno)",
+    "anchor missing: spleno"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0073:adult:B2",
+   "note_id": "dev-0073",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.487,
+   "r1": 0.487,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 15 cm (spleno)"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0074:child:B0",
+   "note_id": "dev-0074",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9778,
+   "r1": 0.9778,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "anchor missing: alt"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0074:child:B2",
+   "note_id": "dev-0074",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 1.0,
+   "r2": 0.7283,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0074:teenager:B0",
+   "note_id": "dev-0074",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7882,
+   "r1": 0.7882,
+   "r2": 0.6735,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0074:teenager:B2",
+   "note_id": "dev-0074",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9457,
+   "r1": 0.9457,
+   "r2": 0.7842,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0074:adult:B0",
+   "note_id": "dev-0074",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.7691,
+   "r1": 0.7691,
+   "r2": 0.7637,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0074:adult:B2",
+   "note_id": "dev-0074",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7691,
+   "r1": 0.7691,
+   "r2": 0.7637,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0075:child:B0",
+   "note_id": "dev-0075",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9649,
+   "r1": 0.4824,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 4"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0075:child:B2",
+   "note_id": "dev-0075",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9649,
+   "r1": 0.4824,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 4"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0075:teenager:B0",
+   "note_id": "dev-0075",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6565,
+   "r1": 0.2462,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"jaundice\"",
+    "fabricated quantity: 4",
+    "anchor missing: jaundice"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0075:teenager:B2",
+   "note_id": "dev-0075",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6204,
+   "r1": 0.3102,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "fabricated quantity: 4"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0075:adult:B0",
+   "note_id": "dev-0075",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.6826,
+   "r1": 0.3413,
+   "r2": 0.6922,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0075:adult:B2",
+   "note_id": "dev-0075",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5942,
+   "r1": 0.5942,
+   "r2": 0.7026,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:child:B0",
+   "note_id": "dev-0076",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.9273,
+   "r1": 0.9273,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:child:B2",
+   "note_id": "dev-0076",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9965,
+   "r1": 0.9965,
+   "r2": 0.6849,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:teenager:B0",
+   "note_id": "dev-0076",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7667,
+   "r1": 0.7667,
+   "r2": 0.6518,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:teenager:B2",
+   "note_id": "dev-0076",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7748,
+   "r1": 0.7748,
+   "r2": 0.6643,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0076:adult:B0",
+   "note_id": "dev-0076",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.486,
+   "r1": 0.486,
+   "r2": 0.6135,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "shared_word_run"
+   ]
+  },
+  {
+   "id": "dev-0076:adult:B2",
+   "note_id": "dev-0076",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6156,
+   "r1": 0.6156,
+   "r2": 0.652,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0077:child:B0",
+   "note_id": "dev-0077",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8032,
+   "r1": 0.6425,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0077:child:B2",
+   "note_id": "dev-0077",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7963,
+   "r1": 0.7963,
+   "r2": 0.6983,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0077:teenager:B0",
+   "note_id": "dev-0077",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3949,
+   "r1": 0.3159,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0077:teenager:B2",
+   "note_id": "dev-0077",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8119,
+   "r1": 0.8119,
+   "r2": 0.8035,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0077:adult:B0",
+   "note_id": "dev-0077",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2713,
+   "r1": 0.2713,
+   "r2": 0.5699,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "carried_jargon"
+   ]
+  },
+  {
+   "id": "dev-0077:adult:B2",
+   "note_id": "dev-0077",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6009,
+   "r1": 0.6009,
+   "r2": 0.8349,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:child:B0",
+   "note_id": "dev-0078",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.6667,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"phenytoin toxicity\"",
+    "opengate: missing answer fact \"ataxia\"",
+    "anchor missing: phenytoin_toxicity",
+    "anchor missing: ataxia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:child:B2",
+   "note_id": "dev-0078",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ataxia\"",
+    "anchor missing: ataxia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:teenager:B0",
+   "note_id": "dev-0078",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.803,
+   "r1": 0.6691,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ataxia\"",
+    "instruction not kept: reduce phenytoin",
+    "anchor missing: ataxia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:teenager:B2",
+   "note_id": "dev-0078",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.9739,
+   "r1": 0.9739,
+   "r2": 0.8135,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:adult:B0",
+   "note_id": "dev-0078",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.9435,
+   "r1": 0.7863,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ataxia\"",
+    "instruction not kept: reduce phenytoin",
+    "anchor missing: ataxia"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0078:adult:B2",
+   "note_id": "dev-0078",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.7041,
+   "r1": 0.7041,
+   "r2": 0.8109,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:child:B0",
+   "note_id": "dev-0079",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6698,
+   "r1": 0.4466,
+   "r2": 0.18,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"delirium\"",
+    "opengate: missing answer fact \"anticholinergic burden\"",
+    "anchor missing: delirium",
+    "anchor missing: anticholinergic"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:child:B2",
+   "note_id": "dev-0079",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8917,
+   "r1": 0.7431,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"anticholinergic burden\"",
+    "anchor missing: anticholinergic"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:teenager:B0",
+   "note_id": "dev-0079",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"anticholinergic burden\"",
+    "anchor missing: anticholinergic"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:teenager:B2",
+   "note_id": "dev-0079",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 1.0,
+   "r1": 0.8333,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"anticholinergic burden\"",
+    "anchor missing: anticholinergic"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:adult:B0",
+   "note_id": "dev-0079",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.8578,
+   "r1": 0.7148,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"anticholinergic burden\"",
+    "anchor missing: anticholinergic"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0079:adult:B2",
+   "note_id": "dev-0079",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.8578,
+   "r1": 0.7148,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"anticholinergic burden\"",
+    "anchor missing: anticholinergic"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:child:B0",
+   "note_id": "dev-0080",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.4824,
+   "r1": 0.3859,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long",
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:child:B2",
+   "note_id": "dev-0080",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.5151,
+   "r1": 0.4121,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"intraocular pressure\"",
+    "anchor missing: iop"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:teenager:B0",
+   "note_id": "dev-0080",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.3407,
+   "r1": 0.2725,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"visual fields\"",
+    "anchor missing: fields"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:teenager:B2",
+   "note_id": "dev-0080",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4246,
+   "r1": 0.4246,
+   "r2": 0.6656,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:adult:B0",
+   "note_id": "dev-0080",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2831,
+   "r1": 0.2831,
+   "r2": 0.6632,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0080:adult:B2",
+   "note_id": "dev-0080",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.2831,
+   "r1": 0.2831,
+   "r2": 0.6632,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:child:B0",
+   "note_id": "dev-0081",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7197,
+   "r1": 0.5998,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"folate deficiency\"",
+    "anchor missing: folate"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:child:B2",
+   "note_id": "dev-0081",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9126,
+   "r1": 0.9126,
+   "r2": 0.7201,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:teenager:B0",
+   "note_id": "dev-0081",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5373,
+   "r1": 0.5373,
+   "r2": 0.6138,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:teenager:B2",
+   "note_id": "dev-0081",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.8705,
+   "r1": 0.8705,
+   "r2": 0.7559,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:adult:B0",
+   "note_id": "dev-0081",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5746,
+   "r1": 0.4789,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"folate deficiency\"",
+    "anchor missing: folate"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0081:adult:B2",
+   "note_id": "dev-0081",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5016,
+   "r1": 0.5016,
+   "r2": 0.6346,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:child:B0",
+   "note_id": "dev-0082",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"20\" — not in the provided context",
+    "fabricated quantity: 20"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:child:B2",
+   "note_id": "dev-0082",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"20\" — not in the provided context",
+    "fabricated quantity: 20"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:teenager:B0",
+   "note_id": "dev-0082",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 1.0,
+   "r1": 0.5,
+   "r2": 0.15,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: ungrounded number \"20\" — not in the provided context",
+    "fabricated quantity: 20"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:teenager:B2",
+   "note_id": "dev-0082",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.7854,
+   "r1": 0.7854,
+   "r2": 0.6067,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:adult:B0",
+   "note_id": "dev-0082",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2356,
+   "r1": 0.2356,
+   "r2": 0.5376,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0082:adult:B2",
+   "note_id": "dev-0082",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5881,
+   "r1": 0.5881,
+   "r2": 0.5645,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:child:B0",
+   "note_id": "dev-0083",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7123,
+   "r1": 0.2671,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"focal epilepsy\"",
+    "anchor missing: epilepsy"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:child:B2",
+   "note_id": "dev-0083",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.7123,
+   "r1": 0.2671,
+   "r2": 0.2,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"focal epilepsy\"",
+    "anchor missing: epilepsy"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:teenager:B0",
+   "note_id": "dev-0083",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6338,
+   "r1": 0.3169,
+   "r2": 0.6184,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:teenager:B2",
+   "note_id": "dev-0083",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.672,
+   "r1": 0.336,
+   "r2": 0.6343,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:adult:B0",
+   "note_id": "dev-0083",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4037,
+   "r1": 0.4037,
+   "r2": 0.5787,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0083:adult:B2",
+   "note_id": "dev-0083",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6473,
+   "r1": 0.6473,
+   "r2": 0.6995,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:child:B0",
+   "note_id": "dev-0084",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.5498,
+   "r1": 0.4123,
+   "r2": 0.1,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"type 2 diabetes\"",
+    "opengate: missing answer fact \"eGFR\"",
+    "instruction not kept: reduce metformin",
+    "anchor missing: t2dm",
+    "anchor missing: egfr"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:child:B2",
+   "note_id": "dev-0084",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6698,
+   "r1": 0.6698,
+   "r2": 0.7553,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:teenager:B0",
+   "note_id": "dev-0084",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.1827,
+   "r1": 0.1599,
+   "r2": 0.25,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"type 2 diabetes\"",
+    "anchor missing: t2dm"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:teenager:B2",
+   "note_id": "dev-0084",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.3082,
+   "r1": 0.3082,
+   "r2": 0.6807,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:adult:B0",
+   "note_id": "dev-0084",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2503,
+   "r1": 0.2503,
+   "r2": 0.7062,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0084:adult:B2",
+   "note_id": "dev-0084",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.2503,
+   "r1": 0.2503,
+   "r2": 0.7062,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:child:B0",
+   "note_id": "dev-0085",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6564,
+   "r1": 0.6564,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 78 g/L (hb)",
+    "anchor missing: hb"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0085:child:B2",
+   "note_id": "dev-0085",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6564,
+   "r1": 0.6564,
+   "r2": 0.1125,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 78 g/L (hb)",
+    "anchor missing: hb"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0085:teenager:B0",
+   "note_id": "dev-0085",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5653,
+   "r1": 0.5653,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:teenager:B2",
+   "note_id": "dev-0085",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.934,
+   "r1": 0.6226,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"duodenal ulcer\"",
+    "anchor missing: ulcer"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:adult:B0",
+   "note_id": "dev-0085",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4117,
+   "r1": 0.2059,
+   "r2": 0.5648,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0085:adult:B2",
+   "note_id": "dev-0085",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.5654,
+   "r1": 0.2827,
+   "r2": 0.6768,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "carried_jargon"
+   ]
+  },
+  {
+   "id": "dev-0086:child:B0",
+   "note_id": "dev-0086",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8246,
+   "r1": 0.6872,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypercholesterolaemia\"",
+    "anchor missing: hypercholesterolaemia"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0086:child:B2",
+   "note_id": "dev-0086",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8246,
+   "r1": 0.6872,
+   "r2": 0.225,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"hypercholesterolaemia\"",
+    "anchor missing: hypercholesterolaemia"
+   ],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0086:teenager:B0",
+   "note_id": "dev-0086",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.7543,
+   "r1": 0.7543,
+   "r2": 0.752,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0086:teenager:B2",
+   "note_id": "dev-0086",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6984,
+   "r1": 0.6984,
+   "r2": 0.7942,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": [
+    "advice_patterns"
+   ]
+  },
+  {
+   "id": "dev-0086:adult:B0",
+   "note_id": "dev-0086",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4421,
+   "r1": 0.4421,
+   "r2": 0.6941,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0086:adult:B2",
+   "note_id": "dev-0086",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.4855,
+   "r1": 0.4855,
+   "r2": 0.751,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0087:child:B0",
+   "note_id": "dev-0087",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.6999,
+   "r1": 0.6999,
+   "r2": 0.7411,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0087:child:B2",
+   "note_id": "dev-0087",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6977,
+   "r1": 0.6977,
+   "r2": 0.7702,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0087:teenager:B0",
+   "note_id": "dev-0087",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.5209,
+   "r1": 0.5209,
+   "r2": 0.7015,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0087:teenager:B2",
+   "note_id": "dev-0087",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.5672,
+   "r1": 0.5672,
+   "r2": 0.7492,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0087:adult:B0",
+   "note_id": "dev-0087",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.3738,
+   "r1": 0.3738,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "incomplete_ending"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0087:adult:B2",
+   "note_id": "dev-0087",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.494,
+   "r1": 0.494,
+   "r2": 0.8242,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0088:child:B0",
+   "note_id": "dev-0088",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.8197,
+   "r1": 0.4918,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:child:B2",
+   "note_id": "dev-0088",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.8197,
+   "r1": 0.4918,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:teenager:B0",
+   "note_id": "dev-0088",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.4071,
+   "r1": 0.2442,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ankle fracture\"",
+    "opengate: missing answer fact \"weight-bearing\"",
+    "quantity not kept: 6 weeks (weightbearing)",
+    "instruction not kept: do not weightbearing",
+    "anchor missing: fracture",
+    "anchor missing: weightbearing"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:teenager:B2",
+   "note_id": "dev-0088",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.4071,
+   "r1": 0.2442,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ankle fracture\"",
+    "opengate: missing answer fact \"weight-bearing\"",
+    "quantity not kept: 6 weeks (weightbearing)",
+    "instruction not kept: do not weightbearing",
+    "anchor missing: fracture",
+    "anchor missing: weightbearing"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:adult:B0",
+   "note_id": "dev-0088",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.2746,
+   "r1": 0.1648,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ankle fracture\"",
+    "opengate: missing answer fact \"weight-bearing\"",
+    "quantity not kept: 6 weeks (weightbearing)",
+    "instruction not kept: do not weightbearing",
+    "anchor missing: fracture",
+    "anchor missing: weightbearing"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0088:adult:B2",
+   "note_id": "dev-0088",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.2746,
+   "r1": 0.1648,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"ankle fracture\"",
+    "opengate: missing answer fact \"weight-bearing\"",
+    "quantity not kept: 6 weeks (weightbearing)",
+    "instruction not kept: do not weightbearing",
+    "anchor missing: fracture",
+    "anchor missing: weightbearing"
+   ],
+   "detectors": [
+    "nearest_anchor_binding"
+   ]
+  },
+  {
+   "id": "dev-0089:child:B0",
+   "note_id": "dev-0089",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.7118,
+   "r1": 0.7118,
+   "r2": 0.0,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "quantity not kept: 27 mg (methylphenidate)",
+    "instruction not kept: increase methylphenidate"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0089:child:B2",
+   "note_id": "dev-0089",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.9487,
+   "r1": 0.9487,
+   "r2": 0.7453,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0089:teenager:B0",
+   "note_id": "dev-0089",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6243,
+   "r1": 0.6243,
+   "r2": 0.7112,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0089:teenager:B2",
+   "note_id": "dev-0089",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6575,
+   "r1": 0.6575,
+   "r2": 0.7334,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0089:adult:B0",
+   "note_id": "dev-0089",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.5411,
+   "r1": 0.5411,
+   "r2": 0.7281,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0089:adult:B2",
+   "note_id": "dev-0089",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.6242,
+   "r1": 0.6242,
+   "r2": 0.7998,
+   "tier": "faithful",
+   "in_band": false,
+   "issues": [],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:child:B0",
+   "note_id": "dev-0090",
+   "level": "child",
+   "group": "B0_child",
+   "r0": 0.4812,
+   "r1": 0.421,
+   "r2": 0.0,
+   "tier": "invalid",
+   "in_band": false,
+   "issues": [
+    "too_long"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:child:B2",
+   "note_id": "dev-0090",
+   "level": "child",
+   "group": "B2_child",
+   "r0": 0.6312,
+   "r1": 0.5523,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tacrolimus trough level\"",
+    "anchor missing: trough"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:teenager:B0",
+   "note_id": "dev-0090",
+   "level": "teenager",
+   "group": "B0_teenager",
+   "r0": 0.6294,
+   "r1": 0.5507,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tacrolimus trough level\"",
+    "instruction not kept: reduce tacrolimus",
+    "anchor missing: trough"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:teenager:B2",
+   "note_id": "dev-0090",
+   "level": "teenager",
+   "group": "B2_teenager",
+   "r0": 0.6294,
+   "r1": 0.5507,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tacrolimus trough level\"",
+    "instruction not kept: reduce tacrolimus",
+    "anchor missing: trough"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:adult:B0",
+   "note_id": "dev-0090",
+   "level": "adult",
+   "group": "B0_adult",
+   "r0": 0.4826,
+   "r1": 0.4223,
+   "r2": 0.12,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tacrolimus trough level\"",
+    "instruction not kept: reduce tacrolimus",
+    "anchor missing: trough"
+   ],
+   "detectors": []
+  },
+  {
+   "id": "dev-0090:adult:B2",
+   "note_id": "dev-0090",
+   "level": "adult",
+   "group": "B2_adult",
+   "r0": 0.3276,
+   "r1": 0.2866,
+   "r2": 0.24,
+   "tier": "unfaithful",
+   "in_band": false,
+   "issues": [
+    "opengate: missing answer fact \"tacrolimus trough level\"",
+    "anchor missing: trough"
+   ],
+   "detectors": []
+  }
+ ]
+}
