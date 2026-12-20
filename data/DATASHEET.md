@@ -218,6 +218,43 @@ Every unit in a fact sheet lists its accepted spellings as aliases.
 - Both are done by Nick Lamb alone, who is not a clinician. This is a stated
   limit.
 
+**Result of the fact-sheet audit (20 December 2026).** 20 accepted training
+notes, drawn with seed 0, labelled by Nick Lamb alone with no assistant.
+
+- **Facts listed.** All 143 were judged right: 80 anchors, 33 quantities and
+  30 instructions.
+- **Facts left out.** 41, at least one in every note. 22 are follow-up,
+  arranged tests or referrals, which are left out on purpose. 11 are symptoms
+  to report or act on and 4 are other advice (home monitoring, staying off
+  school), which the six actions cannot express. 4 are a diagnosis, finding
+  or medicine that should be on the sheet: anaphylaxis (`train-0142`, where
+  only the peanut allergy is an anchor), non-specific abdominal pain
+  (`train-0121`, where the presenting pain is the anchor), a ban on oxidant
+  medicines (`train-0030`) and mildly impaired renal function
+  (`train-0154`). So 4 of 20 notes have a gap of the kind that matters. An
+  output can leave that fact out and still be strictly faithful.
+- **Realism.** 19 yes, 1 no: `train-0148` is labelled a discharge summary
+  and reads like a clinic letter.
+- **Not comparable on one point.** In the development check of 10 notes,
+  dose frequency ("once daily") was counted as left out, 6 times. Here it
+  was not counted, although most notes state one. The 41 therefore
+  understates what is left out by the earlier standard. The labels were not
+  redone.
+- **Cross-check.** The assistant that writes this code (a Claude model, the
+  same family as the generator, so not independent) read the same 20 notes
+  afterwards. It agreed with the four gaps and the one realism answer and
+  found no further gap of that kind. It questioned three synonyms that Nick
+  Lamb passed: "salt level in the blood" for sodium (`train-0122`), "weak
+  bones" for osteoporosis (`train-0089`) and "GAS" for group A streptococcus
+  (`train-0048`). It also noted that three of the 20 notes give potassium as
+  exactly 4.6 mmol/L.
+- **Nothing was changed.** Data files are written once and the prompt stays
+  at 0.4.0-draft. Test A was not read; that it has the same error rate is
+  assumed.
+
+Labels: `audit/labels/factsheets-train-seed0.jsonl`, SHA-256
+`c254f3ea4ad82b9bac307c090e7d2902e62d7f5fb90ca30a6e3565e6cad79833`.
+
 ## Files
 
 ```

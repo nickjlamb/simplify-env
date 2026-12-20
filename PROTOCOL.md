@@ -715,7 +715,15 @@ Lamb alone; it was 50 before the scope reduction. Test A is left out of it so
 that nobody reads a test note before the freeze. The same generator and
 prompt write both sets, so the training notes stand in for Test A; that the
 two sets have the same error rate is assumed, not checked. Each audited note
-is also asked one realism question (see "Scope reduction"). File hashes are committed in `data/SHA256SUMS`.
+is also asked one realism question (see "Scope reduction").
+
+The audit was done on 20 December 2026. All 143 listed facts were judged
+right. 4 of the 20 notes leave a diagnosis, finding or medicine off the
+sheet, and 1 note was judged unrealistic for its type. The data were not
+changed. The full result is in `data/DATASHEET.md` under "Review by a
+person".
+
+File hashes are committed in `data/SHA256SUMS`.
 OpenGATE's public gold cases are used in no split.
 
 ## Outcomes
