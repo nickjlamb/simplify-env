@@ -1,0 +1,21 @@
+{
+ "split": "train",
+ "wanted": 165,
+ "accepted": 163,
+ "rejected": 2,
+ "rejected_for": {
+  "too_hard": 1,
+  "too_easy": 1
+ },
+ "seed": 0,
+ "generator": "claude-opus-5-5",
+ "models_that_answered": {
+  "claude-opus-5-5": 179
+ },
+ "prompt_version": "0.4.0-draft",
+ "effort": "medium",
+ "calls": 179,
+ "input_tokens": 494979,
+ "output_tokens": 437750,
+ "estimated_cost_usd": 10.73
+}
