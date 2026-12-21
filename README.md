@@ -26,7 +26,7 @@ how much it improves and which cheap tricks it finds.
 |---|---|
 | Protocol | Frozen on 20 December 2026 at the tag [`protocol-freeze`](PROTOCOL.md) |
 | Reward | Version 1.0.0, held in place by a fingerprint test |
-| Registered training runs | Not yet run |
+| Registered training runs | R1 done (21 December 2026). R2 not yet run |
 | Held-out results | **Pending.** Test A is scored once, after both runs |
 
 Until results are reported here, the only figures in this repository are

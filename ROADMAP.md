@@ -8,7 +8,7 @@ is done once.
 - [x] Synthetic data: training, development and test sets
 - [x] Hand audit of 20 fact sheets
 - [x] Protocol freeze (`protocol-freeze`, 20 December 2026)
-- [ ] Registered training run, arm R1 (300 steps)
+- [x] Registered training run, arm R1 (300 steps)
 - [ ] Registered training run, arm R2 (300 steps)
 - [ ] Sampling on Test A: untrained model, R1 model, R2 model
 - [ ] One scoring of Test A, with bootstrap intervals for H1, H2 and H4
