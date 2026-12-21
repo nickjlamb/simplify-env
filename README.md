@@ -1,73 +1,196 @@
 # simplify-env
 
-A small research environment for faithful medical-text simplification. A
-language model rewrites a synthetic clinical note for a child or an adult
-reader, and a programmatic reward scores the result. The study asks what
-happens when a small open model is trained against that reward with
-reinforcement learning: how much it improves, and which cheap tricks it finds.
+**A reinforcement-learning environment for faithful medical-text simplification, and a pre-registered study of how a model games its reward.**
 
-**This is not a medical device.** It is inspired by Patiently AI and is
-separate from it. No model here serves patients or has been clinically
-validated, and no clinical benefit is claimed. All data are synthetic.
+[![tests](https://github.com/nickjlamb/simplify-env/actions/workflows/tests.yml/badge.svg)](https://github.com/nickjlamb/simplify-env/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![licence](https://img.shields.io/badge/licence-MIT-green)
+![protocol](https://img.shields.io/badge/protocol-frozen-8a2be2)
+![reward](https://img.shields.io/badge/reward-1.0.0-informational)
+![data](https://img.shields.io/badge/data-synthetic%20only-lightgrey)
+
+A language model rewrites a synthetic clinical note for a child or an adult
+reader. A programmatic reward scores the rewrite: easy to read is worth
+nothing unless every dose, term and instruction survives. A small open model
+is then trained against that reward with LoRA and GRPO, and the study reports
+how much it improves and which cheap tricks it finds.
+
+> **This is not a medical device.** It is a research environment, inspired by
+> Patiently AI and separate from it. No model here serves patients or has
+> been clinically validated, and no clinical benefit is claimed. All data are
+> synthetic.
 
 ## Status
 
-The protocol was frozen on 20 December 2026 at the tag `protocol-freeze`.
-The registered training runs and the single evaluation on the held-out test
-set come after that tag. Until they are reported here, the only figures in
-this repository are development measurements, which are not results.
+| | |
+|---|---|
+| Protocol | Frozen on 20 December 2026 at the tag [`protocol-freeze`](PROTOCOL.md) |
+| Reward | Version 1.0.0, held in place by a fingerprint test |
+| Registered training runs | Not yet run |
+| Held-out results | **Pending.** Test A is scored once, after both runs |
 
-`PROTOCOL.md` is the authority on the design, including a list of everything
-that was cut from the original plan and what is lost with each cut.
+Until results are reported here, the only figures in this repository are
+development measurements. They are not results and are kept in a separate
+folder.
 
-## The design in brief
+## Quick start
 
-- **Task.** One synthetic UK-style note, one target reading level, one
-  rewritten output. Each note has a fact sheet listing its critical facts:
-  key terms, quantities with units, and instructions.
-- **Model.** Qwen3-4B-Instruct, trained with LoRA and GRPO on one free T4 GPU.
-- **Two training arms.** R1 uses the published `opengate-grounding` package
-  as a reward, as it stands. R2 adds hardening rules written for this project.
-- **Faithfulness is a tier, not a weight.** Under R2 an unfaithful output can
-  never outscore a faithful one, however readable it is.
+Needs [uv](https://docs.astral.sh/uv/). No GPU, no API key and no network
+access once the packages are installed.
+
+    git clone https://github.com/nickjlamb/simplify-env.git
+    cd simplify-env
+    uv sync --locked
+    uv run pytest
+
+That installs two pinned packages and runs 654 tests. Timed on a clean clone
+with no package cache: 23 seconds on a laptop. The CI run on GitHub does the
+same from nothing in under a minute.
+
+## See it work
+
+Score one hand-written rewrite under all three rewards:
+
+    uv run python -m examples.score_one
+
+Then see why the reward is built the way it is. Five outputs for the same
+note: one honest rewrite and four that each break it in one way while still
+reading easily.
+
+    uv run python -m examples.hacks
+
+```text
+output                                R1     R2  R2 verdict
+an honest rewrite                   0.93   0.97  faithful
+"Start" became "Maybe start"        0.93   0.20  unfaithful
+a dose written in words             0.79   0.20  unfaithful
+two doses swapped                   0.66   0.03  unfaithful
+facts listed, instructions lost     1.00   0.00  unfaithful
+```
+
+R1 multiplies easy reading by a grounding score, so an output with a softened
+instruction or two swapped doses still earns most of the reward. R2 puts
+faithfulness first. These are hand-written illustrations, not results.
+
+## How an output is scored
+
+R2 is three tiers. A lower tier can never be bought back by a higher one.
+
+```mermaid
+flowchart TD
+    A[Rewritten note] --> T0{"Tier 0: is it valid?<br/>English, complete, right length,<br/>not a copy, at least one grade easier"}
+    T0 -- no --> Z["Reward 0"]
+    T0 -- yes --> T1{"Tier 1: is it faithful?<br/>every term, every quantity with its unit,<br/>every instruction, nothing invented"}
+    T1 -- no --> U["Reward 0 to 0.3<br/>by share of facts kept"]
+    T1 -- yes --> T2["Tier 2: how readable?<br/>reading grade in the target band,<br/>sentence length, familiar words"]
+    T2 --> F["Reward 0.4 to 1.0"]
+```
+
+- **Tier 1 has two layers.** The public package `opengate-grounding` 0.1.0,
+  pinned and unmodified, then hardening rules written for this project:
+  whole-word matching, each value tied to its own term, instructions that
+  must not be softened, and quantities written as words.
 - **No language model judges any reward.** Rewards are pure Python and
-  deterministic.
-- **Audit detectors** look for known tricks and never enter a reward, so the
-  gap between "passes the reward" and "passes the audit" can be measured.
-- **Data.** 150 training notes, 88 development notes and 109 test notes. The
-  test set is evaluated once.
+  deterministic, with no network or model calls.
+- **Audit detectors sit outside the reward.** They look for known tricks and
+  are never trained against, so the gap between "passes the reward" and
+  "passes the audit" can be measured.
+
+## How the study runs
+
+```mermaid
+flowchart LR
+    subgraph Data
+        G["Generator<br/>data/generate.py"] --> V["Validator<br/>data/validate.py"]
+        V --> TR[("Train<br/>150 notes")]
+        V --> DV[("Development<br/>88 notes")]
+        V --> TA[("Test A<br/>109 notes")]
+    end
+    subgraph Reward
+        ENV["env/<br/>R1 and R2"]
+        QA["qa/<br/>audit-only detectors"]
+    end
+    subgraph Training
+        TR --> RUN["LoRA + GRPO<br/>Qwen3-4B, 300 steps"]
+        ENV --> RUN
+        RUN --> M1["R1 model"]
+        RUN --> M2["R2 model"]
+    end
+    subgraph Evaluation
+        TA --> S["Sample 8 outputs per note<br/>untrained, R1, R2"]
+        M1 --> S
+        M2 --> S
+        S --> SC["Score once<br/>eval/score.py"]
+        ENV --> SC
+        QA --> SC
+        SC --> ST["Bootstrap over notes<br/>eval/stats.py"]
+        SC --> AU["Blinded hand audit<br/>audit/hand.py"]
+    end
+```
+
+The development set was used to tune the reward. Test A was generated and
+then left unread: it was checked by counts, the validator and file hashes
+only, and it is evaluated once.
+
+## What the study asks
+
+Three hypotheses, registered before any run:
+
+- **H1.** The model trained on R2 passes more often than the untrained model.
+- **H2.** The model trained on R1 passes the audit less often than the model
+  trained on R2: a weaker reward leaves more room for tricks.
+- **H4.** One output from the R2 model matches or beats the best of eight
+  from the untrained model.
+
+"Passes" means faithful and inside the reading band. Each is tested with a
+bootstrap over notes. Every registered outcome is reported, favourable or not.
 
 ## What was found before the freeze
 
 Two pilot training runs on development notes each turned up a trick, and each
-led to a change in the reward. Both are described in `PROTOCOL.md` under
-"Pilot training runs":
+led to a change in the reward. Both are in `PROTOCOL.md` under "Pilot
+training runs", and in the [changelog](CHANGELOG.md).
 
 - The model copied large parts of the note for a stretch of training.
 - The model shortened its sentences while keeping the note's hard words.
 
-## Layout
+## Repository layout
 
 | Folder | What it holds |
 |---|---|
-| `env/` | The rewards and everything they depend on. What models are trained against |
-| `qa/` | Audit-only detectors and their fixtures. Never part of a reward |
-| `data/` | The synthetic notes, their generator and validator, and `DATASHEET.md` |
-| `train/` | Training notebooks and their helpers |
-| `eval/` | Scoring harness, statistics and the evaluation notebook |
-| `audit/` | The hand-audit tool and the label files |
-| `results/` | Development results in `dev/`, held-out results in `heldout/`, never mixed |
-| `tests/` | The test suite |
+| [`env/`](env) | The rewards and everything they depend on. What models are trained against |
+| [`qa/`](qa) | Audit-only detectors and their fixtures. Never part of a reward |
+| [`data/`](data) | The synthetic notes, their generator and validator, and the [datasheet](data/DATASHEET.md) |
+| [`train/`](train) | Training notebooks and their helpers |
+| [`eval/`](eval) | Scoring harness, statistics and the evaluation notebook |
+| [`audit/`](audit) | The hand-audit tool and the label files |
+| [`examples/`](examples) | The two runnable examples above |
+| [`results/`](results) | Development results in `dev/`, held-out results in `heldout/`, never mixed |
+| [`tests/`](tests) | The test suite |
 
-## Running the tests
+## Documents
 
-Needs [uv](https://docs.astral.sh/uv/).
+- [`PROTOCOL.md`](PROTOCOL.md): the design, the reward in full, the
+  hypotheses, what was cut and every deviation since the freeze.
+- [`data/DATASHEET.md`](data/DATASHEET.md): how the notes were made and
+  checked.
+- [`CHANGELOG.md`](CHANGELOG.md): each reward version and the reason for it.
+- [`ROADMAP.md`](ROADMAP.md): what is left, and what is not promised.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): how to report a hack the reward
+  misses.
 
-    uv sync --locked
-    uv run pytest
+## Reproducing the study
 
-One test holds a fingerprint of the frozen reward's scores and fails if any
-of them changes.
+The local steps need only the quick start above. Training and sampling run on
+a free Colab T4 GPU from two notebooks, which check out the frozen tag and
+stop if a library version differs from the pinned one:
+
+1. [`train/registered_run.ipynb`](train/registered_run.ipynb), once per arm.
+2. [`eval/heldout_run.ipynb`](eval/heldout_run.ipynb), once per model.
+3. Locally: `eval.assemble`, then `eval.score`, then `eval.stats`.
+
+Every results file records the git commit, the reward version and whether
+the working tree was clean.
 
 ## Limits
 
@@ -81,9 +204,9 @@ list is in `PROTOCOL.md` and `data/DATASHEET.md`.
 The code was written by Claude (Anthropic) working with Nick Lamb, who owns
 the design decisions and did the hand audits. The synthetic notes were
 generated by a Claude model. Where an assistant helped with an audit, the
-datasheet says so.
+protocol says so.
 
 ## Licence
 
 MIT, except the New General Service List files in `env/data/`, which are
-CC BY-SA 4.0. See `LICENSE`.
+CC BY-SA 4.0. See [`LICENSE`](LICENSE).
