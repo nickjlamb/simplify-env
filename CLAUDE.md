@@ -32,11 +32,10 @@ authority on the design. The owner is Nick Lamb.
 
 ## Who writes what
 
-Nick is learning Python and must be able to defend the reward design in an
-interview.
+Nick owns the design and must be able to explain every choice in it.
 
-- **Claude writes all code** (changed 17 December 2026: Nick no longer has
-  time to write the reward himself). This covers `env/`, `qa/`, tests,
+- **Claude writes all code** (changed 17 December 2026; before that Nick
+  was to write the reward himself). This covers `env/`, `qa/`, tests,
   training notebooks, data generation scripts, evaluation and statistics code,
   CI, and the audit tooling.
 - **Nick must still be able to defend every design choice.** Explain each

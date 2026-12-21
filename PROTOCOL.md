@@ -73,9 +73,8 @@ by its counts and file hashes.
   outscore a strictly faithful one.
 - **The faithfulness checker is built on the public OpenGATE package,** with
   rules written for this project. Nothing is copied from the device's
-  repositories, including its OpenGATE configuration. Checks that OpenGATE does
-  not provide are added in this repository. Public files do not describe the
-  device's checks.
+  repositories. Checks that OpenGATE does not provide are added in this
+  repository. Public files do not describe the device's checks.
 - **Reading levels.** Child, Teenager and Adult. Teenager is never trained on,
   and since the scope reduction it is not evaluated either.
 - **Held-out note types.** GP medication change letters (near) and imaging
@@ -882,4 +881,10 @@ Any departure from this protocol is listed here with its date and reason.
   the data, the evaluation code and the notebooks are unchanged, and the
   registered runs check out the tag and do not run the tests. The mistake was
   not thinking ahead to the day the tag would exist.
+- **21 December 2026: one sentence reworded, nothing else changed.** Under
+  "What is under test", the sentence "Nothing is copied from the device's
+  repositories" lost its last four words, which named one thing that was not
+  copied. The rule it states is the same. This was done in a read-through
+  before the repository was made public. No reward, detector, data,
+  evaluation or notebook code changed.
 - No other deviation has been made.
