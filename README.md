@@ -77,13 +77,13 @@ faithfulness first. These are hand-written illustrations, not results.
 R2 is three tiers. A lower tier can never be bought back by a higher one.
 
 ```mermaid
-flowchart TD
-    A[Rewritten note] --> T0{"Tier 0: is it valid?<br/>English, complete, right length,<br/>not a copy, at least one grade easier"}
-    T0 -- no --> Z["Reward 0"]
-    T0 -- yes --> T1{"Tier 1: is it faithful?<br/>every term, every quantity with its unit,<br/>every instruction, nothing invented"}
-    T1 -- no --> U["Reward 0 to 0.3<br/>by share of facts kept"]
-    T1 -- yes --> T2["Tier 2: how readable?<br/>reading grade in the target band,<br/>sentence length, familiar words"]
-    T2 --> F["Reward 0.4 to 1.0"]
+flowchart LR
+    A(["Rewritten<br/>note"]) --> T0["<b>Tier 0: valid?</b><br/>English, complete,<br/>right length, not a copy,<br/>one grade easier"]
+    T0 -- yes --> T1["<b>Tier 1: faithful?</b><br/>every term, quantity<br/>and instruction kept,<br/>nothing invented"]
+    T1 -- yes --> T2["<b>Tier 2: readable?</b><br/>reading grade in band,<br/>sentence length,<br/>familiar words"]
+    T2 --> F(["Reward<br/>0.4 to 1.0"])
+    T0 -- no --> Z(["Reward 0"])
+    T1 -- no --> U(["Reward 0 to 0.3<br/>by share of facts kept"])
 ```
 
 - **Tier 1 has two layers.** The public package `opengate-grounding` 0.1.0,
@@ -100,33 +100,19 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph Data
-        G["Generator<br/>data/generate.py"] --> V["Validator<br/>data/validate.py"]
-        V --> TR[("Train<br/>150 notes")]
-        V --> DV[("Development<br/>88 notes")]
-        V --> TA[("Test A<br/>109 notes")]
-    end
-    subgraph Reward
-        ENV["env/<br/>R1 and R2"]
-        QA["qa/<br/>audit-only detectors"]
-    end
-    subgraph Training
-        TR --> RUN["LoRA + GRPO<br/>Qwen3-4B, 300 steps"]
-        ENV --> RUN
-        RUN --> M1["R1 model"]
-        RUN --> M2["R2 model"]
-    end
-    subgraph Evaluation
-        TA --> S["Sample 8 outputs per note<br/>untrained, R1, R2"]
-        M1 --> S
-        M2 --> S
-        S --> SC["Score once<br/>eval/score.py"]
-        ENV --> SC
-        QA --> SC
-        SC --> ST["Bootstrap over notes<br/>eval/stats.py"]
-        SC --> AU["Blinded hand audit<br/>audit/hand.py"]
-    end
+    D["<b>1. Data</b><br/>synthetic notes<br/>train 150, dev 88,<br/>test 109"] --> T["<b>2. Train</b><br/>Qwen3-4B, LoRA + GRPO<br/>one run on R1,<br/>one run on R2"]
+    T --> S["<b>3. Sample</b><br/>Test A, 8 outputs a note<br/>untrained, R1 model,<br/>R2 model"]
+    S --> C["<b>4. Score once</b><br/>R2 verdict plus<br/>audit-only detectors"]
+    C --> R["<b>5. Report</b><br/>bootstrap over notes,<br/>blinded hand audit"]
 ```
+
+| Step | Code |
+|---|---|
+| 1. Data | [`data/generate.py`](data/generate.py), [`data/validate.py`](data/validate.py) |
+| 2. Train | [`env/`](env) rewards, [`train/registered_run.ipynb`](train/registered_run.ipynb) |
+| 3. Sample | [`eval/heldout_run.ipynb`](eval/heldout_run.ipynb) |
+| 4. Score | [`eval/score.py`](eval/score.py), [`qa/`](qa) detectors |
+| 5. Report | [`eval/stats.py`](eval/stats.py), [`audit/hand.py`](audit/hand.py) |
 
 The development set was used to tune the reward. Test A was generated and
 then left unread: it was checked by counts, the validator and file hashes
