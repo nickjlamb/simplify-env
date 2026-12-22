@@ -1,6 +1,6 @@
 [project]
 name = "simplify-env"
-version = "0.0.0"
+version = "1.0.0"
 description = "Research environment for faithful medical-text simplification. Not a medical device. Synthetic data only."
 requires-python = ">=3.11"
 # Runtime dependencies are pinned exactly. See PROTOCOL.md, "What is under test".
