@@ -1,0 +1,41 @@
+{
+ "what": "samples of model R2 on Test A, for the one registered evaluation",
+ "model_name": "R2",
+ "split": "test_a",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "adapter_sha256": "1640708acac066d4120d0db96ff9b6089abb99840f9838f75ab8f8dda76ecd58",
+ "repo_commit": "84f3e11275cc052078336bb04ceaf92cce321089",
+ "reward_version": "1.0.0",
+ "adapter_from": "registered-r2/final_adapter",
+ "gpu": "Tesla T4",
+ "platform": "Colab",
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "trl": "1.20.0",
+  "peft": "0.22.0",
+  "accelerate": "1.16.0",
+  "datasets": "5.0.1",
+  "huggingface_hub": "1.33.0",
+  "opengate-grounding": "0.1.0",
+  "python": "3.13.18"
+ },
+ "settings": {
+  "levels": [
+   "child",
+   "adult"
+  ],
+  "num_samples": 8,
+  "max_new_tokens": 384,
+  "temperature": 1.0,
+  "seed": 0,
+  "limit": null,
+  "loading": "16-bit"
+ },
+ "notes": 109,
+ "groups": 218,
+ "generation_seconds": 6753,
+ "new_tokens": 520027,
+ "samples_sha256": "f2ac8d8f75ffaaba7388a8054674b5b5e2334a8770da52c33d39cb86c632193a"
+}

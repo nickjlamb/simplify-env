@@ -1,0 +1,19 @@
+{
+ "what": "one outputs file from the stored samples of several models; no model was run",
+ "split": "test_a",
+ "notes": 109,
+ "rows": 872,
+ "samples_sha256": {
+  "base": "a5b665c10056c4b22ba13f7cca4a6e7d33d1db64742aa65ee1df52d7083b237a",
+  "R1": "824d9a3f9544bb8c1b26f24c598dccf6538d83808e97223e80fbeb4957b57b6f",
+  "R2": "f2ac8d8f75ffaaba7388a8054674b5b5e2334a8770da52c33d39cb86c632193a"
+ },
+ "reward_version": "1.0.0",
+ "repo_commit": "9b27fab9bde19bb5b7e3ccd7ff1cfe3f80fee228",
+ "clean_tree": true,
+ "after_freeze": true,
+ "outputs_sha256": "c0d44fd5f33922e39237013fa852a48a6436464ad7472b3c517ea742a0efa3e5",
+ "b0": "untrained model, the first sample",
+ "b2": "untrained model, the sample R2 scores highest",
+ "arms": "each trained model, the first sample"
+}
