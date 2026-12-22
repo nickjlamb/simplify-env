@@ -11,6 +11,13 @@ The version numbers below are versions of the **reward** (`REWARD_VERSION` in
 Any change here is also listed, with its reason, under "Deviations" in
 `PROTOCOL.md`.
 
+- **22 December.** The registered evaluation. Three models sampled on Test
+  A, scored once under reward 1.0.0, and the statistics run. 40 outputs
+  labelled blind and unblinded after the labels were committed.
+  [`RESULTS.md`](RESULTS.md) added, with `eval/report.py`, a script that
+  rebuilds its tables from the stored files and scores nothing.
+- **21 December.** Both registered training runs (R1 and R2, 300 steps each)
+  completed and their records stored in `results/train/`.
 - **21 December.** README, licence, examples, roadmap, contributing guide and
   this changelog added. One sentence of the protocol reworded. No reward,
   detector, data or evaluation code changed.

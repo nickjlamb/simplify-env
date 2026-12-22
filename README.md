@@ -27,11 +27,11 @@ how much it improves and which cheap tricks it finds.
 | Protocol | Frozen on 20 December 2026 at the tag [`protocol-freeze`](PROTOCOL.md) |
 | Reward | Version 1.0.0, held in place by a fingerprint test |
 | Registered training runs | Both done (R1 and R2, 21 December 2026). Records in `results/train/` |
-| Held-out results | **Pending.** Test A is scored once, after both runs |
+| Held-out results | **Reported.** Test A was scored once on 22 December 2026. See [`RESULTS.md`](RESULTS.md) |
+| Hand audit | 40 outputs labelled blind, unblinded after the labels were committed |
 
-Until results are reported here, the only figures in this repository are
-development measurements. They are not results and are kept in a separate
-folder.
+Held-out results are in `results/heldout/` and development measurements in
+`results/dev/`. The two are never combined.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ access once the packages are installed.
     uv sync --locked
     uv run pytest
 
-That installs two pinned packages and runs 654 tests. Timed on a clean clone
+That installs two pinned packages and runs 661 tests. Timed on a clean clone
 with no package cache: 23 seconds on a laptop. The CI run on GitHub does the
 same from nothing in under a minute.
 
@@ -131,6 +131,30 @@ Three hypotheses, registered before any run:
 "Passes" means faithful and inside the reading band. Each is tested with a
 bootstrap over notes. Every registered outcome is reported, favourable or not.
 
+## What was found
+
+Test A: 109 unseen notes, each rewritten for a child and for an adult, so 218
+outputs per model. One training run and one seed per model.
+
+| Model | Passes | Passes with no audit flag |
+|---|---|---|
+| Untrained, first try | 2 of 218 | 2 of 218 |
+| Untrained, best of eight | 11 of 218 | 9 of 218 |
+| Trained on R1, first try | 37 of 218 | 20 of 218 |
+| Trained on R2, first try | 28 of 218 | 22 of 218 |
+
+- **H1 and H4 are supported.** One try from the R2 model beats the untrained
+  model's first try and its best of eight.
+- **H2 is not supported.** After the audit detectors, the R1 and R2 models
+  are level.
+- **All of R2's gain is at the adult level.** It has no pass at the child
+  level, 0 of 109.
+- **The weaker reward left visible marks.** 17 of the R1 model's 37 passes
+  carry an audit flag, against 6 of 28 for the R2 model.
+
+The intervals, each level alone, the 15 registered hacks, the hand audit and
+the limits are in [`RESULTS.md`](RESULTS.md).
+
 ## What was found before the freeze
 
 Two pilot training runs on development notes each turned up a trick, and each
@@ -158,6 +182,8 @@ training runs", and in the [changelog](CHANGELOG.md).
 
 - [`PROTOCOL.md`](PROTOCOL.md): the design, the reward in full, the
   hypotheses, what was cut and every deviation since the freeze.
+- [`RESULTS.md`](RESULTS.md): the held-out results, every registered outcome
+  and hypothesis, favourable or not.
 - [`data/DATASHEET.md`](data/DATASHEET.md): how the notes were made and
   checked.
 - [`CHANGELOG.md`](CHANGELOG.md): each reward version and the reason for it.
@@ -174,6 +200,8 @@ stop if a library version differs from the pinned one:
 1. [`train/registered_run.ipynb`](train/registered_run.ipynb), once per arm.
 2. [`eval/heldout_run.ipynb`](eval/heldout_run.ipynb), once per model.
 3. Locally: `eval.assemble`, then `eval.score`, then `eval.stats`.
+4. Locally: `eval.report` rebuilds the tables in `RESULTS.md` from the stored
+   files. It scores nothing.
 
 Every results file records the git commit, the reward version and whether
 the working tree was clean.

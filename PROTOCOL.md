@@ -887,4 +887,15 @@ Any departure from this protocol is listed here with its date and reason.
   copied. The rule it states is the same. This was done in a read-through
   before the repository was made public. No reward, detector, data,
   evaluation or notebook code changed.
+- **22 December 2026: a reporting script added, no score changed.** Test A
+  was scored once, at commit `7b2f8d0`, and the statistics were run on that
+  results file. Afterwards `eval/report.py` was added so that the tables in
+  `RESULTS.md` can be rebuilt by anyone. It only reads the stored results
+  file, the stored outputs file and the committed audit labels, and counts.
+  It scores nothing, writes no results file and changes no stored figure.
+  Two of its tables were not planned before the results were seen and are
+  marked as exploratory in the write-up: the reading grade of each model's
+  outputs at the two levels, and the hand-audit labels set against the
+  reward's verdicts. The reward, the detectors, the data, the scorer and the
+  statistics are unchanged.
 - No other deviation has been made.

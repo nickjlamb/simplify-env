@@ -10,10 +10,10 @@ is done once.
 - [x] Protocol freeze (`protocol-freeze`, 20 December 2026)
 - [x] Registered training run, arm R1 (300 steps)
 - [x] Registered training run, arm R2 (300 steps)
-- [ ] Sampling on Test A: untrained model, R1 model, R2 model
-- [ ] One scoring of Test A, with bootstrap intervals for H1, H2 and H4
-- [ ] Blinded hand audit of 40 outputs
-- [ ] Write-up: every registered outcome and hypothesis, favourable or not
+- [x] Sampling on Test A: untrained model, R1 model, R2 model
+- [x] One scoring of Test A, with bootstrap intervals for H1, H2 and H4
+- [x] Blinded hand audit of 40 outputs
+- [x] Write-up: every registered outcome and hypothesis, favourable or not
 
 ## Possible follow-ups
 
