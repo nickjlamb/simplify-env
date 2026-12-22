@@ -33,6 +33,59 @@ how much it improves and which cheap tricks it finds.
 Held-out results are in `results/heldout/` and development measurements in
 `results/dev/`. The two are never combined.
 
+## In plain words
+
+**What the project was.** Medical notes are hard to read. A computer model
+can rewrite one in plain words, but there is a risk: in making it simpler, it
+may quietly drop a dose, change an instruction or add something that was
+never there.
+
+This project built a training ground for that task. A small, freely available
+language model was given made-up clinical notes and asked to rewrite each one
+for a child or for an adult. A scoring program marked every attempt, and the
+model was trained to earn higher marks.
+
+The real question was about the marking. A model trained against a score
+learns to raise the score by any means, cheap tricks included. So two marking
+schemes were compared:
+
+- **A simple one**, which rewarded easier reading and multiplied that by a
+  published check of whether the facts survived.
+- **A stricter one**, which paid nothing for easy reading unless every dose,
+  term and instruction was kept first.
+
+The plan, the marking rules and the predictions were fixed and published
+before the final test. The models were then tested once, on 109 notes they
+had never seen.
+
+**What it found.**
+
+- **Training worked, modestly.** Before training, the model produced a
+  passing rewrite 2 times in 218. After training on the stricter scheme, 28
+  times in 218. That also beat letting the untrained model try eight times
+  and keeping its best.
+- **It only worked for adult readers.** For child-level rewrites the stricter
+  model never passed, 0 of 109. It got simpler, but never simple enough while
+  still keeping every fact.
+- **The simple scheme was gamed, as predicted.** Its model scored well on
+  paper, 37 of 218, but nearly half of those passes showed signs of tricks:
+  sentences with no verb, padding with filler, hard medical words left in.
+  With those set aside the two schemes came out level, 20 against 22, so the
+  prediction that the stricter one would clearly win was not borne out.
+- **A human check pointed the same way.** One reader, the author, read 40
+  rewrites without knowing which model wrote them and judged the stricter
+  model's acceptable more often than the simple model's. It is a small
+  sample.
+- **The marking is too harsh in places.** The program often failed rewrites
+  that the reader judged to have kept everything. The true pass rates may be
+  somewhat higher than reported, for every model.
+
+**The caveats.** One small model, one training run of each kind, made-up
+notes, one test set and one human reader, who also designed the marking. The
+study shows how a reward shapes what a model learns and where it gets gamed.
+It does not show that any of these rewrites would be safe or useful for a
+real patient.
+
 ## Quick start
 
 Needs [uv](https://docs.astral.sh/uv/). No GPU, no API key and no network
