@@ -11,6 +11,9 @@ The version numbers below are versions of the **reward** (`REWARD_VERSION` in
 Any change here is also listed, with its reason, under "Deviations" in
 `PROTOCOL.md`.
 
+- **22 December.** The scripts that wrote the three Colab notebooks added to
+  `train/` and `eval/`, with a test that each rebuilds its notebook byte for
+  byte. No notebook changed. Package version set to 1.0.0.
 - **22 December.** The registered evaluation. Three models sampled on Test
   A, scored once under reward 1.0.0, and the statistics run. 40 outputs
   labelled blind and unblinded after the labels were committed.

@@ -898,4 +898,14 @@ Any departure from this protocol is listed here with its date and reason.
   outputs at the two levels, and the hand-audit labels set against the
   reward's verdicts. The reward, the detectors, the data, the scorer and the
   statistics are unchanged.
+- **22 December 2026: the notebook builders added, no notebook changed.**
+  The three notebooks `train/pilot_run.ipynb`, `train/registered_run.ipynb`
+  and `eval/heldout_run.ipynb` were each written by a short script that had
+  been kept outside the repository. The scripts are now in it:
+  `train/build_pilot_notebook.py`, `train/build_registered_notebook.py` and
+  `eval/build_heldout_notebook.py`. This was done after the registered runs
+  and the scoring. Each script rebuilds its notebook byte for byte, and
+  `tests/test_notebooks.py` checks that, so the notebooks the registered
+  runs used are unchanged. No reward, detector, data, scorer or statistics
+  code changed.
 - No other deviation has been made.

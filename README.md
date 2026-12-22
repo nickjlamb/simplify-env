@@ -43,7 +43,7 @@ access once the packages are installed.
     uv sync --locked
     uv run pytest
 
-That installs two pinned packages and runs 661 tests. Timed on a clean clone
+That installs two pinned packages and runs 664 tests. Timed on a clean clone
 with no package cache: 23 seconds on a laptop. The CI run on GitHub does the
 same from nothing in under a minute.
 
