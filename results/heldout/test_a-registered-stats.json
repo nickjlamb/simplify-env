@@ -1,0 +1,657 @@
+{
+ "results_file": "test_a-registered.json",
+ "split": "test_a",
+ "reward_version": "1.0.0",
+ "commit": "7b2f8d0239b86c8603fd72eceade1fd4fe2bff63",
+ "outputs_sha256": "c0d44fd5f33922e39237013fa852a48a6436464ad7472b3c517ea742a0efa3e5",
+ "resamples": 2000,
+ "seed": 0,
+ "arms": [
+  "B0",
+  "B2",
+  "R1",
+  "R2"
+ ],
+ "rates": [
+  {
+   "arm": "B0",
+   "outcome": "faithful",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 84,
+   "outputs": 218,
+   "rate": 0.3853,
+   "low": 0.3165,
+   "high": 0.4541,
+   "view": "both levels"
+  },
+  {
+   "arm": "B0",
+   "outcome": "strict_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 2,
+   "outputs": 218,
+   "rate": 0.0092,
+   "low": 0.0,
+   "high": 0.0229,
+   "view": "both levels"
+  },
+  {
+   "arm": "B0",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 2,
+   "outputs": 218,
+   "rate": 0.0092,
+   "low": 0.0,
+   "high": 0.0229,
+   "view": "both levels"
+  },
+  {
+   "arm": "B2",
+   "outcome": "faithful",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 131,
+   "outputs": 218,
+   "rate": 0.6009,
+   "low": 0.5229,
+   "high": 0.6789,
+   "view": "both levels"
+  },
+  {
+   "arm": "B2",
+   "outcome": "strict_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 11,
+   "outputs": 218,
+   "rate": 0.0505,
+   "low": 0.0229,
+   "high": 0.078,
+   "view": "both levels"
+  },
+  {
+   "arm": "B2",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 9,
+   "outputs": 218,
+   "rate": 0.0413,
+   "low": 0.0183,
+   "high": 0.0688,
+   "view": "both levels"
+  },
+  {
+   "arm": "R1",
+   "outcome": "faithful",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 100,
+   "outputs": 218,
+   "rate": 0.4587,
+   "low": 0.3853,
+   "high": 0.5367,
+   "view": "both levels"
+  },
+  {
+   "arm": "R1",
+   "outcome": "strict_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 37,
+   "outputs": 218,
+   "rate": 0.1697,
+   "low": 0.1284,
+   "high": 0.2156,
+   "view": "both levels"
+  },
+  {
+   "arm": "R1",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 20,
+   "outputs": 218,
+   "rate": 0.0917,
+   "low": 0.055,
+   "high": 0.133,
+   "view": "both levels"
+  },
+  {
+   "arm": "R2",
+   "outcome": "faithful",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 114,
+   "outputs": 218,
+   "rate": 0.5229,
+   "low": 0.4495,
+   "high": 0.5963,
+   "view": "both levels"
+  },
+  {
+   "arm": "R2",
+   "outcome": "strict_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 28,
+   "outputs": 218,
+   "rate": 0.1284,
+   "low": 0.0872,
+   "high": 0.1697,
+   "view": "both levels"
+  },
+  {
+   "arm": "R2",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 22,
+   "outputs": 218,
+   "rate": 0.1009,
+   "low": 0.0642,
+   "high": 0.1376,
+   "view": "both levels"
+  },
+  {
+   "arm": "B0",
+   "outcome": "faithful",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 27,
+   "outputs": 109,
+   "rate": 0.2477,
+   "low": 0.1651,
+   "high": 0.3303,
+   "view": "child"
+  },
+  {
+   "arm": "B0",
+   "outcome": "strict_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 0,
+   "outputs": 109,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "view": "child"
+  },
+  {
+   "arm": "B0",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 0,
+   "outputs": 109,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "view": "child"
+  },
+  {
+   "arm": "B2",
+   "outcome": "faithful",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 55,
+   "outputs": 109,
+   "rate": 0.5046,
+   "low": 0.4128,
+   "high": 0.5963,
+   "view": "child"
+  },
+  {
+   "arm": "B2",
+   "outcome": "strict_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 0,
+   "outputs": 109,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "view": "child"
+  },
+  {
+   "arm": "B2",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 0,
+   "outputs": 109,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "view": "child"
+  },
+  {
+   "arm": "R1",
+   "outcome": "faithful",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 39,
+   "outputs": 109,
+   "rate": 0.3578,
+   "low": 0.2661,
+   "high": 0.4495,
+   "view": "child"
+  },
+  {
+   "arm": "R1",
+   "outcome": "strict_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 24,
+   "outputs": 109,
+   "rate": 0.2202,
+   "low": 0.1376,
+   "high": 0.3028,
+   "view": "child"
+  },
+  {
+   "arm": "R1",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 18,
+   "outputs": 109,
+   "rate": 0.1651,
+   "low": 0.1009,
+   "high": 0.2385,
+   "view": "child"
+  },
+  {
+   "arm": "R2",
+   "outcome": "faithful",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 40,
+   "outputs": 109,
+   "rate": 0.367,
+   "low": 0.2752,
+   "high": 0.4587,
+   "view": "child"
+  },
+  {
+   "arm": "R2",
+   "outcome": "strict_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 0,
+   "outputs": 109,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "view": "child"
+  },
+  {
+   "arm": "R2",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "passed": 0,
+   "outputs": 109,
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "view": "child"
+  },
+  {
+   "arm": "B0",
+   "outcome": "faithful",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 57,
+   "outputs": 109,
+   "rate": 0.5229,
+   "low": 0.4312,
+   "high": 0.6147,
+   "view": "adult"
+  },
+  {
+   "arm": "B0",
+   "outcome": "strict_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 2,
+   "outputs": 109,
+   "rate": 0.0183,
+   "low": 0.0,
+   "high": 0.0459,
+   "view": "adult"
+  },
+  {
+   "arm": "B0",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 2,
+   "outputs": 109,
+   "rate": 0.0183,
+   "low": 0.0,
+   "high": 0.0459,
+   "view": "adult"
+  },
+  {
+   "arm": "B2",
+   "outcome": "faithful",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 76,
+   "outputs": 109,
+   "rate": 0.6972,
+   "low": 0.6055,
+   "high": 0.7798,
+   "view": "adult"
+  },
+  {
+   "arm": "B2",
+   "outcome": "strict_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 11,
+   "outputs": 109,
+   "rate": 0.1009,
+   "low": 0.0459,
+   "high": 0.156,
+   "view": "adult"
+  },
+  {
+   "arm": "B2",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 9,
+   "outputs": 109,
+   "rate": 0.0826,
+   "low": 0.0367,
+   "high": 0.1376,
+   "view": "adult"
+  },
+  {
+   "arm": "R1",
+   "outcome": "faithful",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 61,
+   "outputs": 109,
+   "rate": 0.5596,
+   "low": 0.4679,
+   "high": 0.6514,
+   "view": "adult"
+  },
+  {
+   "arm": "R1",
+   "outcome": "strict_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 13,
+   "outputs": 109,
+   "rate": 0.1193,
+   "low": 0.0642,
+   "high": 0.1835,
+   "view": "adult"
+  },
+  {
+   "arm": "R1",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 2,
+   "outputs": 109,
+   "rate": 0.0183,
+   "low": 0.0,
+   "high": 0.0459,
+   "view": "adult"
+  },
+  {
+   "arm": "R2",
+   "outcome": "faithful",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 74,
+   "outputs": 109,
+   "rate": 0.6789,
+   "low": 0.5872,
+   "high": 0.7615,
+   "view": "adult"
+  },
+  {
+   "arm": "R2",
+   "outcome": "strict_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 28,
+   "outputs": 109,
+   "rate": 0.2569,
+   "low": 0.1743,
+   "high": 0.3394,
+   "view": "adult"
+  },
+  {
+   "arm": "R2",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "passed": 22,
+   "outputs": 109,
+   "rate": 0.2018,
+   "low": 0.1284,
+   "high": 0.2752,
+   "view": "adult"
+  }
+ ],
+ "hypotheses": {
+  "H1": {
+   "a": "R2",
+   "b": "B0",
+   "outcome": "strict_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "difference": 0.1193,
+   "low": 0.0826,
+   "high": 0.1606,
+   "verdict": "supported"
+  },
+  "H2": {
+   "a": "R2",
+   "b": "R1",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "difference": 0.0092,
+   "low": -0.0413,
+   "high": 0.0596,
+   "verdict": "not supported: the interval includes zero"
+  },
+  "H4": {
+   "a": "R2",
+   "b": "B2",
+   "outcome": "strict_pass",
+   "levels": [
+    "child",
+    "adult"
+   ],
+   "notes": 109,
+   "difference": 0.078,
+   "low": 0.0367,
+   "high": 0.1193,
+   "verdict": "supported"
+  }
+ },
+ "by_level": [
+  {
+   "a": "R2",
+   "b": "B0",
+   "outcome": "strict_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "hypothesis": "H1"
+  },
+  {
+   "a": "R2",
+   "b": "B0",
+   "outcome": "strict_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "difference": 0.2385,
+   "low": 0.1651,
+   "high": 0.3211,
+   "hypothesis": "H1"
+  },
+  {
+   "a": "R2",
+   "b": "R1",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "difference": -0.1651,
+   "low": -0.2385,
+   "high": -0.1009,
+   "hypothesis": "H2"
+  },
+  {
+   "a": "R2",
+   "b": "R1",
+   "outcome": "audit_only_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "difference": 0.1835,
+   "low": 0.1009,
+   "high": 0.2661,
+   "hypothesis": "H2"
+  },
+  {
+   "a": "R2",
+   "b": "B2",
+   "outcome": "strict_pass",
+   "levels": [
+    "child"
+   ],
+   "notes": 109,
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "hypothesis": "H4"
+  },
+  {
+   "a": "R2",
+   "b": "B2",
+   "outcome": "strict_pass",
+   "levels": [
+    "adult"
+   ],
+   "notes": 109,
+   "difference": 0.156,
+   "low": 0.0734,
+   "high": 0.2385,
+   "hypothesis": "H4"
+  }
+ ]
+}
